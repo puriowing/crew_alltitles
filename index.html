@@ -67,14 +67,13 @@ body.client .acct{border-style:solid}
 .pg-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .pg-head h1{font-size:23px;font-weight:900}
 .pg-q{color:var(--sub);font-size:13.5px}
-.sec-j{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 0}
-.sec-jb{display:inline-flex;align-items:baseline;gap:4px;border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:5px 14px;font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer}
-.sec-jb:hover{border-color:var(--accent);color:var(--accent2)}
-.sec-jb b{font-size:15px;margin-left:4px;color:var(--ink)}
-.sec-jb small{font-size:11px;color:var(--sub)}
-.sec{margin-top:24px}
-.sec-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
-.sec-h h2{font-size:19px;font-weight:900}
+.ptg{display:inline-flex;gap:4px;background:var(--neufill);border-radius:14px;padding:4px;margin:-2px 0 14px}
+.ptg button{border:0;background:transparent;border-radius:11px;padding:9px 24px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15px;color:var(--sub);display:inline-flex;align-items:baseline;justify-content:center;gap:3px;cursor:pointer;white-space:nowrap}
+.ptg button:hover{color:var(--ink)}
+.ptg button b{font-size:17px;margin-left:6px}
+.ptg button small{font-size:11.5px}
+.ptg button.on{background:#fff;color:var(--accent2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+@media (max-width:600px){.ptg{display:flex}.ptg button{flex:1;padding:9px 6px;font-size:14px}.ptg button b{font-size:16px;margin-left:4px}}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .c12{grid-column:span 12}.c8{grid-column:span 8}.c4{grid-column:span 4}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}
 .card{background:var(--card);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px;min-width:0}
@@ -862,11 +861,11 @@ const DISTS=[...new Set(T.map(t=>t.d))].sort((a,b)=>T.filter(t=>t.d===b).length-
 const pages=()=>[{k:'mkt',n:'今週',s:'今週'},{k:'ttl',n:'作品',s:'作品'},{k:'fav',n:'気になる作品',s:'気になる'},...(GAIE()?[{k:'dist',n:'配給会社ごと',s:'各社'}]:[])];
 const ICON={ttl:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21"/>',fav:'<path d="m12 3.6 2.55 5.2 5.75.84-4.16 4.05.98 5.72L12 16.72l-5.12 2.69.98-5.72L3.7 9.64l5.75-.84z"/>',dist:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',pre:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',post:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',mkt:'<path d="M3 12h4l3-8 4 16 3-8h4"/>'};
 const F0={grp:'all',k:'all',sz:'all',d:'all',fav:false};
-let S={s:0,pg:'mkt',acct:'gaie',fv:{},f:{...F0},pv:'date',rk:'it',ps:'sat',pw:'tbl',cm:'it',cq:null,cp:null};
+let S={s:0,pg:'mkt',tg:'pre',acct:'gaie',fv:{},f:{...F0},pv:'date',rk:'it',ps:'sat',pw:'tbl',cm:'it',cq:null,cp:null};
 try{const v=JSON.parse(localStorage.getItem('crewAllS4')||'null');if(v&&v.v===1){S=Object.assign(S,v.S);S.f=Object.assign({...F0},v.S.f||{})}}catch(e){}
 if(!['gaie','ind'].includes(S.acct)&&!DISTS.includes(S.acct))S.acct='gaie';
 if(!S.fv||typeof S.fv!=='object')S.fv={};
-S.pg='mkt';
+S.pg='mkt';S.tg='pre';
 S.s=clamp(S.s|0,0,MAXBACK);
 const save=()=>{try{localStorage.setItem('crewAllS4',JSON.stringify({v:1,S}))}catch(e){}};
 const DIST=()=>DISTS.includes(S.acct);
@@ -1306,12 +1305,11 @@ function preBody(){
   return`<div class="card"><div class="vsw">${segB('pv',v,[['date','公開日ごと'],['wkd','週末ごと'],['rank','順位'],['cmp','並べて比べる']],'st')}</div>${v==='date'?preDate():v==='wkd'?`<div class="sub-h">公開週末ごとの顔ぶれ<small>公開前の全作品（${SN.pre.length}本）を、最初の週末ごとに</small></div>${crowdHTML()}`:v==='rank'?preRank():preCmp()}</div>`;
 }
 
-const SEC={post:['公開後の作品',()=>`公開8週目まで（${SN.post.length}本）。鑑賞後アンケートの数字`],pre:['公開前の作品',()=>`公開12週前から公開まで（${SN.pre.length}本）。週1回の調査の数字`]};
+const SEC={pre:['公開前の作品',()=>`公開12週前から公開までの全作品（${SN.pre.length}本）。週1回の調査の数字`],post:['公開後の作品',()=>`公開8週目までの全作品（${SN.post.length}本）。鑑賞後アンケートの数字`]};
 function pageTtl(){
-  const sec=k=>`<section class="sec" id="sec-${k}"><div class="sec-h"><h2>${SEC[k][0]}</h2><span class="pg-q">${SEC[k][1]()}</span></div>${k==='post'?postBody():preBody()}</section>`;
-  return head('作品',`公開12週前から公開8週目までの全作品（${SN.post.length+SN.pre.length}本）`)+`<div class="sec-j">${['post','pre'].map(k=>`<button class="sec-jb" data-sec="${k}">${SEC[k][0]}<b class="num">${SN[k].length}</b><small>本</small></button>`).join('')}</div>`+sec('post')+sec('pre');
+  const k=S.tg==='post'?'post':'pre';
+  return head('作品',SEC[k][1]())+`<div class="ptg">${['pre','post'].map(x=>`<button class="${x===k?'on':''}" data-st="tg" data-v="${x}">${SEC[x][0]}<b class="num">${SN[x].length}</b><small>本</small></button>`).join('')}</div>`+(k==='post'?postBody():preBody());
 }
-function goSec(k){const el=document.getElementById('sec-'+k);if(!el)return scrollTo(0,0);const hh=(document.querySelector('.top')||{offsetHeight:0}).offsetHeight;scrollTo({top:el.getBoundingClientRect().top+scrollY-hh-12})}
 /* ③ 公開後 */
 const rkC=r=>r<=10?r+'<span class="u">位</span>':'<span style="color:var(--sub-weak)">—</span>';
 const PM={sat:{n:'満足度',k:'srk'},wom:{n:'口コミ',k:'wrk'},nf:{n:'ふだん来ない人',k:'frk'}};
@@ -1518,11 +1516,10 @@ $('#btnGuide').addEventListener('click',openGuide);
 $('#scrim').addEventListener('click',closePanel);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-pg],[data-f],[data-st],[data-fs],[data-own],[data-id],[data-act],[data-acct],[data-jump],[data-cmp],[data-cmprm],[data-cmpx],[data-cmpj],[data-lk],[data-fav],[data-ffav],[data-go],[data-sec]');if(!b)return;
+  const b=e.target.closest('[data-pg],[data-f],[data-st],[data-fs],[data-own],[data-id],[data-act],[data-acct],[data-jump],[data-cmp],[data-cmprm],[data-cmpx],[data-cmpj],[data-lk],[data-fav],[data-ffav],[data-go]');if(!b)return;
   if(b.matches('select'))return;
   if(b.dataset.pg){S.pg=b.dataset.pg;closePanel();render();scrollTo(0,0);return}
-  if(b.dataset.sec){goSec(b.dataset.sec);return}
-  if(b.dataset.go){const[pg,...kv]=b.dataset.go.split(':'),sc=pg==='pre'||pg==='post';S.pg=sc?'ttl':pg;for(let i=0;i<kv.length;i+=2)S[kv[i]]=kv[i+1];closePanel();render();sc?goSec(pg):scrollTo(0,0);return}
+  if(b.dataset.go){const[pg,...kv]=b.dataset.go.split(':');if(pg==='pre'||pg==='post'){S.pg='ttl';S.tg=pg}else S.pg=pg;for(let i=0;i<kv.length;i+=2)S[kv[i]]=kv[i+1];closePanel();render();scrollTo(0,0);return}
   if(b.dataset.f){S.f[b.dataset.f]=b.dataset.v;render();return}
   if(b.dataset.st){S[b.dataset.st]=b.dataset.v;render();return}
   if(b.dataset.ffav){S.f.fav=!S.f.fav;render();return}
@@ -1530,9 +1527,9 @@ document.addEventListener('click',e=>{
   if(b.dataset.cmp||b.dataset.cmprm){const[k,id]=(b.dataset.cmp||b.dataset.cmprm).split(':');cmpToggle(k,+id);return}
   if(b.dataset.cmpx){const[a,k]=b.dataset.cmpx.split(':');S['c'+k]=a==='clr'?[]:null;render();return}
   if(b.dataset.cmpj){const p=SN.pre.find(x=>x.t.id===+b.dataset.cmpj);if(!p)return;const ms=SN.pre.filter(q=>q.t.id!==p.t.id&&Math.abs(days(q.t.o,p.t.o))<=3).sort((x,y)=>y.it-x.it).slice(0,3),a=[];
-    [p,...ms].forEach(q=>a.push([q.t.id,freeSlot(a,q.t)]));S.cq=a;S.pg='ttl';S.pv='cmp';S.cm='it';closePanel();render();goSec('pre');return}
+    [p,...ms].forEach(q=>a.push([q.t.id,freeSlot(a,q.t)]));S.cq=a;S.pg='ttl';S.tg='pre';S.pv='cmp';S.cm='it';closePanel();render();scrollTo(0,0);return}
   if(b.dataset.acct){S.acct=b.dataset.acct;S.f.fav=false;S.f.d='all';S.pg='fav';S.cq=S.cp=null;closePanel();render();scrollTo(0,0);return}
-  if(b.dataset.jump){S.pg='ttl';S.pv='date';S.f={...F0};closePanel();render();const el=document.getElementById('dg-'+b.dataset.jump);if(el){const hh=(document.querySelector('.top')||{offsetHeight:0}).offsetHeight;scrollTo({top:el.getBoundingClientRect().top+scrollY-hh-12})}else goSec('pre');return}
+  if(b.dataset.jump){S.pg='ttl';S.tg='pre';S.pv='date';S.f={...F0};closePanel();render();const el=document.getElementById('dg-'+b.dataset.jump);if(el){const hh=(document.querySelector('.top')||{offsetHeight:0}).offsetHeight;scrollTo({top:el.getBoundingClientRect().top+scrollY-hh-12})}else scrollTo(0,0);return}
   if(b.dataset.lk){openPanel(+b.dataset.lk,1);return}
   if(b.dataset.act==='close'){closePanel();return}
   if(b.dataset.act==='guide'){openGuide();return}
