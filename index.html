@@ -336,22 +336,6 @@ body.gaie .cal-bar i{background:var(--all)}
 body.gaie .bo-bar i{background:var(--all)}
 .bo-v{text-align:right;font-size:15px}
 .bo-w{font-size:11.5px;color:var(--sub);white-space:nowrap}
-.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
-.pd{all:unset;cursor:pointer;position:relative;border-radius:16px;overflow:hidden;background:#111;color:#fff;min-height:200px;display:flex;align-items:flex-end;box-shadow:0 6px 18px rgba(40,30,20,.16)}
-.pd-bg{position:absolute;inset:0}
-.pd::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,8,12,.9) 10%,rgba(8,8,12,.25) 80%);pointer-events:none}
-.pd-in{position:relative;z-index:1;padding:14px;display:flex;gap:12px;align-items:flex-end;width:100%;box-sizing:border-box}
-.pd-po{display:block;width:64px;flex:none;aspect-ratio:2/3;border-radius:6px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.5)}
-.pd.own .pd-po{outline:3px solid #8fb6e3;outline-offset:2px}
-.pd-tx{min-width:0;display:flex;flex-direction:column;gap:2px}
-.pd-rk{font-family:'Nunito';font-weight:900;font-size:30px;line-height:1}
-.pd-rk small{font-size:13px;margin-left:2px}
-.pd-t{font-weight:700;font-size:13.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pd-s{font-size:11px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pd-v{font-family:'Nunito','Noto Sans JP';font-weight:800;font-size:19px}
-.pd-x{display:flex;gap:6px;align-items:center;font-size:11px;min-height:16px}
-.pd-x .mv{background:rgba(255,255,255,.16);color:#fff;border-radius:6px;padding:0 5px}
-.pd-sk{opacity:.85}
 .rr .th-po{width:26px;height:39px}
 .rr.own .th-po{outline:2px solid var(--own);outline-offset:1px}
 .rr .rt{flex-direction:row;align-items:center;gap:8px}
@@ -382,8 +366,6 @@ body.gaie .bo-bar i{background:var(--all)}
   .bo-w{display:none}
   .bo-bar{grid-column:3/5;grid-row:2;height:6px;margin-top:-4px}
   .bo-n,.bo-po{grid-row:1/3}
-  .pod{grid-template-columns:1fr}
-  .pd{min-height:150px}
   .ncard .msk{position:static;margin-top:4px}
   .cal-col{width:96px}
   .tb td.nmc{min-width:200px}
@@ -1178,9 +1160,6 @@ function spark(t,j,own){
   const W=84,H=24,lo=Math.min(...a),hi=Math.max(lo+1.2,Math.max(...a)),x=i=>3+i/(a.length-1)*(W-8),y=v=>H-4-(v-lo)/(hi-lo)*(H-8),c=own?'#2d5f96':'#8f9aa5';
   return`<svg class="sk" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${a.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(a.length-1).toFixed(1)}" cy="${y(a[a.length-1]).toFixed(1)}" r="2.4" fill="${c}"/></svg>`;
 }
-function podHTML(cur,M,x){
-  return`<div class="pod">${cur.slice(0,3).map((p,i)=>`<button class="pd${isFav(p.t)?' own':''}" data-id="${p.t.id}"><span class="pd-bg">${wideArt(p.t,400,260)}</span><span class="pd-in"><span class="pd-po">${poster(p.t)}</span><span class="pd-tx"><span class="pd-rk">${i+1}<small>位</small></span><span class="pd-t">${esc(p.t.n)}</span><span class="pd-s">${esc(p.t.d)}・${M.sub(p).replace(/<[^>]+>/g,'')}</span><span class="pd-v">${M.fmt(M.val(p))}</span><span class="pd-x">${x?x[i]:''}</span></span></span></button>`).join('')}</div>`;
-}
 const SNC={};const snapC=s=>SNC[s]||(SNC[s]=snap(s));
 const hasPrev=()=>NW-1-(S.s+1)>=1;
 const RKM={
@@ -1300,11 +1279,11 @@ function preRank(){
   if(hasPrev())M.list(snapC(S.s+1)).slice(0,M.k).forEach((p,i)=>pi[p.t.id]=i+1);
   const sk=mk==='it'?new Map(cur.slice(0,10).map(p=>[p.t.id,streakOf(p.t.id)])):new Map(),M2={...M,sub:p=>M.sub(p)+((sk.get(p.t.id)||0)>=2?`・${sk.get(p.t.id)}週続けて上位10`:'')};
   const mv=(p,i)=>mvTag(pi[p.t.id],i+1),mx=Math.max(...cur.map(M.val),1);
-  const rows=cur.map((p,i)=>{if(cur.length>=3&&i<3)return'';const own=isFav(p.t);
+  const rows=cur.map((p,i)=>{const own=isFav(p.t);
     return`<div class="rr${own?' own':''}"><span class="rk-n">${i+1}</span>${mv(p,i)||'<span></span>'}<div class="rt">${po(p.t,'th-po','xs')}<div>${tname(p.t,'rk-t')}<small>${esc(p.t.d)}・${M2.sub(p)}</small></div></div><span class="rk-b"><i style="width:${M.val(p)/mx*100}%"></i></span><span class="rk-v num">${M.fmt(M.val(p))}</span></div>`}).join('');
   const out=SN.pre.some(p=>isFav(p.t))&&!cur.some(p=>isFav(p.t));
   return`<div class="flt">${segB('rk',mk,Object.entries(RKM).map(([k,v])=>[k,v.n]),'st')}<span class="note" style="margin:0">${M.d}</span></div>
-    ${cur.length>=3?podHTML(cur,M2,cur.slice(0,3).map(mv)):''}<div class="rk">${rows||'<p class="note">この週は該当する作品がありません。</p>'}</div>
+    <div class="rk">${rows||'<p class="note">この週は該当する作品がありません。</p>'}</div>
     <p class="note">▲▼は前の週の順位からの動き。${mk==='it'?'「○週続けて上位10」は、観たい率の上位10に続けて入っている週数（2週以上）。':''}「初」は前の週は${M.k}位より下か、調べていなかった作品。下位の一覧は作りません。すべての作品の数字は「公開日ごと」で見られます。${out?'気になる作品の順位は「気になる作品」で見られます。':''}</p>`;
 }
 function preCmp(){
