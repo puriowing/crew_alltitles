@@ -67,6 +67,14 @@ body.client .acct{border-style:solid}
 .pg-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .pg-head h1{font-size:23px;font-weight:900}
 .pg-q{color:var(--sub);font-size:13.5px}
+.sec-j{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 0}
+.sec-jb{display:inline-flex;align-items:baseline;gap:4px;border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:5px 14px;font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.sec-jb:hover{border-color:var(--accent);color:var(--accent2)}
+.sec-jb b{font-size:15px;margin-left:4px;color:var(--ink)}
+.sec-jb small{font-size:11px;color:var(--sub)}
+.sec{margin-top:24px}
+.sec-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.sec-h h2{font-size:19px;font-weight:900}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .c12{grid-column:span 12}.c8{grid-column:span 8}.c4{grid-column:span 4}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}
 .card{background:var(--card);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px;min-width:0}
@@ -851,8 +859,8 @@ const woy=d=>Math.min(51,Math.floor(days(d,new Date(d.getFullYear(),0,1))/7));
 
 /* 状態 */
 const DISTS=[...new Set(T.map(t=>t.d))].sort((a,b)=>T.filter(t=>t.d===b).length-T.filter(t=>t.d===a).length);
-const pages=()=>[{k:'mkt',n:'今週',s:'今週'},{k:'pre',n:'公開前の作品',s:'公開前'},{k:'post',n:'公開後の作品',s:'公開後'},{k:'fav',n:'気になる作品',s:'気になる'},...(GAIE()?[{k:'dist',n:'配給会社ごと',s:'各社'}]:[])];
-const ICON={fav:'<path d="m12 3.6 2.55 5.2 5.75.84-4.16 4.05.98 5.72L12 16.72l-5.12 2.69.98-5.72L3.7 9.64l5.75-.84z"/>',dist:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',pre:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',post:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',mkt:'<path d="M3 12h4l3-8 4 16 3-8h4"/>'};
+const pages=()=>[{k:'mkt',n:'今週',s:'今週'},{k:'ttl',n:'作品',s:'作品'},{k:'fav',n:'気になる作品',s:'気になる'},...(GAIE()?[{k:'dist',n:'配給会社ごと',s:'各社'}]:[])];
+const ICON={ttl:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21"/>',fav:'<path d="m12 3.6 2.55 5.2 5.75.84-4.16 4.05.98 5.72L12 16.72l-5.12 2.69.98-5.72L3.7 9.64l5.75-.84z"/>',dist:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',pre:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',post:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',mkt:'<path d="M3 12h4l3-8 4 16 3-8h4"/>'};
 const F0={grp:'all',k:'all',sz:'all',d:'all',fav:false};
 let S={s:0,pg:'mkt',acct:'gaie',fv:{},f:{...F0},pv:'date',rk:'it',ps:'sat',pw:'tbl',cm:'it',cq:null,cp:null};
 try{const v=JSON.parse(localStorage.getItem('crewAllS4')||'null');if(v&&v.v===1){S=Object.assign(S,v.S);S.f=Object.assign({...F0},v.S.f||{})}}catch(e){}
@@ -1198,7 +1206,7 @@ function qBox(t,withName){const q=ownQ(t);if(!q)return'';
 function matesHTML(p){
   const sn=SN,ms=sn.pre.filter(q=>q.t.id!==p.t.id&&Math.abs(days(q.t.o,p.t.o))<=3).sort((a,b)=>b.it-a.it);
   const pos=ms.filter(q=>q.it>p.it).length+1;
-  const jump=`<button class="lnk" data-jump="${+p.t.o}">公開前のページで、この日の並びを見る</button>`;
+  const jump=`<button class="lnk" data-jump="${+p.t.o}">公開日ごとの一覧で、この日の並びを見る</button>`;
   if(!ms.length)return`<div class="mt"><div class="oc-sh">同じ週末に公開する作品</div><p class="note" style="margin:4px 0 0">前後3日に公開するほかの作品は、この週の調査にはありません。</p>${jump}</div>`;
   const cj=`<div class="mt-a"><button class="lnk" data-cmpj="${p.t.id}">この顔ぶれを並べて比べる</button>${jump}</div>`;
   return`<div class="mt"><div class="oc-sh">同じ週末に公開する作品<span>前後3日・${ms.length}本。この作品の観たい率は ${pos}番目／${ms.length+1}本</span></div>
@@ -1293,27 +1301,33 @@ function preCmp(){
     <div class="sub-h" style="margin-top:4px">${met==='cr'?'':'公開までの'}${mn}：全作品の現在地</div>${chart(cmpDraw,c,'cmpch')}${cmpList(c,'q')}
     <p class="note">横は公開まであと何週か、縦はこの週の調査の${mn}。灰色の帯は、公開まで同じ週数だった全作品の半数が入る幅です。帯より上にある作品は、同じ時期の作品より${{it:'観たい人が多い',aw:'知られている',cr:'知った人が観たい気持ちになっている'}[met]}作品です。${met==='cr'?`知っている人のうち観たい人は、観たい率÷認知率。認知率が${CRMIN}%未満の作品は、知っている人が少なく数字がぶれるため出していません。`:''}グラフの作品か下の一覧から選ぶと、これまでの線が出ます（4本まで）。「詳細」で、その作品のくわしい動きが開きます。</p>`;
 }
-function pagePre(){
+function preBody(){
   const v=['wkd','rank','cmp'].includes(S.pv)?S.pv:'date';
-  return head('公開前の作品',`公開12週前から公開までの全作品（${SN.pre.length}本）。週1回の調査の数字`)+`<div class="card"><div class="vsw">${segB('pv',v,[['date','公開日ごと'],['wkd','週末ごと'],['rank','順位'],['cmp','並べて比べる']],'st')}</div>${v==='date'?preDate():v==='wkd'?`<div class="sub-h">公開週末ごとの顔ぶれ<small>公開前の全作品（${SN.pre.length}本）を、最初の週末ごとに</small></div>${crowdHTML()}`:v==='rank'?preRank():preCmp()}</div>`;
+  return`<div class="card"><div class="vsw">${segB('pv',v,[['date','公開日ごと'],['wkd','週末ごと'],['rank','順位'],['cmp','並べて比べる']],'st')}</div>${v==='date'?preDate():v==='wkd'?`<div class="sub-h">公開週末ごとの顔ぶれ<small>公開前の全作品（${SN.pre.length}本）を、最初の週末ごとに</small></div>${crowdHTML()}`:v==='rank'?preRank():preCmp()}</div>`;
 }
 
+const SEC={post:['公開後の作品',()=>`公開8週目まで（${SN.post.length}本）。鑑賞後アンケートの数字`],pre:['公開前の作品',()=>`公開12週前から公開まで（${SN.pre.length}本）。週1回の調査の数字`]};
+function pageTtl(){
+  const sec=k=>`<section class="sec" id="sec-${k}"><div class="sec-h"><h2>${SEC[k][0]}</h2><span class="pg-q">${SEC[k][1]()}</span></div>${k==='post'?postBody():preBody()}</section>`;
+  return head('作品',`公開12週前から公開8週目までの全作品（${SN.post.length+SN.pre.length}本）`)+`<div class="sec-j">${['post','pre'].map(k=>`<button class="sec-jb" data-sec="${k}">${SEC[k][0]}<b class="num">${SN[k].length}</b><small>本</small></button>`).join('')}</div>`+sec('post')+sec('pre');
+}
+function goSec(k){const el=document.getElementById('sec-'+k);if(!el)return scrollTo(0,0);const hh=(document.querySelector('.top')||{offsetHeight:0}).offsetHeight;scrollTo({top:el.getBoundingClientRect().top+scrollY-hh-12})}
 /* ③ 公開後 */
 const rkC=r=>r<=10?r+'<span class="u">位</span>':'<span style="color:var(--sub-weak)">—</span>';
 const PM={sat:{n:'満足度',k:'srk'},wom:{n:'口コミ',k:'wrk'},nf:{n:'ふだん来ない人',k:'frk'}};
 const PTH=`<th class="r">満足度</th><th class="r">口コミで<br>観に来た人</th><th class="r">ふだん映画館に<br>来ない人</th>`;
 const ptd=p=>`<td class="v">${rkC(p.srk)}</td><td class="v">${rkC(p.wrk)}</td><td class="v">${rkC(p.frk)}</td>`;
-function pagePost(){
-  const pw=S.pw==='aud'?'aud':'tbl',hd=head('公開後の作品',`公開8週目までの全作品（${SN.post.length}本）。鑑賞後アンケートの数字`),sw=`<div class="vsw">${segB('pw',pw,[['tbl','表'],['aud','客層ごとの顔ぶれ']],'st')}</div>`;
-  if(pw==='aud')return hd+`<div class="card">${sw}${postAud()}</div>`;
-  if(!SN.post.length)return hd+`<div class="card">${sw}<p class="note">この週の調査では、公開8週目までの作品はありません。</p></div>`;
+function postBody(){
+  const pw=S.pw==='aud'?'aud':'tbl',sw=`<div class="vsw">${segB('pw',pw,[['tbl','表'],['aud','客層ごとの顔ぶれ']],'st')}</div>`;
+  if(pw==='aud')return`<div class="card">${sw}${postAud()}</div>`;
+  if(!SN.post.length)return`<div class="card">${sw}<p class="note">この週の調査では、公開8週目までの作品はありません。</p></div>`;
   const ps=['sat','wom','nf','date'].includes(S.ps)?S.ps:'sat',byD=(x,y)=>x.n-y.n||x.t.n.localeCompare(y.t.n,'ja');
   let a=SN.post.slice();
   if(ps==='date')a.sort(byD);else{const k=PM[ps].k;a.sort((x,y)=>(x[k]<=10?x[k]:99)-(y[k]<=10?y[k]:99)||byD(x,y))}
   const rows=a.map(p=>{const own=isFav(p.t),r=ps==='date'?'':(p[PM[ps].k]<=10?p[PM[ps].k]:'');return`<tr class="row${own?' own':''}" data-id="${p.t.id}"><td class="v rkc">${r}</td>${nmCell(p.t,`${esc(p.t.n)}<small>${esc(p.t.k)}<span class="mo">・${esc(p.t.d)}</span></small>`)}
     <td class="ds hm">${esc(p.t.d)}</td><td class="ds">${md(p.t.o)}<br><span class="wl">${wlab(p.n)}</span></td><td class="ds">${esc(p.t.aud)}</td>${ptd(p)}</tr>`}).join('');
   const nt={sat:'満足度の上位10作品を順位どおりに。',wom:'観ようと決めた理由に「口コミ・評判」を選んだ人の割合の、上位10作品を順位どおりに。',nf:'ふだん映画館に来ない人（年1回以下・初めて）の割合の、上位10作品を順位どおりに。',date:'公開日の新しい順。'}[ps]+(ps==='date'?'':'11位より下の作品は順位を出さず、公開日の新しい順に並べます。');
-  return hd+`<div class="card">${sw}<div class="flt">${segB('ps',ps,[['sat','満足度'],['wom','口コミ'],['nf','ふだん来ない人'],['date','公開日']],'st')}<span class="note" style="margin:0">${nt}</span></div>
+  return`<div class="card">${sw}<div class="flt">${segB('ps',ps,[['sat','満足度'],['wom','口コミ'],['nf','ふだん来ない人'],['date','公開日']],'st')}<span class="note" style="margin:0">${nt}</span></div>
     <div class="tw"><table class="tb"><tr><th class="r">順位</th><th>作品</th><th class="hm">配給</th><th>公開日</th><th>主な客層</th>${PTH}</tr>${rows}</table></div>
     <p class="note">すべて、参加している映画館の鑑賞後アンケートから。満足度・口コミ・ふだん来ない人は、上位10作品だけ順位を出しています。主な客層は、観た人の中でいちばん多い性別×年代（または親子連れ）。</p></div>`;
 }
@@ -1483,8 +1497,9 @@ function render(){
   document.body.classList.toggle('gaie',GAIE());document.body.classList.toggle('client',!GAIE());
   $('#tabs').innerHTML=pages().map(p=>`<button class="tab${S.pg===p.k?' on':''}" data-pg="${p.k}">${p.n}</button>`).join('');
   $('#bnav').innerHTML=pages().map(p=>`<button class="${S.pg===p.k?'on':''}" data-pg="${p.k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[p.k]}</svg>${p.s}</button>`).join('');
+  if(S.pg==='pre'||S.pg==='post')S.pg='ttl';
   if(!pages().some(p=>p.k===S.pg))S.pg='mkt';
-  const fn={mkt:pageMkt,pre:pagePre,post:pagePost,fav:pageFav,dist:pageDist}[S.pg]||pageMkt;
+  const fn={mkt:pageMkt,ttl:pageTtl,fav:pageFav,dist:pageDist}[S.pg]||pageMkt;
   $('#main').innerHTML=fn()+`<p class="note" style="margin-top:22px">数字の見方 <button class="btn sm" data-act="guide">用語と調査について</button></p>`;
   $('#wkPrev').disabled=S.s>=MAXBACK;$('#wkNext').disabled=S.s<=0;$('#wkSel').value=S.s;$('#acctSel').value=S.acct;
   mountCharts();save();
@@ -1503,10 +1518,11 @@ $('#btnGuide').addEventListener('click',openGuide);
 $('#scrim').addEventListener('click',closePanel);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-pg],[data-f],[data-st],[data-fs],[data-own],[data-id],[data-act],[data-acct],[data-jump],[data-cmp],[data-cmprm],[data-cmpx],[data-cmpj],[data-lk],[data-fav],[data-ffav],[data-go]');if(!b)return;
+  const b=e.target.closest('[data-pg],[data-f],[data-st],[data-fs],[data-own],[data-id],[data-act],[data-acct],[data-jump],[data-cmp],[data-cmprm],[data-cmpx],[data-cmpj],[data-lk],[data-fav],[data-ffav],[data-go],[data-sec]');if(!b)return;
   if(b.matches('select'))return;
   if(b.dataset.pg){S.pg=b.dataset.pg;closePanel();render();scrollTo(0,0);return}
-  if(b.dataset.go){const[pg,...kv]=b.dataset.go.split(':');S.pg=pg;for(let i=0;i<kv.length;i+=2)S[kv[i]]=kv[i+1];closePanel();render();scrollTo(0,0);return}
+  if(b.dataset.sec){goSec(b.dataset.sec);return}
+  if(b.dataset.go){const[pg,...kv]=b.dataset.go.split(':'),sc=pg==='pre'||pg==='post';S.pg=sc?'ttl':pg;for(let i=0;i<kv.length;i+=2)S[kv[i]]=kv[i+1];closePanel();render();sc?goSec(pg):scrollTo(0,0);return}
   if(b.dataset.f){S.f[b.dataset.f]=b.dataset.v;render();return}
   if(b.dataset.st){S[b.dataset.st]=b.dataset.v;render();return}
   if(b.dataset.ffav){S.f.fav=!S.f.fav;render();return}
@@ -1514,9 +1530,9 @@ document.addEventListener('click',e=>{
   if(b.dataset.cmp||b.dataset.cmprm){const[k,id]=(b.dataset.cmp||b.dataset.cmprm).split(':');cmpToggle(k,+id);return}
   if(b.dataset.cmpx){const[a,k]=b.dataset.cmpx.split(':');S['c'+k]=a==='clr'?[]:null;render();return}
   if(b.dataset.cmpj){const p=SN.pre.find(x=>x.t.id===+b.dataset.cmpj);if(!p)return;const ms=SN.pre.filter(q=>q.t.id!==p.t.id&&Math.abs(days(q.t.o,p.t.o))<=3).sort((x,y)=>y.it-x.it).slice(0,3),a=[];
-    [p,...ms].forEach(q=>a.push([q.t.id,freeSlot(a,q.t)]));S.cq=a;S.pg='pre';S.pv='cmp';S.cm='it';closePanel();render();scrollTo(0,0);return}
+    [p,...ms].forEach(q=>a.push([q.t.id,freeSlot(a,q.t)]));S.cq=a;S.pg='ttl';S.pv='cmp';S.cm='it';closePanel();render();goSec('pre');return}
   if(b.dataset.acct){S.acct=b.dataset.acct;S.f.fav=false;S.f.d='all';S.pg='fav';S.cq=S.cp=null;closePanel();render();scrollTo(0,0);return}
-  if(b.dataset.jump){S.pg='pre';S.pv='date';S.f={...F0};closePanel();render();const el=document.getElementById('dg-'+b.dataset.jump);if(el){const hh=(document.querySelector('.top')||{offsetHeight:0}).offsetHeight;scrollTo({top:el.getBoundingClientRect().top+scrollY-hh-12})}else scrollTo(0,0);return}
+  if(b.dataset.jump){S.pg='ttl';S.pv='date';S.f={...F0};closePanel();render();const el=document.getElementById('dg-'+b.dataset.jump);if(el){const hh=(document.querySelector('.top')||{offsetHeight:0}).offsetHeight;scrollTo({top:el.getBoundingClientRect().top+scrollY-hh-12})}else goSec('pre');return}
   if(b.dataset.lk){openPanel(+b.dataset.lk,1);return}
   if(b.dataset.act==='close'){closePanel();return}
   if(b.dataset.act==='guide'){openGuide();return}
