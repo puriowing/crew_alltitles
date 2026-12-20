@@ -721,6 +721,36 @@ details.mx[open] summary{margin-bottom:6px}
   .acct .sel{max-width:108px;min-width:0;padding:5px 8px;font-size:12px;text-overflow:ellipsis}
 }
 .top{padding-top:env(safe-area-inset-top)}
+
+.ag{display:grid;grid-template-columns:64px repeat(5,minmax(0,1fr));gap:6px;align-items:stretch}
+.ag-o{grid-template-columns:64px minmax(0,1fr);margin-top:6px}
+.ag-h{font-size:11.5px;color:var(--sub);text-align:center;font-weight:700;padding-bottom:2px}
+.ag-r{font-size:12px;font-weight:700;color:var(--ink2);align-self:center}
+.ag-c{background:#f6f7f8;border:1px solid var(--rule);border-radius:10px;padding:8px;min-height:96px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ag-c.emp{background:transparent;border-style:dashed}
+.ag-ct{display:flex;align-items:baseline;gap:6px}
+.ag-cl{display:none;font-size:12px;font-weight:700;color:var(--ink2)}
+.ag-n{font-size:15px;font-weight:800;color:var(--ink)}
+.ag-n small{font-size:10.5px;color:var(--sub);margin-left:1px;font-weight:600}
+.ag-c.emp .ag-n{color:var(--sub-weak)}
+.ag-ps{display:flex;flex-wrap:wrap;gap:5px}
+.ag .ag-ps .cw-p{width:30px}
+.ag-o .ag-c{min-height:0}
+.pnb{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:12px;background:#fff}
+.pnb-r{display:flex;align-items:baseline;gap:8px;padding:9px 12px;font-size:12.5px;color:var(--ink2)}
+.pnb-r+.pnb-r{border-top:1px solid var(--rule)}
+.pnb-r>span:first-child{flex:1}
+.pnb-r b{font-size:17px;color:var(--ink)}
+.pnb-r b small{font-size:11px;margin-left:1px}
+.pnb-r>small{font-size:11px;color:var(--sub);min-width:3.5em;text-align:right}
+.pnb-n{color:var(--sub-weak)}
+@media (max-width:600px){
+  .ag,.ag-o{grid-template-columns:1fr}
+  .ag-h,.ag-r,.ag>span:first-child{display:none}
+  .ag-cl{display:inline}
+  .ag-c{min-height:0}
+  .ag .ag-ps .cw-p{width:26px}
+}
 </style>
 </head>
 <body>
@@ -827,6 +857,8 @@ const T=SRC.titles.map((x,i)=>{
 function gross(t,n){let g=t.G1;for(let i=2;i<=n;i++)g*=t.dec[i];return g}
 function cum(t,n){let c=0;for(let i=1;i<n;i++)c+=gross(t,i)*(i===1?1.55:1.85);return c+gross(t,n)}
 function satAt(t,n){return clamp(t.sat-(n-1)*.25+((hash(t.n)+n)%5-2)*.3,50,97)}
+function womAt(t,n){return clamp(7+24*t.q+(n-1)*1.6+((hash('w'+t.n)+n)%7-3)*.9,3,48)}
+function nfAt(t,n){return clamp(5+19*t.p+(t.aud==='親子連れ'?6:0)-(n-1)*.5+((hash('f'+t.n)+n)%7-3)*.8,3,42)}
 
 /* 市場の盛り上がり（見本） */
 function season(w){const g=(c,s,a)=>a*Math.exp(-Math.pow((w-c)/s,2));return g(17,1.6,3.6)+g(31,3,5.6)+g(51.5,1.5,4.2)+g(.3,1.3,3.8)+g(12,1.6,2.4)+g(46,1.8,1.2)}
@@ -840,7 +872,7 @@ const DISTS=[...new Set(T.map(t=>t.d))].sort((a,b)=>T.filter(t=>t.d===b).length-
 const pages=()=>[{k:'mkt',n:'今週',s:'今週'},{k:'pre',n:'公開前の作品',s:'公開前'},{k:'post',n:'公開後の作品',s:'公開後'},{k:'fav',n:'気になる作品',s:'気になる'},...(GAIE()?[{k:'dist',n:'配給会社ごと',s:'各社'}]:[])];
 const ICON={fav:'<path d="m12 3.6 2.55 5.2 5.75.84-4.16 4.05.98 5.72L12 16.72l-5.12 2.69.98-5.72L3.7 9.64l5.75-.84z"/>',dist:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',pre:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',post:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',mkt:'<path d="M3 12h4l3-8 4 16 3-8h4"/>'};
 const F0={grp:'all',k:'all',sz:'all',d:'all',fav:false};
-let S={s:0,pg:'mkt',acct:'gaie',fv:{},f:{...F0},pv:'date',rk:'it',ps:'g',pw:'tbl',cm:'it',cq:null,cp:null};
+let S={s:0,pg:'mkt',acct:'gaie',fv:{},f:{...F0},pv:'date',rk:'it',ps:'sat',pw:'tbl',cm:'it',cq:null,cp:null};
 try{const v=JSON.parse(localStorage.getItem('crewAllS4')||'null');if(v&&v.v===1){S=Object.assign(S,v.S);S.f=Object.assign({...F0},v.S.f||{})}}catch(e){}
 if(!['gaie','ind'].includes(S.acct)&&!DISTS.includes(S.acct))S.acct='gaie';
 if(!S.fv||typeof S.fv!=='object')S.fv={};
@@ -869,11 +901,13 @@ function snap(s){
     }else{
       const n=Math.floor(-dU/7)+1;if(n>8)return;
       const g=gross(t,n),pg=n>1?gross(t,n-1):null;
-      post.push({t,n,g,wow:pg?g/pg*100:null,c:cum(t,n),sat:satAt(t,n)});
+      post.push({t,n,g,wow:pg?g/pg*100:null,c:cum(t,n),sat:satAt(t,n),wom:womAt(t,n),nf:nfAt(t,n)});
     }
   });
   pre.sort((a,b)=>b.it-a.it).forEach((x,i)=>x.rk=i+1);
   post.slice().sort((a,b)=>b.sat-a.sat).forEach((x,i)=>x.srk=i+1);
+  post.slice().sort((a,b)=>b.wom-a.wom).forEach((x,i)=>x.wrk=i+1);
+  post.slice().sort((a,b)=>b.nf-a.nf).forEach((x,i)=>x.frk=i+1);
   return{j,wd,pre,post};
 }
 let SN=snap(S.s);
@@ -1011,14 +1045,6 @@ function cmpPreCfg(met){
     return{t,x:-days(t.o,SN.wd)/7,v,own:isFav(t),slot,trail,tp}});
   const B=GB.map(b=>({x:b.w+3/7,lo:b.lo,md:b.md,hi:b.hi})),sc=scOf([...B.map(b=>b.hi),...pts.map(q=>q.v),...pts.flatMap(q=>q.trail?q.trail.map(r=>r.v):[])]);
   return{kind:'q',xs:-12.45,xe:0,band:B,pts,hi:sc.hi,st:sc.st,yl:v=>v+'%',xl:(x,mob)=>x===0?'公開日':(mob&&x%3)?'':`${-x}週前`,xt:[...Array(13)].map((_,i)=>i-12),rel:1};
-}
-function cmpPostCfg(){
-  const sm=new Map(cmpGet('p')),PB=postBand();
-  const pts=SN.post.map(p=>{const t=p.t,v=p.g/t.G1*100,slot=sm.has(t.id)?sm.get(t.id):-1,bw=PB.find(b=>b.x===p.n);
-    const trail=slot>=0?[...Array(p.n)].map((_,i)=>({x:i+1,v:gross(t,i+1)/t.G1*100})):null;
-    const tp=`<b>${esc(t.n)}</b><div class="r"><span>${esc(t.d)}</span><span>公開${p.n}週目</span></div><div class="r"><span>この週末の興収</span><span>${yenT(p.g)}</span></div><div class="r"><span>初週末の興収</span><span>${yenT(t.G1)}</span></div><div class="r"><span>初週末を100として</span><span>${Math.round(v)}</span></div>${bw&&p.n>1?`<div class="r"><span>同じ週の中央値</span><span>${Math.round(bw.md)}</span></div>`:''}<div class="tp-h">${slot>=0?'押すと線を消します':'押すと、公開からの線が出ます'}</div>`;
-    return{t,x:p.n,v,own:isFav(t),slot,trail,tp}});
-  return{kind:'p',xs:.55,xe:8.45,band:PB,pts,hi:100,st:20,yl:v=>v,xl:(x,mob)=>mob&&!(x%2)?'':`${x}週目`,xt:[1,2,3,4,5,6,7,8]};
 }
 function cmpDraw(el,c){
   const W=Math.max(300,el.clientWidth),mob=W<600,H=mob?330:430,m={l:mob?34:42,r:mob?14:118,t:22,b:30};
@@ -1217,20 +1243,20 @@ function favCard(p,lead){
   </div>`;
 }
 function favSug(){
-  const F=favs(),nf=p=>!F.has(p.t.n),a=SN.pre.filter(nf).sort((x,y)=>y.it-x.it).slice(0,5),b=SN.post.filter(nf).sort((x,y)=>y.g-x.g).slice(0,3);
+  const F=favs(),nf=p=>!F.has(p.t.n),a=SN.pre.filter(nf).sort((x,y)=>y.it-x.it).slice(0,5),b=SN.post.filter(nf).filter(p=>p.srk<=10).sort((x,y)=>x.srk-y.srk).slice(0,3);
   if(!a.length&&!b.length)return'';
-  const it=(p,pre)=>`<div class="fv-si">${po(p.t,'th-po','xs')}<button class="fv-sn" data-id="${p.t.id}"><b>${esc(p.t.n)}</b><small>${esc(p.t.d)}・${pre?`${md(p.t.o)}公開・観たい率 ${f1(p.it)}%`:`${wlab(p.n)}・週末興収 ${yenT(p.g)}`}</small></button><button class="btn sm fv-add" data-fav="${p.t.id}">${STAR(0)}入れる</button></div>`;
-  return`<div class="card" style="margin-top:16px"><div class="card-h"><h2>入れる作品の候補</h2><span class="d">公開前は観たい率、公開後は週末興収の上位から</span></div><div class="fv-sg">${a.map(p=>it(p,1)).join('')}${b.map(p=>it(p,0)).join('')}</div><p class="note">ほかの作品は、公開前の作品のカードや、作品のくわしい動きの「☆」から入れられます。</p></div>`;
+  const it=(p,pre)=>`<div class="fv-si">${po(p.t,'th-po','xs')}<button class="fv-sn" data-id="${p.t.id}"><b>${esc(p.t.n)}</b><small>${esc(p.t.d)}・${pre?`${md(p.t.o)}公開・観たい率 ${f1(p.it)}%`:`${wlab(p.n)}・満足度 ${p.srk}位`}</small></button><button class="btn sm fv-add" data-fav="${p.t.id}">${STAR(0)}入れる</button></div>`;
+  return`<div class="card" style="margin-top:16px"><div class="card-h"><h2>入れる作品の候補</h2><span class="d">公開前は観たい率、公開後は満足度の上位から</span></div><div class="fv-sg">${a.map(p=>it(p,1)).join('')}${b.map(p=>it(p,0)).join('')}</div><p class="note">ほかの作品は、公開前の作品のカードや、作品のくわしい動きの「☆」から入れられます。</p></div>`;
 }
 function pageFav(){
   const sn=SN,F=favs(),op=sn.pre.filter(p=>F.has(p.t.n)).sort((a,b)=>a.t.o-b.t.o||b.it-a.it),oq=sn.post.filter(p=>F.has(p.t.n)).sort((a,b)=>a.t.o-b.t.o),out=F.size-op.length-oq.length;
   let h=head('気になる作品',F.size?`追いかけている作品（${F.size}本）の、全作品（公開前${sn.pre.length}本・公開後${sn.post.length}本）の中での位置`:'追いかけたい作品を集めて、全作品の中での位置を見る');
-  if(!op.length&&!oq.length)return h+`<div class="card fv-empty"><div class="fv-e-ic">${STAR(0,30)}</div><b>${F.size?'この週に調べている気になる作品はありません':'気になる作品はまだありません'}</b><p>追いかけたい作品を入れておくと、公開までの伸び方・同じ週末に公開する作品・公開後の興収を、ここでまとめて見られます。どのページでも青い枠で目立つようになります。</p></div>`+favSug();
+  if(!op.length&&!oq.length)return h+`<div class="card fv-empty"><div class="fv-e-ic">${STAR(0,30)}</div><b>${F.size?'この週に調べている気になる作品はありません':'気になる作品はまだありません'}</b><p>追いかけたい作品を入れておくと、公開までの伸び方・同じ週末に公開する作品・公開後の評価を、ここでまとめて見られます。どのページでも青い枠で目立つようになります。</p></div>`+favSug();
   if(op.length)h+=`<div class="oc-grid">${op.map((p,i)=>favCard(p,i===0)).join('')}</div>`;
-  if(oq.length){const mx=Math.max(...sn.post.map(p=>p.g),1e-6),mq=DIST()?oq.filter(p=>isOwn(p.t)):[];
-    h+=`<div class="card" style="margin-top:16px"><div class="card-h"><h2>公開中の気になる作品</h2><span class="d">公開8週目まで</span></div><div class="tw"><table class="tb"><tr><th>作品</th><th class="hm">配給</th><th>公開日</th><th class="r">週末興収</th><th class="r">前週比</th><th class="r">累計興収</th><th>主な客層</th><th class="r">満足度</th></tr>
-      ${oq.map(p=>`<tr class="row own" data-id="${p.t.id}">${nmCell(p.t,`${esc(p.t.n)}<small>${esc(p.t.k)}<span class="mo">・${esc(p.t.d)}</span></small>`)}<td class="ds hm">${esc(p.t.d)}</td><td class="ds">${md(p.t.o)}<br><span class="wl">${wlab(p.n)}</span></td><td class="v">${yen(p.g)}<span class="gbar"><i style="width:${p.g/mx*100}%"></i></span></td><td class="v">${p.wow?Math.round(p.wow)+'<span class="u">%</span>':'<span class="dp new">初週</span>'}</td><td class="v">${yen(p.c)}</td><td class="ds">${esc(p.t.aud)}</td><td class="v">${p.srk<=10?`${p.srk}<span class="u">位</span>`:'<span style="color:var(--sub-weak)">—</span>'}</td></tr>`).join('')}</table></div>
-      <p class="note">週末興収の横棒は、公開中の全作品でいちばん多い作品を端にしています。満足度は上位10作品に入ったときだけ順位を出します。</p>
+  if(oq.length){const mq=DIST()?oq.filter(p=>isOwn(p.t)):[];
+    h+=`<div class="card" style="margin-top:16px"><div class="card-h"><h2>公開中の気になる作品</h2><span class="d">公開8週目まで</span></div><div class="tw"><table class="tb"><tr><th>作品</th><th class="hm">配給</th><th>公開日</th><th>主な客層</th>${PTH}</tr>
+      ${oq.map(p=>`<tr class="row own" data-id="${p.t.id}">${nmCell(p.t,`${esc(p.t.n)}<small>${esc(p.t.k)}<span class="mo">・${esc(p.t.d)}</span></small>`)}<td class="ds hm">${esc(p.t.d)}</td><td class="ds">${md(p.t.o)}<br><span class="wl">${wlab(p.n)}</span></td><td class="ds">${esc(p.t.aud)}</td>${ptd(p)}</tr>`).join('')}</table></div>
+      <p class="note">満足度・口コミ・ふだん来ない人は、公開中の全作品の中で上位10作品に入ったときだけ順位を出します。</p>
       ${mq.length?`<div class="oq-l"><div class="oc-sh">この週の問い</div>${mq.map(p=>qBox(p.t,1)).join('')}</div>`:''}</div>`}
   return h+(out>0?`<p class="note">ほか${out}本は、この週の調査の対象外です（公開12週より前か、公開9週目以降）。</p>`:'')+favSug()+`<p class="note">気になる作品は、作品のカードやくわしい動きの「☆」で入れたり外したりできます。青い枠は、どのページでも気になる作品です。${DIST()?'「？」は、この週の数字から自動で拾った、自社の作品ごとの問いです（1作品に1つ）。答えは作品ダッシュボード（詳細）で見られます。詳細を契約している作品は、答えが載っているページがそのまま開きます。':''}</p>`;
 }
@@ -1294,30 +1320,40 @@ function pagePre(){
 }
 
 /* ③ 公開後 */
-function postCmp(){
-  if(!SN.post.length)return'<p class="note">この週の調査では、公開8週目までの作品はありません。</p>';
-  const c=cmpPostCfg();
-  return`<div class="flt"><span class="note" style="margin:0">灰色の帯＝同じ週の全作品の半数が入る幅・点線＝中央値${favs().size?'・青い枠＝気になる作品':''}</span></div>
-    <div class="sub-h" style="margin-top:4px">週末興収の落ち方（初週末＝100）</div>${chart(cmpDraw,c,'cmpch')}${cmpList(c,'p')}
-    <p class="note">横は公開から何週目か、縦は初週末（金・土・日）の興収を100としたときの、その週末の興収。作品の大きさに関係なく、落ちにくさを比べられます。帯より上にある作品は、同じ週の作品より落ちにくい作品です。グラフの作品か下の一覧から選ぶと、公開からの線が出ます（4本まで）。金額は作品に重ねると出ます。</p>`;
-}
+const rkC=r=>r<=10?r+'<span class="u">位</span>':'<span style="color:var(--sub-weak)">—</span>';
+const PM={sat:{n:'満足度',k:'srk'},wom:{n:'口コミ',k:'wrk'},nf:{n:'ふだん来ない人',k:'frk'}};
+const PTH=`<th class="r">満足度</th><th class="r">口コミで<br>観に来た人</th><th class="r">ふだん映画館に<br>来ない人</th>`;
+const ptd=p=>`<td class="v">${rkC(p.srk)}</td><td class="v">${rkC(p.wrk)}</td><td class="v">${rkC(p.frk)}</td>`;
 function pagePost(){
-  const pw=S.pw==='cmp'?'cmp':'tbl',hd=head('公開後の作品',`公開8週目までの全作品（${SN.post.length}本）`),sw=`<div class="vsw">${segB('pw',pw,[['tbl','表'],['cmp','並べて比べる']],'st')}</div>`;
-  if(pw==='cmp')return hd+`<div class="card">${sw}${postCmp()}</div>`;
-  const ps=['g','lg','sat'].includes(S.ps)?S.ps:'g',mx=Math.max(...SN.post.map(p=>p.g),1e-6);
+  const pw=S.pw==='aud'?'aud':'tbl',hd=head('公開後の作品',`公開8週目までの全作品（${SN.post.length}本）。鑑賞後アンケートの数字`),sw=`<div class="vsw">${segB('pw',pw,[['tbl','表'],['aud','客層ごとの顔ぶれ']],'st')}</div>`;
+  if(pw==='aud')return hd+`<div class="card">${sw}${postAud()}</div>`;
+  if(!SN.post.length)return hd+`<div class="card">${sw}<p class="note">この週の調査では、公開8週目までの作品はありません。</p></div>`;
+  const ps=['sat','wom','nf','date'].includes(S.ps)?S.ps:'sat',byD=(x,y)=>x.n-y.n||x.t.n.localeCompare(y.t.n,'ja');
   let a=SN.post.slice();
-  if(ps==='g')a.sort((x,y)=>y.g-x.g);
-  else if(ps==='lg')a.sort((x,y)=>((y.n>=3)-(x.n>=3))||(x.n>=3?(y.wow-x.wow):(y.g-x.g)));
-  else a.sort((x,y)=>(x.srk<=10?x.srk:99)-(y.srk<=10?y.srk:99)||y.g-x.g);
-  const rkOf=(p,i)=>ps==='g'?i+1:ps==='lg'?(p.n>=3?i+1:''):(p.srk<=10?p.srk:'');
-  const rows=a.map((p,i)=>{const own=isFav(p.t),r=rkOf(p,i);return`<tr class="row${own?' own':''}" data-id="${p.t.id}"><td class="v rkc">${r}</td>${nmCell(p.t,`${esc(p.t.n)}<small>${esc(p.t.k)}<span class="mo">・${esc(p.t.d)}</span></small>`)}
-    <td class="ds hm">${esc(p.t.d)}</td><td class="ds">${md(p.t.o)}<br><span class="wl">${wlab(p.n)}</span></td>
-    <td class="v">${yen(p.g)}<span class="gbar"><i style="width:${p.g/mx*100}%"></i></span></td><td class="v">${p.wow?Math.round(p.wow)+'<span class="u">%</span>':'<span class="dp new">初週</span>'}</td><td class="v">${yen(p.c)}</td>
-    <td class="ds">${esc(p.t.aud)}</td><td class="v">${p.srk<=10?p.srk+'<span class="u">位</span>':'<span style="color:var(--sub-weak)">—</span>'}</td></tr>`}).join('');
-  const nt={g:'週末興収の多い順。',lg:'公開3週目以降の作品を、週末興収の前週比が高い順に（落ちにくい順）。公開2週目までの作品はその下に週末興収の順で並べます。',sat:'満足度の上位10作品を順位どおりに。11位より下の作品は順位を出さず、週末興収の順で並べます。'}[ps];
-  return hd+`<div class="card">${sw}<div class="flt">${segB('ps',ps,[['g','週末興収'],['lg','落ちにくさ'],['sat','満足度']],'st')}<span class="note" style="margin:0">${nt}</span></div>
-    <div class="tw"><table class="tb"><tr><th class="r">順位</th><th>作品</th><th class="hm">配給</th><th>公開日</th><th class="r">週末興収</th><th class="r">前週比</th><th class="r">累計興収</th><th>主な客層</th><th class="r">満足度</th></tr>${rows}</table></div>
-    <p class="note">興収は公表されている数字（初週は金・土・日の3日間）。主な客層と満足度は、参加している映画館の鑑賞後アンケートから。満足度は上位10作品だけ順位を出しています。</p></div>`;
+  if(ps==='date')a.sort(byD);else{const k=PM[ps].k;a.sort((x,y)=>(x[k]<=10?x[k]:99)-(y[k]<=10?y[k]:99)||byD(x,y))}
+  const rows=a.map(p=>{const own=isFav(p.t),r=ps==='date'?'':(p[PM[ps].k]<=10?p[PM[ps].k]:'');return`<tr class="row${own?' own':''}" data-id="${p.t.id}"><td class="v rkc">${r}</td>${nmCell(p.t,`${esc(p.t.n)}<small>${esc(p.t.k)}<span class="mo">・${esc(p.t.d)}</span></small>`)}
+    <td class="ds hm">${esc(p.t.d)}</td><td class="ds">${md(p.t.o)}<br><span class="wl">${wlab(p.n)}</span></td><td class="ds">${esc(p.t.aud)}</td>${ptd(p)}</tr>`}).join('');
+  const nt={sat:'満足度の上位10作品を順位どおりに。',wom:'観ようと決めた理由に「口コミ・評判」を選んだ人の割合の、上位10作品を順位どおりに。',nf:'ふだん映画館に来ない人（年1回以下・初めて）の割合の、上位10作品を順位どおりに。',date:'公開日の新しい順。'}[ps]+(ps==='date'?'':'11位より下の作品は順位を出さず、公開日の新しい順に並べます。');
+  return hd+`<div class="card">${sw}<div class="flt">${segB('ps',ps,[['sat','満足度'],['wom','口コミ'],['nf','ふだん来ない人'],['date','公開日']],'st')}<span class="note" style="margin:0">${nt}</span></div>
+    <div class="tw"><table class="tb"><tr><th class="r">順位</th><th>作品</th><th class="hm">配給</th><th>公開日</th><th>主な客層</th>${PTH}</tr>${rows}</table></div>
+    <p class="note">すべて、参加している映画館の鑑賞後アンケートから。満足度・口コミ・ふだん来ない人は、上位10作品だけ順位を出しています。主な客層は、観た人の中でいちばん多い性別×年代（または親子連れ）。</p></div>`;
+}
+const AGES=['10代','20代','30代','40代','50代以上'],SEXES=['女性','男性'];
+function postAud(){
+  if(!SN.post.length)return'<p class="note">この週の調査では、公開8週目までの作品はありません。</p>';
+  const G=new Map();SN.post.forEach(p=>{const k=p.t.aud;if(!G.has(k))G.set(k,[]);G.get(k).push(p)});
+  G.forEach(l=>l.sort((x,y)=>(x.srk<=10?x.srk:99)-(y.srk<=10?y.srk:99)||x.n-y.n));
+  const cells=SEXES.flatMap(sx=>AGES.map(a=>a+'・'+sx)),oth=['親子連れ',...[...G.keys()].filter(k=>k!=='親子連れ'&&!cells.includes(k))];
+  const cnt=k=>(G.get(k)||[]).length,all=[...cells,...oth],mxK=all.reduce((b,k)=>cnt(k)>cnt(b)?k:b,all[0]),emp=all.filter(k=>!cnt(k));
+  const h=`いちばん作品が集まっている客層は「${mxK}」（${cnt(mxK)}本）`+(emp.length?`。${emp.slice(0,2).map(k=>`「${k}」`).join('')}${emp.length>2?`など${emp.length}つ`:''}の客層は0本`:'');
+  const tp=p=>`<b>${esc(p.t.n)}</b><div class="r"><span>${esc(p.t.d)}</span><span>${wlab(p.n)}</span></div><div class="r"><span>主な客層</span><span>${esc(p.t.aud)}</span></div>${p.srk<=10?`<div class="r"><span>満足度</span><span>${p.srk}位</span></div>`:''}`;
+  const pb=p=>`<button class="cw-p${isFav(p.t)?' own':''}" data-id="${p.t.id}" data-tp="${esc(tp(p))}" aria-label="${esc(p.t.n)}">${poster(p.t,'xs')}</button>`;
+  const cell=k=>{const l=G.get(k)||[];return`<div class="ag-c${l.length?'':' emp'}"><div class="ag-ct"><span class="ag-cl">${k}</span><span class="ag-n num">${l.length}<small>本</small></span></div><div class="ag-ps">${l.map(pb).join('')}</div></div>`};
+  return`<h2 class="wk-h" style="margin-top:12px">${h}</h2>
+    <div class="ag"><span></span>${AGES.map(a=>`<span class="ag-h">${a}</span>`).join('')}${SEXES.map(sx=>`<span class="ag-r">${sx}</span>${AGES.map(a=>cell(a+'・'+sx)).join('')}`).join('')}</div>
+    <div class="ag ag-o">${oth.map(k=>`<span class="ag-r">${k}</span>${cell(k)}`).join('')}</div>
+    ${favs().size?'<div class="lg" style="margin-top:10px"><span><i class="cw-lg own"></i>気になる作品</span></div>':''}
+    <p class="note">公開8週目までの作品を、観た人の中でいちばん多い性別×年代（または親子連れ）のマスに置いています。マスの中は満足度の順位が高い順。0本のマスは、いま公開中の作品に、その客層が中心の作品がないということです。作品に重ねると名前、押すとくわしい動きが出ます。</p>`;
 }
 
 /* ④ 全体の動き */
@@ -1401,6 +1437,9 @@ function lockBox(t,post){
   const fake=[...Array(5)].map(()=>`<div class="lr"><span>■■■■■■</span><i style="width:${30+r()*65}%"></i><span>■■%</span></div>`).join('')+`<div class="lkh">${[...Array(12)].map(()=>`<b style="opacity:${.25+r()*.75}"></b>`).join('')}</div>`;
   return`<div class="lockbox"><div class="lk-blur">${fake}</div><div class="lk-ov"><span class="lk-ic">${LOCK}</span><b>ここから先は作品ダッシュボード（詳細）で</b><p>この作品の理由と内訳は、詳細で毎日見られます。</p><div class="lk-items">${items.map(x=>`<span>${x}</span>`).join('')}</div><button class="btn pri" data-act="ask">詳細について問い合わせる</button></div></div>`;
 }
+const pkc=(k,r,v)=>`<div class="ncard"><div class="k">${k}</div><div class="v num">${r<=10?r+'<small>位</small>':'—'}</div><div class="m">${r<=10?f1(v)+'%':'上位10作品だけ表示'}</div></div>`;
+function pnBest(p){const id=p.t.id,hs=[...Array(p.n)].map((_,i)=>snapC(S.s+p.n-1-i).post.find(x=>x.t.id===id));
+  return`<div class="pnb">${[['満足度','srk'],['口コミで観に来た人','wrk'],['ふだん映画館に来ない人','frk']].map(([l,k])=>{let b=null;hs.forEach((q,i)=>{if(q&&q[k]<=10&&(!b||q[k]<b.r))b={r:q[k],w:i+1}});return`<div class="pnb-r"><span>${l}</span>${b?`<b class="num">${b.r}<small>位</small></b><small>${b.w}週目</small>`:'<span class="pnb-n">—</span>'}</div>`}).join('')}</div>`}
 function openPanel(id,lk){
   const t=T[id],j=SN.j,own=isOwn(t),fv=isFav(t),wd=SN.wd,dU=days(t.o,wd),post=dU<=0;
   let n0=Math.max(0,j-12);while(n0<j-1&&t.aw[n0]==null)n0++;const idx=[...Array(j-n0+1)].map((_,k)=>n0+k);
@@ -1415,9 +1454,8 @@ function openPanel(id,lk){
   }else{
     const p=SN.post.find(x=>x.t.id===id);
     h+=`<div class="pn-meta"><span class="chip">${wlab(p.n)}</span><span>主な客層：${esc(t.aud)}</span></div>
-      <div class="pn-sec pn-kp"><div class="ncard"><div class="k">週末興収</div><div class="v num">${yen(p.g)}</div><div class="m">${p.wow?`前週比 ${Math.round(p.wow)}%`:'初週末（3日間）'}</div></div><div class="ncard"><div class="k">累計興収</div><div class="v num">${yen(p.c)}</div><div class="m">公表値</div></div><div class="ncard"><div class="k">満足度</div><div class="ringw">${p.srk<=10?ring(p.sat,fv?'#2d5f96':'#8f9aa5'):''}<div class="v num">${p.srk<=10?p.srk+'<small>位</small>':'—'}</div></div><div class="m">${p.srk<=10?`${f1(p.sat)}%`:'上位10作品だけ表示'}</div></div></div>
-      <div class="pn-sec"><div class="sub-h">週末興収の動き</div><div id="pnc3" class="ch"></div></div>`;
-    setTimeout(()=>{const c3=$('#pnc3');if(!c3)return;barDraw(c3,{h:150,color:'#2d5f96',data:[...Array(p.n)].map((_,k)=>({l:(k+1)+'週',v:gross(t,k+1)})),fmt:v=>v===0?'0':v>=1?(+v.toFixed(1))+'億':Math.round(v*10)+'千万',lab:yenT,tn:'週末興収'})},30);
+      <div class="pn-sec pn-kp"><div class="ncard"><div class="k">満足度</div><div class="ringw">${p.srk<=10?ring(p.sat,fv?'#2d5f96':'#8f9aa5'):''}<div class="v num">${p.srk<=10?p.srk+'<small>位</small>':'—'}</div></div><div class="m">${p.srk<=10?`${f1(p.sat)}%`:'上位10作品だけ表示'}</div></div>${pkc('口コミで観に来た人',p.wrk,p.wom)}${pkc('ふだん映画館に来ない人',p.frk,p.nf)}</div>
+      <div class="pn-sec"><div class="sub-h">公開からの最高順位</div>${pnBest(p)}<p class="note" style="margin-top:4px">鑑賞後アンケートから。公開してから上位10作品に入った週のうち、いちばん高い順位とその週。</p></div>`;
   }
   if(GAIE()){const q=ownQ(t);h+=`<div class="pn-msg"><b>社内表示</b>：詳細の契約 ${t.ctr?'あり':'なし'}。配給会社の表示では、その会社の作品にだけ、この下に次の問いと、${t.ctr?'答えが載っている詳細のページへの入口':'詳細のご案内'}が出ます（ほかの会社の作品には出ません）。${q?`<div class="oq-pv">「${q.q}」<small>→ 詳細「${ITN[q.it]}」</small></div>`:''}</div>`}
   else if(own)h+=`<div class="pn-sec"><div class="sub-h">この週の問い</div>${qBox(t)}</div>`+(t.ctr?`<div class="pn-msg">この作品は作品ダッシュボード（詳細）を契約しています。観たい理由・性別×年代ごとの動き・興収の見通しなどは、詳細で毎日見られます。<div class="hint"><a class="btn" href="${esc(v8url(t))}" target="_blank" rel="noopener">詳細を開く</a></div></div>`:lockBox(t,post));
@@ -1443,8 +1481,9 @@ function openGuide(){
    <tr><th>前週差</th><td>前の週の調査との差（ポイント）。「初」はこの週から調べ始めた作品。</td></tr>
    <tr><th>観たい作品がある人</th><td>調べた作品のうち、1本以上を「観たい」と答えた人の割合。映画館に来る理由を持っている人の広さ。</td></tr>
    <tr><th>観たい作品がある人の平均本数</th><td>観たい作品が1本以上ある人が、「観たい」と答えた作品の数の平均。観たい作品がない人は含めないので、上の割合（広さ）とは別に、作品の顔ぶれの厚さ（深さ）を表す。調べた作品が多い週ほど増えやすいので、横に添えた作品の数とあわせて見る。</td></tr>
-   <tr><th>週末興収・累計興収</th><td>公表されている数字。初週は金・土・日の3日間。</td></tr>
-   <tr><th>満足度</th><td>鑑賞後アンケートで「とても満足」「満足」と答えた人の割合。上位10作品だけ順位を出します。</td></tr>
+      <tr><th>満足度</th><td>鑑賞後アンケートで「とても満足」「満足」と答えた人の割合。上位10作品だけ順位を出します。</td></tr>
+   <tr><th>口コミで観に来た人</th><td>鑑賞後アンケートで、観ようと決めた理由に「口コミ・評判」を選んだ人の割合。上位10作品だけ順位を出します。</td></tr>
+   <tr><th>ふだん映画館に来ない人</th><td>鑑賞後アンケートで、映画館に来るのが年1回以下、または初めてと答えた人の割合。新しいお客さんを映画館に連れてきた作品がわかります。上位10作品だけ順位を出します。</td></tr>
    <tr><th>主な客層</th><td>鑑賞後アンケートで、いちばん多かった性別×年代（または親子連れ）。</td></tr>
   </table>
   <h3>調査について</h3>
