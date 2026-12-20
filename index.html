@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#1d3a37">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CREWサマリー">
 <title>CREW 作品ダッシュボード（サマリー）</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -700,6 +707,18 @@ details.mx[open] summary{margin-bottom:6px}
 .au-a{display:flex;flex-direction:column;font-size:13px;font-weight:700;color:var(--ink2);line-height:1.35}
 .au-a em{font-style:normal;font-size:10px;color:var(--sub);font-weight:700}
 @media (max-width:600px){.au-r{grid-template-columns:18px minmax(0,1fr) 96px}.au-r.au-n{grid-template-columns:minmax(0,1fr) 96px}.au-a{font-size:12px}}
+
+@media (max-width:600px){
+  .top-in{flex-wrap:nowrap;gap:6px;padding:8px 10px}
+  .brand{font-size:15px;letter-spacing:.1em;flex:none}
+  .wkbox{gap:4px;flex:none}
+  .wkbox .ib{width:28px;height:28px}
+  .wkbox .sel{max-width:none;padding:5px 8px;font-size:12px}
+  .sp{flex:1 1 0;min-width:0}
+  .acct{flex:0 1 auto;min-width:0}
+  .acct .sel{max-width:108px;min-width:0;padding:5px 8px;font-size:12px;text-overflow:ellipsis}
+}
+.top{padding-top:env(safe-area-inset-top)}
 </style>
 </head>
 <body>
@@ -1450,8 +1469,12 @@ function render(){
   $('#wkPrev').disabled=S.s>=MAXBACK;$('#wkNext').disabled=S.s<=0;$('#wkSel').value=S.s;$('#acctSel').value=S.acct;
   mountCharts();save();
 }
-$('#wkSel').innerHTML=[...Array(MAXBACK+1)].map((_,s)=>`<option value="${s}">${WKS[NW-1-s].getFullYear()}/${md(WKS[NW-1-s])}（${WD[WKS[NW-1-s].getDay()]}）調査${s===0?'・最新':''}</option>`).join('');
-$('#acctSel').innerHTML=`<option value="gaie">ガイエ（社内）</option><optgroup label="業界の方"><option value="ind">興行・宣伝・メディアなど</option></optgroup><optgroup label="配給会社">${DISTS.map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join('')}</optgroup>`;
+const NAR=matchMedia('(max-width:600px)');
+function fillSel(){const n=NAR.matches;
+  $('#wkSel').innerHTML=[...Array(MAXBACK+1)].map((_,s)=>{const d=WKS[NW-1-s];return`<option value="${s}">${n?`${md(d)}${s===0?' 最新':''}`:`${d.getFullYear()}/${md(d)}（${WD[d.getDay()]}）調査${s===0?'・最新':''}`}</option>`}).join('');
+  $('#acctSel').innerHTML=`<option value="gaie">${n?'社内':'ガイエ（社内）'}</option><optgroup label="業界の方"><option value="ind">${n?'業界の方':'興行・宣伝・メディアなど'}</option></optgroup><optgroup label="配給会社">${DISTS.map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join('')}</optgroup>`;
+  $('#wkSel').value=S.s;$('#acctSel').value=S.acct}
+fillSel();NAR.addEventListener('change',fillSel);
 $('#wkSel').addEventListener('change',e=>{S.s=+e.target.value;closePanel();render()});
 $('#wkPrev').addEventListener('click',()=>{if(S.s<MAXBACK){S.s++;closePanel();render()}});
 $('#wkNext').addEventListener('click',()=>{if(S.s>0){S.s--;closePanel();render()}});
