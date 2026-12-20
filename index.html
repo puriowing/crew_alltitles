@@ -633,6 +633,8 @@ body.gaie .gbar i{background:var(--all)}
 .mkt-r{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
 .mkt-x small{color:var(--sub);margin-left:2px}
 .mkt-sp{display:flex;align-items:center;gap:6px}
+.mkt-xs{display:flex;flex-direction:column;gap:2px}
+.mkt-n{font-size:11.5px;color:var(--sub)}
 .mkt-sp small{font-size:10.5px;color:var(--sub)}
 details.mx{margin-top:8px;border-top:1px solid var(--rule);padding-top:8px}
 details.mx summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--accent2);list-style:none;display:inline-flex;align-items:center;gap:5px}
@@ -1335,7 +1337,7 @@ function bandDot(p,B,mx){
   return`<span class="bd">${B?`<i class="bd-b" style="left:${X(B.lo)};width:calc(${X(B.hi)} - ${X(B.lo)})"></i><i class="bd-m" style="left:${X(B.md)}"></i>`:''}<i class="bd-p${own?' own':''}" style="left:${X(p.it)}"></i></span>`;
 }
 function wkMarket(){
-  const wd=SN.wd,w=woy(wd),mk=MK[YR],ml=MK[YR-1],sh=mk.share[w],shL=ml.share[w],pe=mk.per[w],peL=ml.per[w],df=sh-shL;
+  const wd=SN.wd,w=woy(wd),mk=MK[YR],ml=MK[YR-1],sh=mk.share[w],shL=ml.share[w],pe=mk.per[w],peL=ml.per[w],df=sh-shL,nP=SN.pre.length,nPL=Math.max(1,nP+hash('cnt'+SN.j)%7-3);
   const tr=mk.share.slice(Math.max(0,w-11),w+1);
   const hblock=(key,title,tf)=>{
     const rows=[{n:(YR-1)+'年',y:YR-1,data:ml[key]},{n:YR+'年',y:YR,data:mk[key].map((v,i)=>i<=w?v:null)}];
@@ -1345,7 +1347,7 @@ function wkMarket(){
   };
   return`<div class="card c12 wk-m"><div class="mkt">
     <div class="mkt-l"><span class="eb">映画館全体</span><span class="mkt-s">観たい作品が1本以上ある人は <b class="num">${f1(sh)}<small>%</small></b>。去年の同じ週より <b class="num">${df>=0?'+':''}${f1(df)}<small>pt</small></b></span></div>
-    <div class="mkt-r"><span class="mkt-x">観たい作品がある人の平均本数 <b class="num">${pe.toFixed(2)}本</b><small>（去年 ${peL.toFixed(2)}本）</small></span>${tr.length>1?`<span class="mkt-sp" title="直近12週の観たい作品がある人">${miniSpark(tr,'#4a545c')}<small>直近12週</small></span>`:''}</div></div>
+    <div class="mkt-r"><span class="mkt-xs"><span class="mkt-x">観たい作品がある人の平均本数 <b class="num">${pe.toFixed(2)}本</b><small>（去年 ${peL.toFixed(2)}本）</small></span><span class="mkt-n">調べた作品 <span class="num">${nP}本</span>（去年 <span class="num">${nPL}本</span>）。多い週ほど本数は増えやすい</span></span>${tr.length>1?`<span class="mkt-sp" title="直近12週の観たい作品がある人">${miniSpark(tr,'#4a545c')}<small>直近12週</small></span>`:''}</div></div>
     <details class="mx"><summary>1年の流れを見る</summary>${hblock('share','観たい作品が1本以上ある人',v=>f1(v)+'%')+hblock('per','観たい作品がある人の平均本数',v=>(Math.round(v*100)/100).toFixed(2)+'本')}<p class="note">1マスが1週。色が濃いほど盛り上がっている週です。黒い枠がこの週。</p></details></div>`;
 }
 function wkAud(){
@@ -1440,7 +1442,7 @@ function openGuide(){
    <tr><th>気になる作品</th><td>自分で選んで集めた作品。どのページでも青い枠で目立たせます。作品のカードやくわしい動きの「☆」で入れたり外したりできます。</td></tr>
    <tr><th>前週差</th><td>前の週の調査との差（ポイント）。「初」はこの週から調べ始めた作品。</td></tr>
    <tr><th>観たい作品がある人</th><td>調べた作品のうち、1本以上を「観たい」と答えた人の割合。映画館に来る理由を持っている人の広さ。</td></tr>
-   <tr><th>観たい作品がある人の平均本数</th><td>観たい作品が1本以上ある人が、「観たい」と答えた作品の数の平均。観たい作品がない人は含めないので、上の割合（広さ）とは別に、作品の顔ぶれの厚さ（深さ）を表す。</td></tr>
+   <tr><th>観たい作品がある人の平均本数</th><td>観たい作品が1本以上ある人が、「観たい」と答えた作品の数の平均。観たい作品がない人は含めないので、上の割合（広さ）とは別に、作品の顔ぶれの厚さ（深さ）を表す。調べた作品が多い週ほど増えやすいので、横に添えた作品の数とあわせて見る。</td></tr>
    <tr><th>週末興収・累計興収</th><td>公表されている数字。初週は金・土・日の3日間。</td></tr>
    <tr><th>満足度</th><td>鑑賞後アンケートで「とても満足」「満足」と答えた人の割合。上位10作品だけ順位を出します。</td></tr>
    <tr><th>主な客層</th><td>鑑賞後アンケートで、いちばん多かった性別×年代（または親子連れ）。</td></tr>
