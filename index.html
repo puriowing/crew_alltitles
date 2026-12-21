@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="CREWサマリー">
-<title>CREW 作品ダッシュボード（サマリー）</title>
+<title>CREW 作品サマリーダッシュボード</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -745,7 +745,7 @@ details.mx[open] summary{margin-bottom:6px}
 <body>
 <header class="top">
   <div class="top-in">
-    <div class="brand">CREW<span>作品ダッシュボード（サマリー）</span></div>
+    <div class="brand">CREW<span>作品サマリーダッシュボード</span></div>
     <div class="wkbox">
       <button class="ib" id="wkPrev" aria-label="前の週">‹</button>
       <select id="wkSel" class="sel" aria-label="調査の週"></select>
@@ -1251,7 +1251,7 @@ function pageFav(){
       ${oq.map(p=>`<tr class="row own" data-id="${p.t.id}">${nmCell(p.t,`${esc(p.t.n)}<small>${esc(p.t.k)}<span class="mo">・${esc(p.t.d)}</span></small>`)}<td class="ds hm">${esc(p.t.d)}</td><td class="ds">${md(p.t.o)}<br><span class="wl">${wlab(p.n)}</span></td><td class="ds">${esc(p.t.aud)}</td>${ptd(p)}</tr>`).join('')}</table></div>
       <p class="note">満足度・口コミ・ふだん来ない人は、公開中の全作品の中で上位10作品に入ったときだけ順位を出します。</p>
       ${mq.length?`<div class="oq-l"><div class="oc-sh">この週の問い</div>${mq.map(p=>qBox(p.t,1)).join('')}</div>`:''}</div>`}
-  return h+(out>0?`<p class="note">ほか${out}本は、この週の調査の対象外です（公開12週より前か、公開9週目以降）。</p>`:'')+favSug()+`<p class="note">気になる作品は、作品のカードやくわしい動きの「☆」で入れたり外したりできます。青い枠は、どのページでも気になる作品です。${DIST()?'「？」は、この週の数字から自動で拾った、自社の作品ごとの問いです（1作品に1つ）。答えは作品ダッシュボード（詳細）で見られます。詳細を契約している作品は、答えが載っているページがそのまま開きます。':''}</p>`;
+  return h+(out>0?`<p class="note">ほか${out}本は、この週の調査の対象外です（公開12週より前か、公開9週目以降）。</p>`:'')+favSug()+`<p class="note">気になる作品は、作品のカードやくわしい動きの「☆」で入れたり外したりできます。青い枠は、どのページでも気になる作品です。${DIST()?'「？」は、この週の数字から自動で拾った、自社の作品ごとの問いです（1作品に1つ）。答えは作品宣伝ダッシュボードで見られます。詳細を契約している作品は、答えが載っているページがそのまま開きます。':''}</p>`;
 }
 function pageDist(){
   const sn=SN,rows=DISTS.map(d=>{const pr=sn.pre.filter(p=>p.t.d===d),pq=sn.post.filter(p=>p.t.d===d),ts=[...pr.map(p=>p.t),...pq.map(p=>p.t)];return{d,pr,pq,ts,ctr:ts.filter(t=>t.ctr).length,top:pr.filter(p=>p.rk<=10).length}}).filter(r=>r.ts.length);
@@ -1433,7 +1433,7 @@ function lockBox(t,post){
   const items=post?['満足度の中身','観ようと決めた理由','どこで知ったか','性別×年代ごとの客層','初動比率と見込みの根拠','観客の声']:['観たい理由の上位','観ない理由','性別×年代ごとの動き','どこで知ったか','施策ごとの反応','見込みの根拠'];
   const r=rng(hash(t.n)+3);
   const fake=[...Array(5)].map(()=>`<div class="lr"><span>■■■■■■</span><i style="width:${30+r()*65}%"></i><span>■■%</span></div>`).join('')+`<div class="lkh">${[...Array(12)].map(()=>`<b style="opacity:${.25+r()*.75}"></b>`).join('')}</div>`;
-  return`<div class="lockbox"><div class="lk-blur">${fake}</div><div class="lk-ov"><span class="lk-ic">${LOCK}</span><b>ここから先は作品ダッシュボード（詳細）で</b><p>この作品の理由と内訳は、詳細で毎日見られます。</p><div class="lk-items">${items.map(x=>`<span>${x}</span>`).join('')}</div><button class="btn pri" data-act="ask">詳細について問い合わせる</button></div></div>`;
+  return`<div class="lockbox"><div class="lk-blur">${fake}</div><div class="lk-ov"><span class="lk-ic">${LOCK}</span><b>ここから先は作品宣伝ダッシュボードで</b><p>この作品の理由と内訳は、詳細で毎日見られます。</p><div class="lk-items">${items.map(x=>`<span>${x}</span>`).join('')}</div><button class="btn pri" data-act="ask">詳細について問い合わせる</button></div></div>`;
 }
 const pkc=(k,r,v)=>`<div class="ncard"><div class="k">${k}</div><div class="v num">${r<=10?r+'<small>位</small>':'—'}</div><div class="m">${r<=10?f1(v)+'%':'上位10作品だけ表示'}</div></div>`;
 function pnBest(p){const id=p.t.id,hs=[...Array(p.n)].map((_,i)=>snapC(S.s+p.n-1-i).post.find(x=>x.t.id===id));
@@ -1457,7 +1457,7 @@ function openPanel(id,lk){
       <div class="pn-sec"><div class="sub-h">公開からの最高順位</div>${pnBest(p)}<p class="note" style="margin-top:4px">鑑賞後アンケートから。公開してから上位10作品に入った週のうち、いちばん高い順位とその週。</p></div>`;
   }
   if(GAIE()){const q=ownQ(t);h+=`<div class="pn-msg"><b>社内表示</b>：詳細の契約 ${t.ctr?'あり':'なし'}。配給会社の表示では、その会社の作品にだけ、この下に次の問いと、${t.ctr?'答えが載っている詳細のページへの入口':'詳細のご案内'}が出ます（ほかの会社の作品には出ません）。${q?`<div class="oq-pv">「${q.q}」<small>→ 詳細「${ITN[q.it]}」</small></div>`:''}</div>`}
-  else if(own)h+=`<div class="pn-sec"><div class="sub-h">この週の問い</div>${qBox(t)}</div>`+(t.ctr?`<div class="pn-msg">この作品は作品ダッシュボード（詳細）を契約しています。観たい理由・性別×年代ごとの動き・興収の見込みの根拠などは、詳細で毎日見られます。<div class="hint"><a class="btn" href="${esc(v8url(t))}" target="_blank" rel="noopener">詳細を開く</a></div></div>`:lockBox(t,post));
+  else if(own)h+=`<div class="pn-sec"><div class="sub-h">この週の問い</div>${qBox(t)}</div>`+(t.ctr?`<div class="pn-msg">この作品は作品宣伝ダッシュボードを契約しています。観たい理由・性別×年代ごとの動き・興収の見込みの根拠などは、詳細で毎日見られます。<div class="hint"><a class="btn" href="${esc(v8url(t))}" target="_blank" rel="noopener">詳細を開く</a></div></div>`:lockBox(t,post));
   else h+=`<div class="pn-msg">理由や内訳などのくわしい中身は、この作品の配給会社だけが見られます。</div>`;
   const pn=$('#panel');pn.innerHTML=h;pn.scrollTop=0;pn.setAttribute('aria-hidden','false');document.body.classList.add('pn');
   if(lk)setTimeout(()=>{const lb=pn.querySelector('.lockbox');if(lb)pn.scrollTop=Math.max(0,lb.offsetTop-140)},320);
@@ -1472,7 +1472,7 @@ function openGuide(){
   const g=$('#guide');
   g.innerHTML=`<button class="pn-x" data-act="close" aria-label="閉じる">✕</button><h2>数字の見方</h2>
   <table class="gl">
-   <tr><th>この画面</th><td>作品ダッシュボード（サマリー）＝全作品を週1回。理由や内訳まで見る作品ダッシュボード（詳細）＝契約した作品を毎日。</td></tr>
+   <tr><th>この画面</th><td>作品サマリーダッシュボード＝全作品を週1回。理由や内訳まで見る作品宣伝ダッシュボード＝契約した作品を毎日。</td></tr>
    <tr><th>認知率</th><td>作品のタイトルを「知っている」と答えた人の割合。</td></tr>
    <tr><th>観たい率</th><td>「映画館で観たい」と答えた人の割合（すでに観た人は除く）。</td></tr>
    <tr><th>知っている人のうち<br>観たい人</th><td>観たい率 ÷ 認知率。知った人がどのくらい観たい気持ちになっているか。</td></tr>
@@ -1491,10 +1491,10 @@ function openGuide(){
    <tr><th>公開前の調査</th><td>鑑賞意向調査。毎週土・日に、過去1年に映画館で1本以上観た人 約3,300人に聞いています（性別×年代で人数を割り付け）。対象は公開12週前（小さな公開は8週前）から公開までの作品。</td></tr>
    <tr><th>鑑賞後アンケート</th><td>参加している映画館で観た人に、観た直後に聞いています。</td></tr>
    <tr><th>この週</th><td>公開前 ${SN.pre.length}本・公開後 ${SN.post.length}本を調べています。公開前の調査の回答 ${(3250+(hash('n'+SN.j)%140)).toLocaleString()}人、鑑賞後アンケート ${(9800+(hash('c'+SN.j)%3600)).toLocaleString()}件。</td></tr>
-   <tr><th>更新</th><td>週1回（月曜）。作品ごとに毎日の動きを見るときは作品ダッシュボード（詳細）を使います。</td></tr>
+   <tr><th>更新</th><td>週1回（月曜）。作品ごとに毎日の動きを見るときは作品宣伝ダッシュボードを使います。</td></tr>
   </table>
   <h3>この画面で見られないもの</h3>
-  <p class="note" style="margin-top:0">作品ごとの観たい理由・観ない理由、性別×年代などの内訳、どこで知ったか、施策ごとの反応、興収の見込みの根拠（初動比率など）は、その作品の配給会社が作品ダッシュボード（詳細）で見られます。ほかの会社の作品のくわしい中身は、どの画面でも見られません。</p>`;
+  <p class="note" style="margin-top:0">作品ごとの観たい理由・観ない理由、性別×年代などの内訳、どこで知ったか、施策ごとの反応、興収の見込みの根拠（初動比率など）は、その作品の配給会社が作品宣伝ダッシュボードで見られます。ほかの会社の作品のくわしい中身は、どの画面でも見られません。</p>`;
   g.hidden=false;document.body.classList.add('gd');
 }
 
@@ -1542,7 +1542,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.lk){openPanel(+b.dataset.lk,1);return}
   if(b.dataset.act==='close'){closePanel();return}
   if(b.dataset.act==='guide'){openGuide();return}
-  if(b.dataset.act==='ask'){toast('見本：担当者から作品ダッシュボード（詳細）のご案内をお送りします');return}
+  if(b.dataset.act==='ask'){toast('見本：担当者から作品宣伝ダッシュボードのご案内をお送りします');return}
   if(b.dataset.id!=null&&!b.closest('#panel')){if(e.target.closest('a'))return;openPanel(+b.dataset.id)}
 });
 document.addEventListener('change',e=>{const s=e.target.closest('[data-fs]');if(s){S.f[s.dataset.fs]=s.value;render()}});
