@@ -15,755 +15,181 @@
 <title>CREW 作品サマリーダッシュボード</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f7f5f1;--card:#fff;--ink:#2b2f33;--ink2:#4a5057;--sub:#646d76;--sub-weak:#8a929a;
-  --rule:#e8e4dc;--rule2:#d9d4ca;--accent:#4e8780;--accent2:#3a6a64;--accent-soft:#e9f2f0;--accent-line:#c7dedb;
-  --goodln:#c9d8ea;--goodfill:#eef3f9;--goodtx:#2d5f96;
-  --warnln:#e5d3a8;--warnfill:#fbf4e6;--warntx:#8a6414;
-  --badln:#eecac5;--badfill:#fbeceb;--badtx:#bf5340;
-  --neufill:#f1eee8;--shadow:0 1px 2px rgba(60,50,30,.05),0 6px 18px rgba(60,50,30,.05);
-  --own:#2d5f96;--own-soft:#f3f7fb;--oth:#c3ccd4;--oth-ln:#8f9aa5;--cmp:#4a545c;--all:#7fa0bd;
-}
+:root{--bg:#f7f5f1;--ink:#2b2f33;--ink2:#4a5057;--sub:#646d76;--weak:#8a929a;--rule:#e8e4dc;--rule2:#d9d4ca;--accent:#4e8780;--accent2:#2f5d57;--accent-soft:#e9f2f0;--own:#2d5f96;--own-soft:#eef3f9;--neu:#f1eee8;--lab:118px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.6;font-feature-settings:"palt"}
-button,select,input{font:inherit;color:inherit}
-button{cursor:pointer}
-.num{font-family:'Nunito','Noto Sans JP',sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
-.num small,.u{font-size:.72em;font-weight:600;margin-left:1px;color:inherit}
-h1,h2,h3{font-family:'Zen Maru Gothic',sans-serif;margin:0}
-
-.top{position:sticky;top:0;z-index:30;background:rgba(251,250,247,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-.top-in{max-width:1280px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.brand{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;letter-spacing:.16em;color:var(--accent2);font-size:17px;white-space:nowrap}
-.brand span{font-size:11.5px;letter-spacing:.04em;color:var(--sub);margin-left:8px;font-weight:700}
-.sel{border:1px solid var(--rule2);background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;max-width:280px}
-.wkbox{display:flex;align-items:center;gap:6px}
-.ib{width:30px;height:30px;border-radius:50%;border:1px solid var(--rule2);background:#fff;font-size:16px;line-height:1;color:var(--ink2);display:grid;place-items:center;padding:0}
-.ib:disabled{opacity:.35;cursor:default}
-.sp{flex:1}
-.btn{border:1px solid var(--rule2);background:#fff;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;color:var(--ink2);white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
-.btn:hover{border-color:var(--accent-line);color:var(--accent2)}
-.btn.sm{padding:3px 11px;font-size:12px}
-.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.pri:hover{background:var(--accent2);color:#fff}
-.btn.lock{color:var(--sub)}
-.acct{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);border:1px dashed var(--rule2);border-radius:999px;padding:3px 4px 3px 12px}
-.acct .sel{padding:4px 10px;font-size:12.5px}
-body.client .acct{border-style:solid}
-.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 10px;font-size:11.5px;font-weight:700;background:var(--neufill);color:var(--ink2);border:1px solid var(--rule);white-space:nowrap}
-.chip.own{background:var(--own-soft);color:var(--own);border-color:var(--goodln)}
-.chip.int{background:#fff;border-style:dashed;color:var(--sub)}
-.chip.warn{background:var(--warnfill);color:var(--warntx);border-color:var(--warnln)}
-.chip.good{background:var(--goodfill);color:var(--goodtx);border-color:var(--goodln)}
-
-.tabs{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{border:0;background:transparent;padding:9px 16px 10px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;color:var(--sub);border-bottom:3px solid transparent;white-space:nowrap}
-.tab:hover{color:var(--ink)}
-.tab.on{color:var(--accent2);border-bottom-color:var(--accent)}
-
-.wrap{max-width:1128px;margin:0 auto;padding:22px 24px 80px}
-.pg-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.pg-head h1{font-size:23px;font-weight:900}
-.pg-q{color:var(--sub);font-size:13.5px}
-.ptg{display:inline-flex;gap:4px;background:var(--neufill);border-radius:14px;padding:4px;margin:-2px 0 14px}
-.ptg button{border:0;background:transparent;border-radius:11px;padding:9px 24px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15px;color:var(--sub);display:inline-flex;align-items:baseline;justify-content:center;gap:3px;cursor:pointer;white-space:nowrap}
-.ptg button:hover{color:var(--ink)}
-.ptg button b{font-size:17px;margin-left:6px}
-.ptg button small{font-size:11.5px}
-.ptg button.on{background:#fff;color:var(--accent2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
-@media (max-width:600px){.ptg{display:flex}.ptg button{flex:1;padding:9px 6px;font-size:14px}.ptg button b{font-size:16px;margin-left:4px}}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
-.c12{grid-column:span 12}.c8{grid-column:span 8}.c4{grid-column:span 4}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}
-.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px;min-width:0}
-.card-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.card-h h2{font-size:16px;font-weight:700}
-.card-h .d{font-size:12px;color:var(--sub)}
-.sub-h{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13.5px;color:var(--ink2);margin:16px 0 8px}
-.sub-h:first-child{margin-top:0}
-.note{font-size:11.5px;color:var(--sub);margin-top:10px;line-height:1.7}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.ncard{border:1px solid var(--rule);border-radius:14px;padding:12px 14px;background:#fff;min-width:0}
-.ncard .k{font-size:12px;color:var(--sub);font-weight:600}
-.ncard .v{font-size:25px;line-height:1.3}
-.ncard .m{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--sub);flex-wrap:wrap}
-.dp{font-family:'Nunito','Noto Sans JP';font-weight:700;border-radius:999px;padding:0 7px;font-size:11.5px;white-space:nowrap;display:inline-block}
-.dp.up{background:var(--goodfill);color:var(--goodtx)}.dp.dn{background:var(--badfill);color:var(--badtx)}.dp.fl{background:var(--neufill);color:var(--sub)}
-.dp.new{background:#fff;border:1px solid var(--rule2);color:var(--sub);font-family:'Noto Sans JP';font-size:10.5px}
-
-.pts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.pts li{border:1px solid var(--rule);border-radius:12px;padding:10px 13px;background:#fff;font-size:13.5px;line-height:1.65}
-.pts li small{display:block;font-size:11px;color:var(--sub);font-weight:700;letter-spacing:.04em}
-.pts li.own{background:var(--own-soft);border-color:var(--goodln)}
-.tl{all:unset;cursor:pointer;font-weight:700;border-bottom:1px dotted var(--sub-weak)}
-.tl:hover{color:var(--accent2);border-bottom-color:var(--accent)}
-
-.flt{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:14px}
-.flt label{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-.seg{display:inline-flex;background:var(--neufill);border-radius:999px;padding:2px;flex-wrap:nowrap}
-.seg button{border:0;background:transparent;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap}
-.seg button.on{background:#fff;color:var(--accent2);box-shadow:0 1px 3px rgba(0,0,0,.1)}
-.tgl{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink2);border:1px solid var(--rule2);border-radius:999px;padding:4px 12px;background:#fff}
-.tgl.on{background:var(--own-soft);border-color:var(--goodln);color:var(--own)}
-.flt .sel{font-size:12px;padding:4px 10px}
-
-.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
-table.tb{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
-.tb th{font-size:11px;color:var(--sub);font-weight:700;text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule2);white-space:nowrap;vertical-align:bottom;line-height:1.35;background:#fff}
-.tb th.r,.tb td.r{text-align:right}
-.tb td{padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
-.tb tr.row{cursor:pointer}
-.tb tr.row:hover td{background:#fbfaf7}
-.tb tr.own td{background:var(--own-soft)}
-.tb tr.own:hover td{background:#e9f0f8}
-.tb tr.grp td{background:var(--neufill);font-weight:700;font-size:12px;color:var(--ink2);padding:4px 8px;border-bottom:0}
-.tb tr.grp td small{font-weight:500;color:var(--sub);margin-left:6px}
-.tb .nm{font-weight:700;line-height:1.4}
-.tb .nm small{display:block;font-weight:500;font-size:11px;color:var(--sub)}
-.tb .nm .chip{margin-left:6px;font-size:10.5px;padding:0 7px;vertical-align:1px}
-.tb td.v{font-family:'Nunito','Noto Sans JP';font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-.tb td.dd{text-align:left;padding-left:2px;white-space:nowrap}
-.tb td.ds{color:var(--ink2);font-size:12px;white-space:nowrap}
-.tb .mk{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--own);margin-right:6px;vertical-align:1px}
-.wl{font-family:'Nunito';font-weight:800;font-size:11.5px;color:var(--sub);white-space:nowrap}
-
-.ch{position:relative;width:100%}
-.ch svg{display:block;width:100%;overflow:visible}
-.ch text{font-family:'Nunito','Noto Sans JP',sans-serif;font-size:10.5px;fill:var(--sub-weak)}
-.ch text.lb{font-family:'Noto Sans JP',sans-serif;fill:var(--ink);font-size:11px;font-weight:600}
-.ch text.lb.own{fill:var(--own);font-weight:700}
-.ch text.lb{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
-.ch text.ax{fill:var(--sub);font-family:'Noto Sans JP';font-size:11px}
-.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--sub);margin-top:6px;align-items:center}
-.lg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
-.lg i.dot{width:10px;height:10px;border-radius:50%}
-.lg i.hol{width:9px;height:9px;border-radius:50%;background:#fff;border:1.5px solid #9aa3ab}
-.lg i.dash{background:repeating-linear-gradient(90deg,var(--cmp) 0 4px,transparent 4px 7px)}
-
-.rk{display:grid;gap:0}
-.rk-r{display:grid;grid-template-columns:22px 44px minmax(0,1fr) minmax(50px,20%) 52px 50px;gap:8px;align-items:center;padding:5px 4px;border-bottom:1px solid var(--rule);font-size:12.5px}
-.rk-r:last-child{border-bottom:0}
-.rk-r.own{background:var(--own-soft)}
-.rk-n{font-family:'Nunito';font-weight:800;color:var(--sub);text-align:right}
-.rk-t{all:unset;cursor:pointer;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rk-t:hover{color:var(--accent2)}
-.rk-r.own .rk-t{color:var(--own);font-weight:700}
-.rk-b{height:10px;background:var(--neufill);border-radius:5px;overflow:hidden}
-.rk-b i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--oth)}
-.rk-r.own .rk-b i{background:var(--own)}
-body.gaie .rk-b i{background:var(--all)}
-.rk-v{text-align:right}
-.vc .d2{display:block;font-family:'Nunito','Noto Sans JP';font-weight:700;font-size:11px;line-height:1.25}
-.d2.up{color:var(--goodtx)}.d2.dn,.d2.fl,.d2.nw{color:var(--sub-weak)}.d2.nw{font-family:'Noto Sans JP';font-weight:600}
-.sk{display:block}.sk-na{font-size:11px;color:var(--sub-weak);white-space:nowrap}
-.hm-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin:6px 0 4px}
-.hlg{display:inline-flex;align-items:center;gap:6px;font-size:11px}
-.hlg i{display:inline-block;width:110px;height:8px;border-radius:4px}
-.rr{display:grid;grid-template-columns:26px 40px minmax(0,1fr) minmax(50px,18%) 58px 112px;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid var(--rule);font-size:12.5px}
-.rr:last-child{border-bottom:0}
-.rr.own{background:var(--own-soft)}
-.rr.own .rk-t{color:var(--own);font-weight:700}
-.rr .rt{min-width:0;display:flex;flex-direction:column}
-.rr .rt small{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mv{font-family:'Nunito','Noto Sans JP';font-weight:800;font-size:11.5px;text-align:center;white-space:nowrap}
-.mv.up{color:var(--goodtx)}.mv.fl{color:var(--sub-weak)}.mv.nw{color:var(--sub);font-family:'Noto Sans JP';font-weight:700;font-size:10.5px;border:1px solid var(--rule2);border-radius:999px;padding:0 4px;background:#fff}
-.stk{font-size:11px;color:var(--sub);white-space:nowrap}
-.rr .rk-b{height:10px;background:var(--neufill);border-radius:5px;overflow:hidden}
-.rr .rk-b i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--oth)}
-.rr.own .rk-b i{background:var(--own)}
-body.gaie .rr .rk-b i{background:var(--all)}
-.rk-d{text-align:left}
-
-#scrim{position:fixed;inset:0;background:rgba(30,30,30,.25);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
-body.pn #scrim,body.gd #scrim{opacity:1;pointer-events:auto}
-#panel{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:#fdfcfa;border-left:1px solid var(--rule);box-shadow:-10px 0 30px rgba(60,50,30,.12);transform:translateX(102%);transition:transform .25s;z-index:41;overflow-y:auto;padding:20px 22px 40px}
-body.pn #panel{transform:none}
-.pn-x{position:sticky;top:0;float:right;border:1px solid var(--rule2);background:#fff;border-radius:999px;width:34px;height:34px;font-size:16px;z-index:2}
-#panel h2{font-size:19px;margin:4px 0 6px;line-height:1.45;padding-right:40px}
-.pn-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--sub)}
-.pn-sec{margin-top:18px}
-.pn-kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pn-kp .ncard{padding:9px 11px}
-.pn-kp .ncard .v{font-size:20px}
-.pn-msg{margin-top:16px;border:1px solid var(--rule);background:var(--neufill);border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--ink2)}
-.lockbox{position:relative;margin-top:18px;min-height:250px;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:#fff}
-.lk-blur{filter:blur(4.5px);opacity:.75;padding:14px 16px;pointer-events:none;user-select:none}
-.lk-blur .lr{display:grid;grid-template-columns:120px 1fr 40px;gap:8px;align-items:center;margin:7px 0;font-size:12px}
-.lk-blur .lr i{display:block;height:9px;border-radius:5px;background:var(--all)}
-.lk-blur .lkh{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:8px 0}
-.lk-blur .lkh b{height:16px;border-radius:3px;background:var(--all)}
-.lk-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 22px;background:rgba(253,252,250,.55)}
-.lk-ov b{font-family:'Zen Maru Gothic';font-size:15px;margin:6px 0 4px}
-.lk-ov p{margin:0 0 10px;font-size:12px;color:var(--ink2);line-height:1.7}
-.lk-ic{width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--rule2);display:grid;place-items:center;color:var(--sub)}
-.lk-items{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:10px}
-.lk-items span{font-size:11px;border:1px solid var(--rule2);background:#fff;border-radius:999px;padding:0 9px;color:var(--ink2)}
-
-.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(720px,94vw);max-height:86vh;overflow:auto;background:#fdfcfa;border:1px solid var(--rule);border-radius:18px;box-shadow:0 20px 50px rgba(40,30,20,.2);z-index:42;padding:22px 24px}
-.modal[hidden]{display:none}
-.modal h2{font-size:18px;margin-bottom:10px}
-.modal h3{font-size:14px;margin:16px 0 6px}
-.gl{width:100%;border-collapse:collapse;font-size:12.5px}
-.gl th{text-align:left;white-space:nowrap;padding:7px 12px 7px 0;vertical-align:top;color:var(--ink);border-bottom:1px solid var(--rule)}
-.gl td{padding:7px 0;border-bottom:1px solid var(--rule);color:var(--ink2)}
-
-#tip{position:fixed;z-index:60;pointer-events:none;background:#2b2f33;color:#fff;border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.55;max-width:280px;opacity:0;transition:opacity .1s;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-#tip b{font-weight:700}
-#tip .r{display:flex;justify-content:space-between;gap:14px}
-#tip .r span:last-child{font-family:'Nunito';font-weight:700}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#2b2f33;color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;opacity:0;transition:opacity .2s;z-index:61;pointer-events:none}
-.hint{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.bnav{display:none}
-
-@media (min-width:901px){
-  .tb td.nmc{min-width:220px}
-}
-@media (max-width:900px){
-  .c8,.c4,.c7,.c6,.c5{grid-column:span 12}
-  .two{grid-template-columns:1fr}
-  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .top-in{padding:8px 12px;gap:8px}
-  .tabs{display:none}
-  .wrap{padding:16px 12px calc(84px + env(safe-area-inset-bottom))}
-  .brand span{display:none}
-  #btnGuide{display:none}
-  .wkbox .sel{max-width:190px;font-size:12px}
-  .acct span{display:none}
-  .acct{padding:2px;border:0}
-  .acct .sel{max-width:130px}
-  .tb th,.tb td{white-space:nowrap}
-  .tb td.nmc{min-width:170px;max-width:220px;white-space:normal;position:sticky;left:0;z-index:1;background:#fff}
-  .tb tr.own td.nmc{background:var(--own-soft)}
-  .tb th:first-child{position:sticky;left:0;z-index:2}
-  .card{padding:14px 14px}
-  .pg-head h1{font-size:20px}
-  .rk-r{grid-template-columns:20px 42px minmax(0,1fr) 54px 46px}
-  .rk-b{display:none}
-  .rr{grid-template-columns:22px 36px minmax(0,1fr) 58px}
-  .rr .stk,.rr .rk-b{display:none}
-  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(253,252,250,.97);backdrop-filter:blur(8px);border-top:1px solid var(--rule);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
-  .bnav button{flex:1;border:0;background:transparent;padding:6px 2px;font-size:11px;font-weight:700;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:2px}
-  .bnav button svg{width:20px;height:20px}
-  .bnav button.on{color:var(--accent2)}
-  .pn-kp{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .gd-m{display:inline-flex!important}
-}
-.gd-m{display:none!important}
-.mo{display:none}
-@media (max-width:900px){.mo{display:inline}.hm{display:none}}
-@media print{.top,.bnav,#panel,#scrim{display:none}.wrap{padding:0}}
-
-/* v3：見た目を厚くする */
-.top{background:linear-gradient(90deg,#1d3a37,#244641);border-bottom:0;backdrop-filter:none}
-.brand{color:#fff}.brand span{color:rgba(255,255,255,.72)}
-.top .ib{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
-.top .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
-.top .btn:hover{background:rgba(255,255,255,.2);color:#fff}
-.top .sel{border-color:transparent;background:#fff;color:var(--ink)}
-.acct{color:rgba(255,255,255,.78);border-color:rgba(255,255,255,.3)}
-body.client .acct{border-color:rgba(255,255,255,.5)}
-.tabs{padding-top:2px}
-.tab{color:rgba(255,255,255,.74);border-bottom:0;border-radius:12px 12px 0 0;padding:9px 18px 11px}
-.tab:hover{color:#fff}
-.tab.on{background:var(--bg);color:var(--accent2)}
+button,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:'Zen Maru Gothic',sans-serif;margin:0;font-weight:900;line-height:1.45}
+.n{font-family:'Nunito','Noto Sans JP',sans-serif;font-weight:800;font-variant-numeric:tabular-nums}.n small,.u{font-size:.68em;font-weight:700;margin-left:1px;display:inline!important;color:inherit!important}
 .art{display:block;width:100%;height:100%}
-.po{display:block;overflow:hidden;background:#222}
-.hero{position:relative;border-radius:20px;overflow:hidden;margin-bottom:16px;box-shadow:0 10px 30px rgba(40,30,20,.18);background:#111;color:#fff}
-.hero-bg{position:absolute;inset:0}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,12,.88) 0%,rgba(8,8,12,.62) 55%,rgba(8,8,12,.4) 100%);pointer-events:none}
-.hero-in{position:relative;z-index:1;display:flex;gap:22px;padding:22px 24px;align-items:flex-end}
-.hero-po{all:unset;cursor:pointer;width:138px;flex:none;border-radius:10px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.5);aspect-ratio:2/3;display:block}
-.hero-po.own,.hs-it.own .po{outline:3px solid #8fb6e3;outline-offset:2px}
-.hero-tx{flex:1;min-width:0}
-.hero-tx h1{font-size:28px;font-weight:900;letter-spacing:.03em;margin:8px 0 4px;line-height:1.3}
-.hero-sub{margin:0 0 12px;opacity:.86;font-size:13px}
-.hero-meta{display:flex;gap:8px;flex-wrap:wrap}
-.hm-k{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:6px 11px}
-.hm-k small{font-size:11px;opacity:.82;font-weight:600}
-.hm-k>small{display:block}
-.hm-k b{font-family:'Nunito','Noto Sans JP';font-size:22px;font-weight:800}
-.hm-k b small{font-size:12px;margin-left:1px}
-.hm-k i{font-style:normal;font-size:11.5px;margin-left:6px;font-family:'Nunito';font-weight:700;opacity:.9}
-.hero .chip{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
-.hero .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4);margin-top:12px}
-.hero .btn.ghost:hover{background:rgba(255,255,255,.22)}
-.hero-strip{flex:none;display:flex;flex-direction:column;gap:6px;max-width:46%}
-.hero-strip em{font-style:normal;font-size:11px;opacity:.82;font-weight:700}
-.hs-row{display:flex;gap:10px}
-.hs-it{all:unset;cursor:pointer;width:82px;min-width:0;display:block}
-.hs-it .po{border-radius:7px;aspect-ratio:2/3;box-shadow:0 6px 16px rgba(0,0,0,.4)}
-.hs-it small{display:block;font-size:10.5px;opacity:.92;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hs-it b{font-family:'Nunito','Noto Sans JP';font-size:11px;opacity:.85;font-weight:800}
-.nmw{display:flex;gap:10px;align-items:center}
-.th-po{flex:none;display:block;width:30px;height:45px;border-radius:4px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.18)}
-tr.own .th-po{outline:2px solid var(--own);outline-offset:1px}
-.pts li{display:flex;gap:12px;align-items:flex-start}
-.pts li .th-po{width:36px;height:54px}
-.pts li .pt-ic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--goodfill);display:grid;place-items:center;color:var(--own)}
-.pts li.own .th-po{outline:2px solid var(--own);outline-offset:1px}
-.ncard{position:relative}
-.ncard .msk{position:absolute;right:12px;top:36px}
-.ncard .mbar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:6px 0 2px;background:var(--neufill)}
-.ncard .mbar i{display:block;height:100%}
-.cal{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
-.cal-col{flex:none;width:104px;display:flex;flex-direction:column;gap:12px}
-.cal-more{font-size:11px;color:var(--sub)}
-.cal-h{border-bottom:2px solid var(--rule2);padding-bottom:4px}
-.cal-h b{font-family:'Nunito';font-size:19px;font-weight:800}
-.cal-h small{display:block;font-size:11px;color:var(--sub)}
-.cal-it{all:unset;cursor:pointer;display:block}
-.cal-it .po{border-radius:8px;aspect-ratio:2/3;box-shadow:0 4px 12px rgba(40,30,20,.16);transition:transform .15s}
-.cal-it:hover .po{transform:translateY(-2px)}
-.cal-it.own .po{outline:3px solid var(--own);outline-offset:2px}
-.cal-n{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;font-weight:700;margin-top:6px;line-height:1.35}
-.cal-v{display:flex;align-items:baseline;gap:4px;font-size:10.5px;color:var(--sub);margin-top:2px;white-space:nowrap}
-.cal-v b{font-family:'Nunito';font-size:13px;color:var(--ink)}
-.d2.in{display:inline;font-family:'Nunito';font-weight:700;font-size:10.5px}
-.cal-bar{display:block;height:4px;border-radius:2px;background:var(--neufill);margin-top:4px;overflow:hidden}
-.cal-bar i{display:block;height:100%;background:var(--oth)}
-.cal-it.own .cal-bar i{background:var(--own)}
-body.gaie .cal-bar i{background:var(--all)}
-.bo{display:grid;gap:4px}
-.bo-r{all:unset;cursor:pointer;display:grid;grid-template-columns:22px 36px minmax(0,1.3fr) minmax(80px,2fr) 78px 86px;gap:12px;align-items:center;padding:5px 8px;border-radius:10px}
-.bo-r:hover{background:#fbfaf7}
-.bo-r.own{background:var(--own-soft)}
-.bo-n{text-align:right;color:var(--sub)}
-.bo-po{display:block;width:36px;height:54px;border-radius:5px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.18)}
-.bo-r.own .bo-po{outline:2px solid var(--own);outline-offset:1px}
-.bo-t{min-width:0}
-.bo-t b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bo-r.own .bo-t b{color:var(--own)}
-.bo-t small{font-size:11px;color:var(--sub)}
-.bo-bar{display:block;height:16px;background:var(--neufill);border-radius:0 8px 8px 0;overflow:hidden}
-.bo-bar i{display:block;height:100%;background:var(--oth);border-radius:0 6px 6px 0}
-.bo-r.own .bo-bar i{background:var(--own)}
-body.gaie .bo-bar i{background:var(--all)}
-.bo-v{text-align:right;font-size:15px}
-.bo-w{font-size:11.5px;color:var(--sub);white-space:nowrap}
-.rr .th-po{width:26px;height:39px}
-.rr.own .th-po{outline:2px solid var(--own);outline-offset:1px}
-.rr .rt{flex-direction:row;align-items:center;gap:8px}
-.rr .rt>div{min-width:0;display:flex;flex-direction:column}
-.pn-hero{position:relative;margin:-20px -22px 6px;padding:22px 22px 16px;color:#fff;overflow:hidden;background:#111}
-.pn-hero .pn-bg{position:absolute;inset:0}
-.pn-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,8,12,.9),rgba(8,8,12,.45));pointer-events:none}
-.pn-hin{position:relative;z-index:1;display:flex;gap:14px;align-items:flex-end}
-.pn-po{display:block;width:92px;flex:none;aspect-ratio:2/3;border-radius:8px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.5)}
-.pn-hero h2{color:#fff;margin:4px 0 0}
-.pn-hero .pn-meta{color:rgba(255,255,255,.85)}
-.pn-hero .chip{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
-.pn-hero .chip.own{background:#2d5f96;border-color:#2d5f96}
-#panel .pn-x{position:relative;z-index:3;background:rgba(255,255,255,.92)}
-.ringw{display:flex;align-items:center;gap:8px}
-@media (max-width:900px){
-  .hero-in{flex-wrap:wrap;padding:16px;gap:14px;align-items:flex-start}
-  .hero-po{width:84px}
-  .hero-tx{width:calc(100% - 100px)}
-  .hero .chip{white-space:normal;line-height:1.45;font-size:11px}
-  .hero-tx h1{font-size:20px}
-  .hm-k{min-width:0;padding:5px 10px}.hm-k b{font-size:18px}
-  .hero-strip{max-width:100%;width:100%}
-  .hs-row{overflow-x:auto;padding:4px 2px 2px}
-  .hs-it{flex:none;width:72px}
-  .bo-r{grid-template-columns:18px 32px minmax(0,1fr) 72px;gap:8px}
-  .bo-po{width:32px;height:48px}
-  .bo-w{display:none}
-  .bo-bar{grid-column:3/5;grid-row:2;height:6px;margin-top:-4px}
-  .bo-n,.bo-po{grid-row:1/3}
-  .ncard .msk{position:static;margin-top:4px}
-  .cal-col{width:96px}
-  .tb td.nmc{min-width:200px}
-}
+.po{display:block;border-radius:6px;overflow:hidden;aspect-ratio:2/3;flex:none;box-shadow:0 1px 3px rgba(40,35,25,.22);background:#ddd}
 
+header{background:linear-gradient(180deg,#1d3a37,#274b46);color:#fff;position:sticky;top:0;z-index:30}
+.hd{max-width:1320px;margin:0 auto;padding:0 28px;height:58px;display:flex;align-items:center;gap:22px}
+.br{font-family:'Zen Maru Gothic';font-weight:900;letter-spacing:.14em;font-size:17px;white-space:nowrap}.br span{font-size:12px;letter-spacing:.03em;margin-left:9px;opacity:.85;font-weight:700}
+.nav{display:flex;gap:2px;height:100%}
+.nav button{padding:0 16px;font-family:'Zen Maru Gothic';font-weight:700;font-size:14.5px;opacity:.75;position:relative;white-space:nowrap}
+.nav button:hover{opacity:1}.nav button.on{opacity:1}.nav button.on:after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:4px;border-radius:4px 4px 0 0;background:#fff}
+.sp{flex:1}
+.hs{background:#fff;color:var(--ink);border:0;border-radius:999px;padding:5px 12px;font-weight:700;font-size:12.5px;max-width:210px}
+.wk{display:flex;align-items:center;gap:4px}.wk .ib{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.4);text-align:center;font-size:15px;line-height:1}.wk .ib:disabled{opacity:.3}
 
-/* v4：4ページ構成 */
-.oc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.oc{background:#fff;border:1px solid var(--goodln);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.oc-top{position:relative;display:flex;gap:14px;align-items:flex-start;padding:14px 16px 12px;background:var(--own-soft);border-bottom:1px solid var(--goodln)}
-.oc-po{all:unset;cursor:pointer;display:block;width:60px;flex:none;aspect-ratio:2/3;border-radius:6px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.2);outline:2px solid var(--own);outline-offset:1px}
-.oc-t{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
-.oc-t>small{font-size:11.5px;color:var(--sub)}
-.oc-n{all:unset;cursor:pointer;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:17px;color:var(--own);line-height:1.35}
-.oc-n:hover{text-decoration:underline}
-.oc-k{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-.ok{border:1px solid var(--rule);background:#fff;border-radius:10px;padding:4px 10px 5px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-.ok>small{font-size:10.5px;color:var(--sub);font-weight:600}
-.ok b{font-size:19px;font-weight:800;line-height:1.2}
-.ok b small{font-size:11px}
-.oc-fl{margin-top:4px}
-.oc-body{padding:12px 16px 14px;display:grid;gap:14px;flex:1;align-content:start}
-.oc-sh{font-size:12.5px;font-weight:700;color:var(--ink2);display:flex;gap:4px 8px;flex-wrap:wrap;align-items:baseline}
-.oc-sh span{font-weight:500;font-size:11px;color:var(--sub)}
-.oc-f{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-top:10px;border-top:1px solid var(--rule);align-self:end}
-.oc.lead{grid-column:1/-1;border-color:var(--rule)}
-.oc.lead .oc-top{background:#111;color:#fff;padding:22px 24px;align-items:flex-end;border-bottom:0}
-.oc.lead .oc-bg{position:absolute;inset:0}
-.oc.lead .oc-top::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,12,.88) 0%,rgba(8,8,12,.6) 60%,rgba(8,8,12,.42) 100%);pointer-events:none}
-.oc.lead .oc-po,.oc.lead .oc-t{position:relative;z-index:1}
-.oc.lead .oc-po{width:116px;border-radius:9px;outline:3px solid #8fb6e3;outline-offset:2px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
-.oc.lead .oc-n{color:#fff;font-size:27px}
-.oc.lead .oc-t>small{color:rgba(255,255,255,.86);font-size:12.5px}
-.oc.lead .chip.lab{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
-.oc.lead .ok{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
-.oc.lead .ok>small{color:rgba(255,255,255,.82)}
-.oc.lead .ok b{color:#fff;font-size:22px}
-.oc.lead .mv{background:rgba(255,255,255,.16);color:#fff;border-radius:6px;padding:0 5px}
-.oc.lead .oc-body{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px 24px;padding:16px 22px 16px}
-.oc.lead .oc-f{grid-column:1/-1}
-.mt-l{display:grid;gap:2px;margin-top:6px}
-.mt-it{all:unset;cursor:pointer;display:flex;gap:9px;align-items:center;padding:4px 6px;border-radius:8px;min-width:0}
-.mt-it:hover{background:#fbfaf7}
-.mt-it .th-po{width:24px;height:36px}
-.mt-it>span:last-child{min-width:0}
-.mt-it b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mt-it small{display:block;font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lnk{all:unset;cursor:pointer;color:var(--accent2);font-size:12px;font-weight:700;margin-top:6px;display:inline-block}
-.lnk:hover{text-decoration:underline}
-.gbar{display:block;height:5px;background:var(--neufill);border-radius:3px;margin:3px 0 0 auto;overflow:hidden;width:96px}
-.gbar i{display:block;height:100%;background:var(--oth);border-radius:3px}
-tr.own .gbar i{background:var(--own)}
-body.gaie .gbar i{background:var(--all)}
-.tb td.rkc{color:var(--sub);width:34px}
-.vsw{display:flex;margin-bottom:14px}
-.dg{margin-top:20px}
-.dg:first-of-type{margin-top:2px}
-.dg-h{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--rule2);padding-bottom:4px;margin-bottom:10px;scroll-margin-top:130px}
-.dg-h b{font-size:21px;font-weight:800}
-.dg-h span{font-weight:700;font-size:12.5px}
-.dg-h small{font-size:11.5px;color:var(--sub)}
-.dg-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
-.pc{all:unset;cursor:pointer;display:flex;gap:10px;border:1px solid var(--rule);border-radius:12px;padding:9px 10px;background:#fff;min-width:0;box-sizing:border-box;transition:border-color .15s,box-shadow .15s}
-.pc:hover{border-color:#b9b2a6;box-shadow:0 3px 10px rgba(40,30,20,.08)}
-.pc.own{background:var(--own-soft);border-color:var(--goodln)}
-.pc-po{display:block;width:50px;flex:none;aspect-ratio:2/3;border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18);align-self:flex-start}
-.pc.own .pc-po{outline:2px solid var(--own);outline-offset:1px}
-.pc-b{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
-.pc-n{font-weight:700;font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pc.own .pc-n{color:var(--own)}
-.pc-s{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pc-v{display:flex;gap:12px;align-items:flex-end;margin-top:4px}
-.pc-v>span{display:flex;flex-direction:column}
-.pc-v em{font-style:normal;font-size:10.5px;color:var(--sub);line-height:1.3}
-.pcv{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
-.pcv b{font-size:16px;font-weight:800;line-height:1.25}
-.pcv b small{font-size:10.5px}
-.pcv .d2{font-size:10.5px}
-.skw{display:block;width:100%;height:22px;margin-top:5px}
-.pc-b .sk-na{display:block;font-size:10.5px;color:var(--sub-weak);margin-top:5px}
-.rr{grid-template-columns:26px 40px minmax(0,1fr) minmax(50px,24%) 60px}
-.sl{display:flex;gap:10px;align-items:center;padding:6px 4px;border-bottom:1px solid var(--rule)}
-.sl:last-child{border-bottom:0}
-.sl.own{background:var(--own-soft)}
-.sl .th-po{width:26px;height:39px}
-.sl.own .th-po{outline:2px solid var(--own);outline-offset:1px}
-.sl-t{min-width:0;flex:1;display:flex;flex-direction:column}
-.sl-t small{font-size:11px;color:var(--sub)}
-.sl.own .rk-t{color:var(--own);font-weight:700}
-.sl-v{font-family:'Nunito','Noto Sans JP';font-weight:800;white-space:nowrap}
-.dthumbs{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.dth{all:unset;cursor:pointer;display:block;width:24px;height:36px;border-radius:3px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.dth.ctr{outline:2px solid var(--accent);outline-offset:1px}
-.tb.dist td.nm{white-space:nowrap}
-@media (max-width:900px){
-  .oc-grid{grid-template-columns:1fr}
-  .oc.lead .oc-top{padding:16px;align-items:flex-start}
-  .oc.lead .oc-po{width:84px}
-  .oc.lead .oc-n{font-size:20px}
-  .oc.lead .ok b{font-size:18px}
-  .oc.lead .oc-body{grid-template-columns:1fr;padding:14px 16px}
-  .oc-top{flex-wrap:wrap}
-  .oc-t{width:calc(100% - 100px)}
-  .oc-k{width:100%}
-  .oc.lead .oc-t{width:calc(100% - 100px)}
-  .ok{padding:3px 8px 4px}
-  .rr{grid-template-columns:22px 36px minmax(0,1fr) 58px}
-  .gbar{width:72px}
-}
+main{max-width:1320px;margin:0 auto;padding:26px 28px 90px}
+.lead{display:flex;align-items:flex-end;gap:24px;margin-bottom:18px}
+.lead h1{font-size:27px;letter-spacing:.01em;text-wrap:balance}.lead p{margin:5px 0 0;color:var(--sub);font-size:13px}
+.lead .rt{margin-left:auto;display:flex;align-items:center;gap:18px;flex:none}
+.kp{text-align:right;line-height:1.35}.kp small{display:block;font-size:11.5px;color:var(--sub)}.kp .n{font-size:22px}.kp em{font-style:normal;font-size:12px;color:var(--own);font-weight:700;margin-left:5px}
+.pb{background:var(--accent2);color:#fff;border-radius:999px;padding:10px 20px;font-weight:700;font-size:13.5px;white-space:nowrap}.pb:hover{background:#244a45}
+.gb{border:1px solid var(--rule2);background:#fff;border-radius:999px;padding:5px 14px;font-weight:700;font-size:12.5px;color:var(--ink2);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;text-decoration:none}.gb:hover{border-color:var(--accent);color:var(--accent2)}.gb.on{background:var(--own-soft);border-color:#b9cde3;color:var(--own)}
 
+.map{background:#fff;border:1px solid var(--rule);border-radius:20px;padding:20px 22px 16px;box-shadow:0 1px 2px rgba(60,50,30,.04),0 10px 28px rgba(60,50,30,.05)}
+.mh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}.mh h2{font-size:17px}.mh .d{font-size:12px;color:var(--sub)}
+.sky{display:grid;grid-template-columns:var(--lab) repeat(12,minmax(0,1fr));column-gap:4px;align-items:end}
+.sky .yl{font-size:11px;color:var(--sub);align-self:end;padding:0 10px 8px 0;line-height:1.55}
+.wkc{display:flex;flex-wrap:wrap-reverse;justify-content:center;align-content:flex-start;gap:5px;padding:10px 0 9px;min-height:120px;border-bottom:2px solid #cfc8bb;position:relative}
+.wkc.far{border-bottom-style:dashed}
+.pb1{position:relative;display:block;transition:transform .14s,opacity .14s}.pb1:hover{transform:translateY(-3px);z-index:2}
+.pb1 .pc{position:absolute;left:3px;top:3px;background:rgba(255,255,255,.93);border-radius:5px;padding:0 5px;font-size:11.5px;line-height:17px}
+.pb1.fav .po{outline:3px solid var(--own);outline-offset:1px}.dimf .pb1:not(.fav){opacity:.22}
+.wd{text-align:center;padding:7px 2px 9px;line-height:1.3;align-self:start;min-width:0}
+.wd b{font-family:'Nunito';font-size:16px;font-weight:800}.wd small{display:block;font-size:10.5px;color:var(--sub)}
+.wd .tt{font-size:10.5px;color:var(--ink2);line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ly{font-size:12px;font-weight:700;color:var(--ink2);align-self:center;white-space:nowrap}
+button.ly:hover{color:var(--accent2);text-decoration:underline}
+.cl{display:block;width:100%;height:27px;border-radius:5px;margin:1.5px 0;font-size:10.5px;font-weight:700;text-align:center;color:var(--sub);line-height:25px;border:1px solid transparent}
+.cl:hover{box-shadow:0 0 0 2px var(--ink)}.cl.gap{background:#fff;border:1.5px dashed #b9a06a;color:#8a6414}.cl.na{background:repeating-linear-gradient(135deg,#f4f1eb 0 4px,#fff 4px 8px);color:var(--weak)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:11.5px;color:var(--sub);margin-top:12px}.lg i{display:inline-block;width:20px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+
+.jb{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:16px 18px 8px}
+.jb h3{font-size:15.5px}.jb h3 small{font-family:'Noto Sans JP';font-weight:500;font-size:11.5px;color:var(--sub);margin-left:8px}
+
+.lys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.lyb{background:#fff;border:1.5px solid var(--rule);border-radius:16px;padding:12px 14px}.lyb b{display:block;font-family:'Zen Maru Gothic';font-size:15px}.lyb small{font-size:11px;color:var(--sub);display:block}
+.lyb .n{font-size:21px}.lyb.on{background:var(--accent2);border-color:var(--accent2);color:#fff}.lyb.on small{color:#cfe2df}.lyb:hover:not(.on){border-color:var(--accent)}
+.two>*,.box,.pair>*,.pcs>*{min-width:0}.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px}
+.box{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:18px 20px}.box h2{font-size:17px}.box .d{font-size:12px;color:var(--sub);margin:2px 0 14px}
+.tops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.tp .po{width:100%}.tp .nm{font-weight:700;font-size:12.5px;line-height:1.45;margin-top:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}.tp .n{font-size:21px;line-height:1.2}.tp small.k{display:block;font-size:11px;color:var(--sub)}
+.li{display:grid;grid-template-columns:40px minmax(0,1fr) 116px;gap:12px;align-items:center;width:100%;padding:9px 0;border-top:1px solid var(--rule)}.li:first-of-type{border-top:0}.li .po{width:40px}
+.li b{display:block;font-size:13.5px;line-height:1.45}.li small{font-size:11.5px;color:var(--sub);display:block}.li:hover b{color:var(--accent2)}.li .r{text-align:right}.li .r .n{font-size:18px;line-height:1.25}
+.bar{position:relative;height:9px;border-radius:5px;background:var(--neu);margin-top:5px}.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#6893c3}.bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.wks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;margin-top:8px}
+.wks .c{text-align:center;min-width:0}.wks .pp{display:flex;flex-direction:column-reverse;align-items:center;gap:4px;min-height:96px;justify-content:flex-start}.wks .pp .po{width:46px}.wks .cl{margin:6px 0 4px}.wks b{font-family:'Nunito';font-size:13.5px}
+
+.pair{display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;align-items:start}
+.base{position:sticky;top:78px}.base .po{width:100%;border-radius:14px}.base h2{font-size:19px;margin-top:14px}.base p{margin:3px 0 10px;color:var(--sub);font-size:12.5px}
+.pick{width:100%;border:1.5px solid var(--rule2);background:#fff;border-radius:12px;padding:9px 12px;font-weight:700;font-size:13.5px;margin-bottom:12px}
+.pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.pcs .box{padding:16px 16px 8px}.pcs .box h2{font-size:15.5px}.pcs .box .d{min-height:3.4em;margin-bottom:8px;font-size:11.5px}
+.pl{display:grid;grid-template-columns:46px minmax(0,1fr);gap:11px;width:100%;padding:10px 0;border-top:1px solid var(--rule);align-items:center}.pl .po{width:46px}.pl b{font-size:13px;line-height:1.45;display:block}.pl small{font-size:11px;color:var(--sub)}.pl .n{font-size:18px}.pl:hover b{color:var(--accent2)}.pl .rw{display:flex;align-items:baseline;gap:7px}
+.x2{font-size:11.5px;font-weight:700;background:var(--own-soft);color:var(--own);border-radius:999px;padding:0 8px;white-space:nowrap}
+
+.tg2{display:inline-flex;background:#ebe7df;border-radius:13px;padding:4px;gap:3px}.tg2 button{border-radius:10px;padding:7px 20px;font-family:'Zen Maru Gothic';font-weight:700;color:var(--sub);white-space:nowrap}.tg2 button.on{background:#fff;color:var(--accent2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}th{font-size:11px;color:var(--sub);font-weight:700;text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule2);line-height:1.35;vertical-align:bottom;white-space:nowrap}th.r,td.r{text-align:right}
+td{padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:middle}tr.g td{background:#faf8f4;font-weight:700;font-size:13px;padding:8px 10px}tr.t{cursor:pointer}tr.t:hover td{background:#fbfaf7}
+.tn{display:flex;gap:11px;align-items:center;min-width:230px}.tn .po{width:34px}.tn b{display:block;font-size:13.5px;line-height:1.4}.tn small{font-size:11.5px;color:var(--sub)}
+.st6{display:grid;grid-template-columns:repeat(6,21px);gap:2px}.st6 i{height:20px;border-radius:3px}
+.st6h{display:grid;grid-template-columns:repeat(6,21px);gap:2px;font-size:9.5px;text-align:center;font-weight:500;line-height:1.2}
+td .n{font-size:16px}.dl{font-size:11.5px;color:var(--own);font-weight:700;margin-left:4px}.dl.z{color:var(--weak)}
+.star{width:30px;height:30px;color:var(--weak);display:grid;place-items:center}.star.on{color:var(--own)}
+
+#ov{position:fixed;inset:0;background:rgba(30,30,28,.42);z-index:50;display:none}#ov.on{display:block}
+#pn{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:#fff;z-index:51;overflow:auto;transform:translateX(102%);transition:transform .2s;box-shadow:-10px 0 40px rgba(0,0,0,.18);visibility:hidden}#pn.on{transform:none;visibility:visible}
+.ph{position:relative;color:#fff;padding:22px 22px 18px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:end;min-height:180px}.ph .bg{position:absolute;inset:0;overflow:hidden}.ph .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.72))}.ph>*:not(.bg){position:relative}
+.ph h2{font-size:20px}.ph p{margin:2px 0 0;font-size:12.5px;opacity:.92}.cls{position:absolute!important;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--ink);text-align:center;font-size:17px;z-index:2}
+.pbd{padding:18px 22px 40px}.pbd h3{font-size:15px;margin:22px 0 8px}.pbd h3:first-child{margin-top:0}
+.k3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.k3 div{background:#faf8f4;border-radius:12px;padding:10px 12px}.k3 small{display:block;font-size:11px;color:var(--sub);line-height:1.4}.k3 .n{font-size:22px}
+.lb6{display:grid;grid-template-columns:104px 1fr 56px;gap:5px 10px;align-items:center;font-size:12.5px}.lb6 .bar{margin:0;height:12px}.lb6 .n{text-align:right;font-size:14px}
+.nt{font-size:11.5px;color:var(--sub);line-height:1.7;margin:10px 0 0}
+.door{border:1px solid #c9dcd8;background:var(--accent-soft);border-radius:14px;padding:14px 16px;margin-top:22px}.door b{font-family:'Zen Maru Gothic';font-size:14.5px}.door ul{margin:6px 0 10px;padding-left:18px;font-size:12.5px;color:var(--ink2)}
+.ch text{font-size:11px;fill:#6f7a85;font-family:'Nunito','Noto Sans JP'}.ch .lb{font-weight:700}
+#tip{position:fixed;z-index:80;background:#2b2f33;color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;pointer-events:none;opacity:0;max-width:280px;line-height:1.55;left:0;top:0}#tip .r{display:flex;justify-content:space-between;gap:14px}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#2b2f33;color:#fff;border-radius:999px;padding:8px 18px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:90}
+.foot{font-size:11.5px;color:var(--sub);line-height:1.8;margin-top:26px}
+
+#sh{position:fixed;inset:0;z-index:60;background:#55524c;overflow:auto;display:none;padding:24px}#sh.on{display:block}
+.sheet{width:1180px;max-width:100%;margin:0 auto;background:#fff;border-radius:6px;padding:30px 34px}.sheet .map{border:0;box-shadow:none;padding:8px 0}.sheet .jb{border-radius:12px;padding:12px 14px 4px}.sheet .job{gap:14px;margin-top:14px}.sheet h1{font-size:23px}
+.sheet .wkc{min-height:60px;padding:2px 0 5px}.sheet .cl{height:17px;line-height:15px;margin:1px 0;font-size:9.5px}.sheet .ly{font-size:11px}.sheet .wd{padding:3px 2px 4px}.sheet .wd b{font-size:14px}.sheet .wd .tt{margin-top:1px;font-size:9.5px}.sheet .pb1 .pc{font-size:9.5px;line-height:13px;padding:0 3px;left:2px;top:2px}.sheet .lg{margin-top:6px;font-size:10px}.sheet .mh{margin-bottom:0}.sheet .mh h2{font-size:14.5px}.sheet .mh h2 small{font-family:'Noto Sans JP';font-size:11.5px;font-weight:700;color:var(--ink2);margin-left:12px}.sheet .jb h3{font-size:13px}.sheet .sky .yl{font-size:9.5px}
+.sheet .nw3{grid-template-columns:minmax(0,4.6fr) minmax(0,4fr) minmax(0,3.8fr);gap:12px;margin:10px 0 6px}.sheet .nw3>:first-child{grid-column:auto}.sheet .nw3 .jb{padding:9px 13px 5px;border-radius:11px}.sheet .mgo{display:none}.sheet .ops{padding:6px 0 2px;gap:9px;grid-template-columns:repeat(4,minmax(0,1fr))}.sheet .ops.b2{grid-template-columns:1fr 1fr}.sheet .ops.b3{grid-template-columns:repeat(3,minmax(0,1fr))}.sheet .ops.b3 .op .po{width:34px}.sheet .op{display:grid;grid-template-columns:34px minmax(0,1fr);gap:7px;align-items:start}.sheet .op.lg2{grid-template-columns:62px minmax(0,1fr);gap:9px;align-items:end}.sheet .op .tx b{font-size:10.5px;margin:0 0 2px;-webkit-line-clamp:2}.sheet .op .k{font-size:9.5px}.sheet .op .ho{margin-top:2px}.sheet .op .tx .ho b{font-size:10.5px}.sheet .op .v .n{font-size:15px}.sheet .op .k .n{font-size:10.5px}.sheet .mv3{padding:3px 0;gap:8px;grid-template-columns:22px minmax(0,1fr) 84px 50px}.sheet .mv3.s{grid-template-columns:22px minmax(0,1fr) 34px}.sheet .mv3 .po{width:22px;border-radius:3px}.sheet .mv3 b{font-size:11px;line-height:1.3;-webkit-line-clamp:1}.sheet .mv3 small{font-size:9.5px}.sheet .mv3 .vv .n{font-size:13px}.sheet .mv3 .vv{line-height:1.15}.sheet .mv3 .dl{font-size:10px}
+.sheet .hxg{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}.sheet .hx{padding:6px 10px;gap:9px;grid-template-columns:26px minmax(0,1fr);border-radius:10px}.sheet .hx .po{width:26px}.sheet .hx .ic{width:28px;height:28px;font-size:10px;border-radius:7px}.sheet .hx b{font-size:11.5px;line-height:1.4}.sheet .hx span.s{font-size:10px;margin-top:0}
+.shb{max-width:1180px;margin:0 auto 14px;display:flex;gap:10px;justify-content:flex-end}
+.sh0{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);border-bottom:2px solid var(--accent2);padding-bottom:8px;margin-bottom:14px}
+@media print{html,body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}body>*:not(#sh){display:none!important}#sh{position:static;padding:0;background:#fff;overflow:visible}#sh.on{display:block!important}.shb{display:none}@page{size:A4 landscape;margin:8mm}.sheet{zoom:.87;padding:0;width:1215px;max-width:none;break-inside:avoid}}
+
+.mlist{display:none}
+button.kp{border-radius:12px;padding:4px 10px}button.kp:hover{background:#efece4}button.kp .go{display:block;font-size:11.5px;color:var(--accent2);font-weight:700}
+.gbt{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.45);text-align:center;font-weight:800;font-family:'Nunito';flex:none}
+.sec2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:28px 0 12px}.sec2 h2{font-size:18px}.sec2 span{font-size:12px;color:var(--sub)}
+.sec2 .ld{font-size:13px;color:var(--ink2);font-weight:700}
+.nw3{display:grid;grid-template-columns:minmax(0,4.6fr) minmax(0,4fr) minmax(0,3.8fr);gap:16px}.nw3 .jb{padding:16px 18px 12px;display:flex;flex-direction:column}
+.ops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:10px 0 4px}.ops.b2{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ops{align-items:start}.ops.b3{grid-template-columns:repeat(3,minmax(0,1fr))}.ops.b3 .op .po{width:84px}.op .po{width:100%;border-radius:8px}.op.lg2{display:grid;grid-template-columns:104px minmax(0,1fr);gap:13px;align-items:end}.op .tx b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45;margin:6px 0 6px}.op .k{display:block;font-size:11px;color:var(--sub);line-height:1.4}.op .v{display:block;line-height:1.25;margin-bottom:3px}.op .v .n{font-size:22px}.op .k .n{font-size:12.5px;color:var(--ink2)}.op .ho{margin-top:7px}.op .tx .ho b{display:inline;margin:0;font-size:12.5px;color:var(--ink2)}.nw3 .ops.b2{margin:auto 0;align-items:start}.op:hover b{color:var(--accent2)}
+.mv3{display:grid;grid-template-columns:38px minmax(0,1fr) 84px 58px;gap:11px;align-items:center;width:100%;padding:8px 0;border-top:1px solid var(--rule)}.mv3.s{grid-template-columns:38px minmax(0,1fr) 44px}.jb h3+.mv3{border-top:0;margin-top:4px}.mv3 .po{width:38px}.mv3 b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45}.mv3 small{font-size:11px;color:var(--sub)}.mv3 .vv{text-align:right;line-height:1.3}.mv3 .vv .n{font-size:17px}.mv3 .vv .n small{color:inherit}.mv3 .vv .dl{margin:0}.mv3:hover b{color:var(--accent2)}.sk{display:block}.sk-na{font-size:10.5px;color:var(--weak)}
+.mgo{margin-top:auto;padding-top:8px;align-self:flex-start}
+.hxg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.hx{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:15px;padding:12px 14px;min-width:0}.hx .po{width:40px}.hx b{display:block;font-size:13px;line-height:1.55}.hx span.s{display:block;font-size:11.5px;color:var(--sub);margin-top:2px;line-height:1.5}.hx:hover{border-color:var(--accent)}.hx .ic{width:40px;height:40px;border-radius:11px;background:#fbf4e6;border:1.5px dashed #b9a06a;display:grid;place-items:center;font-family:'Nunito';font-weight:800;font-size:12px;color:#8a6414}
+.fvg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fvc{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.fvh{display:grid;grid-template-columns:54px minmax(0,1fr);gap:13px;align-items:center;width:100%}.fvh .po{width:54px}.fvh b.t{display:block;font-size:14px;line-height:1.45}.fvh:hover b.t{color:var(--accent2)}.fvh small.s{font-size:11.5px;color:var(--sub)}
+.fvk{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:4px}.fvk span.k{display:inline-block;font-size:10.5px;color:var(--sub);line-height:1.3}.fvk .n{font-size:17px;color:var(--ink)}
+.mtx{font-size:12px;color:var(--ink2);line-height:1.6;width:100%}.mtx:hover{color:var(--accent2)}
+.q{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;background:#faf8f4;border:1px solid var(--rule);border-radius:13px;padding:11px 13px}.q i{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:800 14px/26px 'Nunito';text-align:center}.q b{display:block;font-size:13px;line-height:1.55}.q small{display:block;font-size:11px;color:var(--sub);line-height:1.5;margin-top:1px}.q .gb{margin-top:8px;white-space:normal}
+.emp{border:1.5px dashed var(--rule2);border-radius:16px;padding:14px 18px;font-size:12.5px;color:var(--sub);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.flt{display:flex;gap:10px 12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.flt .hs{border:1px solid var(--rule2)}.flt .hs.on{background:var(--own-soft);border-color:#b9cde3;color:var(--own)}
+.sg{display:inline-flex;border:1px solid var(--rule2);background:#fff;border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}.sg button{border-radius:999px;padding:4px 14px;font-size:12.5px;font-weight:700;color:var(--sub)}.sg button.on{background:var(--accent2);color:#fff}
+.mv{font-family:'Nunito','Noto Sans JP';font-weight:800;font-size:11.5px;white-space:nowrap;margin-left:5px}.mv.up{color:var(--own)}.mv.fl{color:var(--weak)}.mv.nw{color:var(--sub);font-family:'Noto Sans JP';font-size:10.5px}
+.rkn{width:24px;text-align:right;color:var(--sub);flex:none}
 /* 並べて比べる */
-.cmpch{margin-top:2px}
+.ch{position:relative;width:100%}.ch svg{display:block;width:100%;overflow:visible}
+.ch text.lb{font-family:'Noto Sans JP',sans-serif;fill:var(--ink);font-size:11px;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.ch text.lb.own{fill:var(--own);font-weight:700}
 .cm-l{position:absolute;inset:0;pointer-events:none}
-.cm-mk{position:absolute;pointer-events:auto;padding:0;border:0;background:#fff;border-radius:3px;overflow:hidden;transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px #fff,0 1px 4px rgba(0,0,0,.28);cursor:pointer;transition:opacity .15s}
+.cm-mk{position:absolute;pointer-events:auto;padding:0;border:0;background:#fff;border-radius:3px;overflow:hidden;transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px #fff,0 1px 4px rgba(0,0,0,.28);cursor:pointer;transition:opacity .15s,transform .15s}
 .cm-mk svg{display:block;width:100%;height:100%}
-.cm-mk.own{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--own),0 1px 4px rgba(0,0,0,.2)}
-.cm-mk.sel{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--c),0 2px 8px rgba(0,0,0,.3)}
+.cm-mk.own{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--own),0 1px 4px rgba(0,0,0,.2)}.cm-mk.sel{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--c),0 2px 8px rgba(0,0,0,.3)}
 .cm-lb{position:absolute;z-index:6;transform:translateY(-50%);font-size:11.5px;font-weight:700;color:var(--ink);white-space:nowrap;pointer-events:none;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff,0 0 1px #fff}
-.cm-mk.dim{opacity:.5}.cm-mk.dimo{opacity:.8}
-.cm-mk.dot{border-radius:50%;box-shadow:0 0 0 1.5px #fff}
-.cm-mk.dot.sel{box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.3)}
-.cm-mk:hover{opacity:1;z-index:5!important}
-.cm-mk:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cm-mk.dim{opacity:.5}.cm-mk.dimo{opacity:.8}.cm-mk.dot{border-radius:50%;box-shadow:0 0 0 1.5px #fff}.cm-mk.dot.sel{box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.3)}
+.cm-mk:hover{opacity:1;z-index:5!important}.cm-mk.hov{opacity:1!important;z-index:7!important;transform:translate(-50%,-50%) scale(1.45);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink),0 3px 10px rgba(0,0,0,.35)}
 #tip .tp-h{margin-top:4px;font-size:11px;opacity:.75}
-.cm-mk.hov{opacity:1!important;z-index:7!important;transform:translate(-50%,-50%) scale(1.45);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink),0 3px 10px rgba(0,0,0,.35)}
-.cm-mk{transition:opacity .15s,transform .15s}
-.cg{margin-top:8px;border-bottom:1px solid var(--rule)}
-.cg-r{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--rule)}
-.cg-h{display:flex;flex-direction:column;padding-top:6px;min-width:0}
-.cg-h b{font-family:'Zen Maru Gothic',sans-serif;font-size:13.5px;font-weight:700;color:var(--ink)}
-.cg-h small{font-size:11px;color:var(--sub);line-height:1.5}
+.lnk{color:var(--accent2);font-size:11.5px;font-weight:700}.lnk:hover{text-decoration:underline}
+.cs-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;font-size:12px;color:var(--sub);font-weight:700}.cs-h b{font-family:'Zen Maru Gothic';font-size:17px;color:var(--ink)}
+.cg{margin-top:10px}.cg-r{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--rule)}.cg-h{display:flex;flex-direction:column;padding-top:6px;min-width:0}.cg-h b{font-family:'Zen Maru Gothic';font-size:13.5px}.cg-h small{font-size:11px;color:var(--sub);line-height:1.5}
 .cc{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:6px}
-.cc-it{position:relative;display:flex;align-items:stretch;border:1px solid var(--rule);border-radius:10px;background:#fff;min-width:0}
-.cc-it:hover{border-color:var(--rule2)}
-.cc-it.on{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 7%,#fff)}
-.cc-b{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;padding:5px 8px;flex:1;min-width:0}
-.cc-it.on .cc-b{padding:4px 7px}
-.cc-b:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:9px}
-.cc-b .th-po{width:24px;height:36px;border-radius:3px}
-.cc-it.own .th-po{outline:2px solid var(--own);outline-offset:1px}
-.cc-t{display:flex;flex-direction:column;min-width:0;flex:1}
-.cc-t b{font-size:12.5px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cc-it.own .cc-t b{color:var(--own)}
-.cc-t small{font-size:10.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cc-ck{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--rule2);display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff;line-height:1}
-.cc-it.on .cc-ck{background:var(--c);border-color:var(--c)}
-.cc-i{all:unset;box-sizing:border-box;cursor:pointer;flex:none;align-self:center;font-size:11px;font-weight:700;color:var(--accent2);padding:4px 8px 4px 2px}
-.cc-i:hover{text-decoration:underline}
-@media(max-width:600px){.cg-r{grid-template-columns:1fr;gap:6px;padding:9px 0}.cg-h{flex-direction:row;align-items:baseline;gap:8px;padding-top:0}.cc{grid-template-columns:1fr 1fr;gap:5px}.cc-b{padding:5px 6px;gap:6px}.cc-b .th-po{width:20px;height:30px}.cc-it{flex-wrap:wrap}.cc-t b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:12px;line-height:1.35}.cc-i{flex-basis:100%;padding:0 8px 6px 34px;align-self:auto}}
-.cs-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:12px;font-size:12px;color:var(--sub);font-weight:700}
-.cs-h .lnk{margin-top:0;font-size:11.5px}
-.cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:8px}
-.cs-it{display:flex;align-items:center;gap:9px;border:1px solid var(--rule);border-radius:12px;padding:7px 8px 7px 11px;background:#fff;min-width:0}
-.cs-sw{width:16px;height:4px;border-radius:2px;flex:none}
-.cs-b{display:flex;flex-direction:column;min-width:0;flex:1}
-.cs-t{display:flex;align-items:center;gap:6px;min-width:0}
-.cs-n{border:0;background:none;padding:0;font:inherit;font-weight:700;font-size:13px;color:var(--ink);text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cs-n:hover{color:var(--accent2);text-decoration:underline}
-.cs-t .chip{padding:0 7px;font-size:10.5px}
-.cs-b small{font-size:11px;color:var(--sub);line-height:1.5}
-.cs-x{border:0;background:var(--neufill);width:24px;height:24px;border-radius:50%;color:var(--sub);font-size:15px;line-height:1;flex:none;padding:0;cursor:pointer}
-.cs-x:hover{background:var(--rule2);color:var(--ink)}
-.mt-a{display:flex;flex-wrap:wrap;gap:0 18px}
-@media(max-width:600px){.cs{grid-template-columns:1fr}}
-/* 知っている人のうち観たい人（公開前のカード） */
-.pc{flex-wrap:wrap}
-.pc-cr{flex:1 0 100%;display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px dashed var(--rule);padding-top:5px;margin-top:1px;font-size:10.5px;color:var(--sub)}
-.pc-cr .pcv b{font-size:13px}.pc-cr+.pc-cr{border-top:0;padding-top:0;margin-top:-2px}.fcr{display:block;font-size:10px;color:var(--sub);font-weight:500}.pcv .fcr{display:inline;margin-left:4px}.fcc{white-space:nowrap}.fcb .chip{margin-left:6px;font-size:10px}.pc-cr .na{color:var(--sub-weak);font-weight:600}
-/* 気になる点 */
-.oq{display:flex;align-items:center;gap:10px;border:1px solid var(--rule);background:#faf8f4;border-radius:12px;padding:9px 12px}
-.oq+.oq{margin-top:8px}
-.oc-body>.oq{grid-column:1/-1}
-.oq-ic{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font:800 13px/24px 'Nunito',sans-serif;text-align:center}
-.oq-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.oq-b b{font-size:13px;line-height:1.5;color:var(--ink)}
-.oq-b small{font-size:11px;color:var(--sub);line-height:1.45}
-.oq-t{font-size:11.5px;font-weight:700;color:var(--own);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.oq .btn{flex:none}
-.oq-l{margin-top:14px}.oq-l .oc-sh{margin-bottom:8px}
-.oq-pv{margin-top:8px;font-weight:700;color:var(--ink)}.oq-pv small{display:block;font-weight:500;color:var(--sub);margin-top:2px}
-/* 公開週末の顔ぶれ */
-.cw{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(56px,1fr);align-items:end;overflow-x:auto;padding:4px 2px 2px;scrollbar-width:thin}
-.cw-c{display:flex;flex-direction:column;align-items:center;min-width:0}
-.cw-h{display:flex;flex-direction:column;align-items:center;line-height:1.1;margin-bottom:5px}
-.cw-h b{font-size:16px;font-weight:800}.cw-h small{font-size:10px;color:var(--sub)}
-.cw-t{margin-top:3px;font-size:10px;font-weight:700;color:var(--ink2);background:var(--neufill);border-radius:999px;padding:0 6px;white-space:nowrap}
-.cw-st{display:flex;flex-direction:column-reverse;align-items:center;gap:5px}
-.cw-p{all:unset;cursor:pointer;display:block;width:38px;aspect-ratio:2/3;border-radius:4px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.22);transition:transform .15s,opacity .15s,filter .15s}
-.cw-p.lo{width:30px;opacity:.4;filter:grayscale(.85)}
-.cw-p.own{outline:2px solid var(--own);outline-offset:1px}.cw-p.own.lo{opacity:.62}
-.cw-p:hover,.cw-p:focus-visible{opacity:1;filter:none;transform:translateY(-2px)}
-.cw-x{align-self:stretch;margin-top:8px;border-top:2px solid var(--rule2);padding-top:5px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
-.cw-x b{font-size:12.5px;font-weight:800}.cw-x small{font-size:10px;color:var(--sub);white-space:nowrap}
-.cw-x.own b{color:var(--own)}
-.lg i.cw-lg{width:10px;height:14px;border-radius:2px;background:#5d6a75}
-.lg i.cw-lg.lo{background:#5d6a75;opacity:.4;width:8px;height:11px}
-.lg i.cw-lg.own{background:#fff;outline:2px solid var(--own);outline-offset:-2px}
-@media (max-width:600px){
-  .oq{flex-wrap:wrap}.oq-b{flex:1 1 calc(100% - 40px)}.oq .btn{margin-left:34px}.oq-l .oq .btn{margin-left:42px}.oq .btn{white-space:normal;max-width:calc(100% - 42px);box-sizing:border-box}
-  .cw{grid-auto-columns:minmax(26px,1fr)}
-  .cw-p{width:22px;border-radius:3px}.cw-p.lo{width:16px}.cw-st{gap:3px}
-  .cw-t,.cw-h small{display:none}.cw-h b{font-size:13px}
-  .cw-x b{font-size:10.5px}.cw-x small{display:none}
-}
-.pcw{position:relative;display:flex;min-width:0}
-.pcw>.pc{flex:1;padding-right:36px}
-.fvb{all:unset;cursor:pointer;position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#a3abb3}
-.fvb:hover{color:var(--own);background:var(--own-soft)}
-.fvb.on{color:var(--own)}
-.fvb:focus-visible,.fvt:focus-visible{outline:2px solid var(--own);outline-offset:2px}
-.st{display:inline-block;vertical-align:-2px;flex:none}
-.tgl .st,.btn .st{margin-right:2px}
-.fvt{all:unset;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff}
-.fvt.on{background:#2d5f96;border-color:#2d5f96}
-.fv-empty{text-align:center;padding:30px 20px}
-.fv-empty p{max-width:520px;margin:8px auto 0;color:var(--sub);font-size:13px;line-height:1.75}
-.fv-e-ic{color:var(--own);margin-bottom:6px}
-.fv-sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}
-.fv-si{display:flex;align-items:center;gap:10px;border:1px solid var(--rule);border-radius:12px;padding:8px 10px;background:#fff;min-width:0}
-.fv-sn{all:unset;cursor:pointer;flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.fv-sn b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fv-sn small{font-size:11.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fv-add{flex:none}
-@media (max-width:900px){.acct .sel{max-width:190px}}
-
-/* 今週 */
-.eb{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:.04em;margin-bottom:4px}
-.eb span{font-weight:500;color:var(--sub);letter-spacing:0;font-size:11.5px}
-.wk-h{font-size:17px;font-weight:700;line-height:1.55;margin:0 0 14px;color:var(--ink)}
-.wk-ft{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:12px}
-.wk-ft .note{margin:0}
-.wk-ft .btn{flex:none}
-.tg{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:0 8px;background:#eef0f2;color:#3d4650;white-space:nowrap;line-height:1.7}
-.tg.new{background:#fff;border:1px solid var(--rule2);color:var(--ink2)}
-.wt{display:flex;gap:10px;align-items:center;min-width:0}
-.wt>div{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
-.wt small{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.wt .rk-t{max-width:100%}
-.bo-r.own .rk-t,.op-r.own .rk-t,.up-r.own .rk-t{color:var(--own);font-weight:700}
-.bo-r.own .th-po,.op-r.own .th-po,.up-r.own .th-po{outline:2px solid var(--own);outline-offset:1px}
-.wk-m{padding:14px 20px}
-.mkt{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap}
-.mkt-l{display:flex;flex-direction:column;flex:1 1 360px;min-width:0}
-.mkt-l .eb{margin:0}
-.mkt-s{font-size:15px;line-height:1.6}
-.mkt-s b{font-size:21px}
-.mkt-r{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
-.mkt-x small{color:var(--sub);margin-left:2px}
-.mkt-sp{display:flex;align-items:center;gap:6px}
-.mkt-xs{display:flex;flex-direction:column;gap:2px}
-.mkt-n{font-size:11.5px;color:var(--sub)}
-.mkt-sp small{font-size:10.5px;color:var(--sub)}
-details.mx{margin-top:8px;border-top:1px solid var(--rule);padding-top:8px}
-details.mx summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--accent2);list-style:none;display:inline-flex;align-items:center;gap:5px}
-details.mx summary::-webkit-details-marker{display:none}
-details.mx summary::before{content:'';width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
-details.mx[open] summary::before{transform:rotate(45deg)}
-details.mx[open] summary{margin-bottom:6px}
-.wk2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px}
-.wk2-s .sub-h small{font-family:'Noto Sans JP';font-weight:500;font-size:11px;color:var(--sub);margin-left:8px}
-.bo-hd,.bo-r{display:grid;grid-template-columns:20px minmax(0,1fr) minmax(50px,150px) 82px 58px;gap:10px;align-items:center}
-.bo-hd{font-size:11px;color:var(--sub);font-weight:700;padding:0 2px 4px;border-bottom:1px solid var(--rule)}
-.bo-hd .r{text-align:right}
-.bo-r{padding:7px 2px;border-bottom:1px solid var(--rule)}
-.bo-r:last-child{border-bottom:0}
-.bo-r.own,.op-r.own,.up-r.own{background:var(--own-soft)}
-.bo-r.own .rk-b i{background:var(--own)}
-.bo-v{text-align:right;white-space:nowrap}
-.bo-w{text-align:right;white-space:nowrap;font-size:13px}
-.op-g+.op-g{margin-top:14px}
-.op-h{display:flex;align-items:baseline;gap:6px;padding:0 2px 6px;border-bottom:1px solid var(--rule)}
-.op-h b{font-size:15px}
-.op-h span{font-size:12.5px;font-weight:700;color:var(--ink2)}
-.op-h small{margin-left:auto;font-size:11.5px;color:var(--sub)}
-.op-r{display:grid;grid-template-columns:minmax(0,1fr) 52px 52px 56px 128px;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--rule)}
-.op-r:last-child{border-bottom:0}
-.op-v{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}
-.op-v em{font-style:normal;font-size:10px;color:var(--sub);font-weight:700}
-.op-v b{font-size:15px}
-.op-v .d2,.up-v .d2{font-family:'Nunito','Noto Sans JP';font-weight:700;font-size:10.5px}
-.op-b{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
-.bd{position:relative;display:block;width:100%;height:14px;border-radius:7px;background:var(--neufill)}
-.bd i{position:absolute;top:0;bottom:0;display:block}
-.bd-b{background:#d6d1c7;border-radius:7px}
-.bd-m{width:0;border-left:1.5px dashed #8a8378;top:-2px!important;bottom:-2px!important}
-.bd-p{width:10px;height:10px;top:2px!important;margin-left:-5px;border-radius:50%;background:#4a545c;box-shadow:0 0 0 2px #fff}
-.bd-p.own{background:var(--own)}
-.op-lg{margin-top:10px}
-.lg i.bd-lg{width:16px;height:9px;border-radius:5px;background:#d6d1c7}
-.lg i.bd-lg.md{width:0;height:12px;border-left:1.5px dashed #8a8378;border-radius:0;background:none}
-.lg i.bd-lg.pt{width:9px;height:9px;border-radius:50%;background:#4a545c}
-.up-r{display:grid;grid-template-columns:18px minmax(0,1fr) 84px 58px;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--rule)}
-.up-r:last-of-type{border-bottom:0}
-.up-r .wt>div{gap:1px}
-.up-sk{display:flex;justify-content:flex-end}
-.up-v{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}
-.up-v b{font-size:15px}
-.up-o{font-size:12px;color:var(--ink2);margin:10px 0 0;line-height:1.7}
-.pv .sub-h small,.card .sub-h small{font-family:'Noto Sans JP';font-weight:500;font-size:11px;color:var(--sub);margin-left:8px}
-@media (max-width:900px){
-  .wk2{grid-template-columns:1fr;gap:6px}
-  .bo-hd,.bo-r{grid-template-columns:18px minmax(0,1fr) 74px 52px}
-  .bo-hd>span:nth-child(3),.bo-r .rk-b{display:none}
-  .op-r{grid-template-columns:minmax(0,1fr) 54px 54px 70px;row-gap:6px}
-  .op-b{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px;padding-left:40px}
-  .op-b .bd{flex:1}
-  .wk-ft{flex-direction:column;align-items:stretch}
-  .wk-ft .btn{align-self:flex-end}
-  .mkt-s b{font-size:19px}
-  .wk-h{font-size:15.5px}
-}
-@media (max-width:600px){
-  .up-r{grid-template-columns:16px minmax(0,1fr) 52px}
-  .up-sk{display:none}
-}
-
-.au-r{display:grid;grid-template-columns:20px minmax(0,1fr) minmax(120px,34%);gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--rule)}
-.au-r:last-child{border-bottom:0}
-.au-r.au-n{grid-template-columns:minmax(0,1fr) minmax(110px,40%)}
-.au-r.own{background:var(--own-soft)}
-.au-r.own .rk-t{color:var(--own);font-weight:700}
-.au-r.own .th-po{outline:2px solid var(--own);outline-offset:1px}
-.au-a{display:flex;flex-direction:column;font-size:13px;font-weight:700;color:var(--ink2);line-height:1.35}
-.au-a em{font-style:normal;font-size:10px;color:var(--sub);font-weight:700}
-@media (max-width:600px){.au-r{grid-template-columns:18px minmax(0,1fr) 96px}.au-r.au-n{grid-template-columns:minmax(0,1fr) 96px}.au-a{font-size:12px}}
-
-@media (max-width:600px){
-  .top-in{flex-wrap:nowrap;gap:6px;padding:8px 10px}
-  .brand{font-size:15px;letter-spacing:.1em;flex:none}
-  .wkbox{gap:4px;flex:none}
-  .wkbox .ib{width:28px;height:28px}
-  .wkbox .sel{max-width:none;padding:5px 8px;font-size:12px}
-  .sp{flex:1 1 0;min-width:0}
-  .acct{flex:0 1 auto;min-width:0}
-  .acct .sel{max-width:108px;min-width:0;padding:5px 8px;font-size:12px;text-overflow:ellipsis}
-}
-.top{padding-top:env(safe-area-inset-top)}
-
-.ag{display:grid;grid-template-columns:64px repeat(5,minmax(0,1fr));gap:6px;align-items:stretch}
-.ag-o{grid-template-columns:64px minmax(0,1fr);margin-top:6px}
-.ag-h{font-size:11.5px;color:var(--sub);text-align:center;font-weight:700;padding-bottom:2px}
-.ag-r{font-size:12px;font-weight:700;color:var(--ink2);align-self:center}
-.ag-c{background:#f6f7f8;border:1px solid var(--rule);border-radius:10px;padding:8px;min-height:96px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.ag-c.emp{background:transparent;border-style:dashed}
-.ag-ct{display:flex;align-items:baseline;gap:6px}
-.ag-cl{display:none;font-size:12px;font-weight:700;color:var(--ink2)}
-.ag-n{font-size:15px;font-weight:800;color:var(--ink)}
-.ag-n small{font-size:10.5px;color:var(--sub);margin-left:1px;font-weight:600}
-.ag-c.emp .ag-n{color:var(--sub-weak)}
-.ag-ps{display:flex;flex-wrap:wrap;gap:5px}
-.ag .ag-ps .cw-p{width:30px}
-.ag-o .ag-c{min-height:0}
-.pnb{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:12px;background:#fff}
-.pnb-r{display:flex;align-items:baseline;gap:8px;padding:9px 12px;font-size:12.5px;color:var(--ink2)}
-.pnb-r+.pnb-r{border-top:1px solid var(--rule)}
-.pnb-r>span:first-child{flex:1}
-.pnb-r b{font-size:17px;color:var(--ink)}
-.pnb-r b small{font-size:11px;margin-left:1px}
-.pnb-r>small{font-size:11px;color:var(--sub);min-width:3.5em;text-align:right}
-.pnb-n{color:var(--sub-weak)}
-@media (max-width:600px){
-  .ag,.ag-o{grid-template-columns:1fr}
-  .ag-h,.ag-r,.ag>span:first-child{display:none}
-  .ag-cl{display:inline}
-  .ag-c{min-height:0}
-  .ag .ag-ps .cw-p{width:26px}
+.cc-it{display:flex;align-items:stretch;border:1px solid var(--rule);border-radius:10px;background:#fff;min-width:0}.cc-it:hover{border-color:var(--rule2)}.cc-it.on{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 7%,#fff)}
+.cc-b{display:flex;align-items:center;gap:8px;padding:5px 8px;flex:1;min-width:0}.cc-it.on .cc-b{padding:4px 7px}
+.th-po{flex:none;display:block;width:24px;height:36px;border-radius:3px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.18)}.cc-it.own .th-po{outline:2px solid var(--own);outline-offset:1px}
+.cc-t{display:flex;flex-direction:column;min-width:0;flex:1}.cc-t b{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cc-t small{font-size:10.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-ck{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--rule2);display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff;line-height:1}.cc-it.on .cc-ck{background:var(--c);border-color:var(--c)}
+.cc-i{flex:none;align-self:center;font-size:11px;font-weight:700;color:var(--accent2);padding:4px 8px 4px 2px}
+.ct{table-layout:fixed;min-width:560px}.ct th:first-child{width:150px}.ct td,.ct th{white-space:normal;text-align:center;padding:6px 6px}.ct td:first-child{text-align:left;font-size:12px;color:var(--ink2);font-weight:700}.ct .hd2{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}.ct .hd2 .po{width:54px}.ct .hd2 b{font-size:12.5px;line-height:1.4;color:var(--ink);text-align:center}.ct .hd2 i{width:100%;height:5px;border-radius:3px;background:var(--c)}.ct tr.g td{text-align:left}.ct .hc{border-radius:6px;padding:4px 0;font-size:14px}
+.dths{display:flex;gap:4px;flex-wrap:wrap}.dths .po{width:30px;border-radius:4px}.dths .c .po{outline:2px solid var(--accent);outline-offset:1px}
+.hm-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin:6px 0 4px}.hlg{display:inline-flex;align-items:center;gap:6px;font-size:11px}.hlg i{display:inline-block;width:110px;height:8px;border-radius:4px}
+.gl{font-size:12.5px}.gl th{white-space:normal;width:132px;font-size:12px;color:var(--ink);vertical-align:top;border-bottom:1px solid var(--rule)}.gl td{line-height:1.7;color:var(--ink2)}
+.pnb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pnb div{background:#faf8f4;border-radius:12px;padding:9px 12px;font-size:11px;color:var(--sub);line-height:1.4}.pnb .n{font-size:18px;color:var(--ink);display:block}
+.int{background:var(--neu);border-radius:14px;padding:12px 15px;font-size:12.5px;line-height:1.7;margin-top:22px}
+.foot .lnk{font-size:12px}
+@media screen and (max-width:1100px){.nav button{padding:0 10px;font-size:13.5px}.br span{display:none}.lys{grid-template-columns:repeat(3,1fr)}.pcs{grid-template-columns:1fr}.nw3{grid-template-columns:1fr 1fr}.nw3>:first-child{grid-column:1/-1}.hxg{grid-template-columns:1fr 1fr}}
+@media screen and (max-width:760px){
+ .hd{padding:0 14px;height:50px;gap:8px}.nav{position:fixed;left:0;right:0;bottom:0;height:auto;background:#fff;color:var(--ink2);border-top:1px solid var(--rule);z-index:40;padding-bottom:env(safe-area-inset-bottom)}.nav button{flex:1;text-align:center;padding:12px 2px;font-size:12.5px}.nav button.on{color:var(--accent2)}.nav button.on:after{background:var(--accent2);bottom:auto;top:0;border-radius:0 0 4px 4px}
+ header{position:static}.hs.ac{max-width:104px}.hs{padding:5px 9px;font-size:12px;max-width:140px}.wk .ib{display:none}
+ main{padding:18px 14px 90px}.lead{display:block}.lead h1{font-size:20px}.lead .rt{margin:12px 0 0;justify-content:space-between}.kp{text-align:left}button.kp{padding-left:0}.kp em{display:block;margin:0}
+ .map{padding:14px 12px;border-radius:16px}.sky{display:none}.mlist{display:block}
+ .mr{display:grid;grid-template-columns:50px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--rule)}.mr:first-child{border-top:0}.mr .dt b{font-family:'Nunito';font-size:16px;font-weight:800}.mr .dt small{display:block;font-size:10.5px;color:var(--sub);line-height:1.4}
+ .mr .ps{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap}.mr .m6{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-top:8px}.mr .m6 .cl{margin:0;height:34px;line-height:1.2;font-size:9.5px;padding-top:4px;white-space:pre}
+ .two,.pair{grid-template-columns:1fr}.base{position:static;display:grid;grid-template-columns:92px 1fr;column-gap:14px}.base .pick{grid-column:1/-1}.base .po{grid-row:2/5}.base h2{margin:0;font-size:16px}.tops{display:flex;overflow-x:auto}.tp{flex:0 0 104px}.lys{grid-template-columns:repeat(3,1fr);gap:7px}.lyb{padding:9px 10px}.lyb b{font-size:12.5px}.lyb .n{font-size:17px}
+ .wks{overflow-x:auto;grid-template-columns:repeat(12,58px)}.li{grid-template-columns:40px minmax(0,1fr) 84px}.pbd{padding:16px 16px 60px}.box{padding:15px 14px}.sheet{padding:18px 14px}#sh{padding:10px}.pcs .box .d{min-height:0}
+ .nw3,.hxg{grid-template-columns:minmax(0,1fr)}.nw3{gap:12px}.hxg{gap:8px}.ops{gap:9px}.nw3 .ops.b2{grid-template-columns:minmax(0,1fr);gap:14px}.op.lg2{grid-template-columns:86px minmax(0,1fr);gap:13px;align-items:center}.op.lg2 .tx>b{margin-top:0}.op .ho br{display:none}.op .tx .ho b{margin-left:7px}.op .v .n{font-size:18px}.ops:not(.b2){grid-template-columns:repeat(4,108px);overflow-x:auto}
+ .hm,.gbt{display:none}.fvg{grid-template-columns:1fr}.cg-r{grid-template-columns:1fr;gap:6px}.cg-h{flex-direction:row;align-items:baseline;gap:8px;padding-top:0}.cc{grid-template-columns:1fr 1fr;gap:5px}.cc-b{padding:5px 6px;gap:6px}.cc-it{flex-wrap:wrap}.cc-t b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:12px;line-height:1.35}.cc-i{flex-basis:100%;text-align:right;padding:0 8px 5px}
+ .ct{min-width:0}.ct th:first-child{width:84px}.ct td,.ct th{padding:5px 3px}.ct td:first-child{font-size:11px}.ct .hd2 .po{width:40px}.ct .hd2 b{font-size:11px}
+ .ltb,.ltb tbody{display:block}.ltb thead{display:none}.ltb tr.g,.ltb tr.g td{display:block}.ltb tr.t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;padding:12px 0;border-bottom:1px solid var(--rule);position:relative}.ltb tr.t td{border:0;padding:0;text-align:left}.ltb tr.t td:first-child{grid-column:1/-1;padding-right:36px}.ltb td.sv{position:absolute;right:0;top:12px}.ltb td[data-l]:before{content:attr(data-l);display:block;font-size:10.5px;color:var(--sub);line-height:1.4}.ltb td.w2{grid-column:span 2}.ct .dl{display:block;margin:0}.ct td .n{font-size:14px}.fvk{gap:4px 11px}.fvk .n{font-size:15px}.fvk .dl,.fvk .mv{margin-left:3px;font-size:11px}.flt.fs{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px 12px;padding:0 14px 2px;scrollbar-width:none}.flt.fs>*{flex:none}.tn{min-width:0}.k3,.pnb{gap:6px}.k3 div,.pnb div{padding:9px 8px}.k3 .n{font-size:18px}
 }
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="top-in">
-    <div class="brand">CREW<span>作品サマリーダッシュボード</span></div>
-    <div class="wkbox">
-      <button class="ib" id="wkPrev" aria-label="前の週">‹</button>
-      <select id="wkSel" class="sel" aria-label="調査の週"></select>
-      <button class="ib" id="wkNext" aria-label="次の週">›</button>
-    </div>
-    <div class="sp"></div>
-    <button class="btn" id="btnGuide">数字の見方</button>
-    <label class="acct"><span>表示</span><select id="acctSel" class="sel" aria-label="表示する会社"></select></label>
-  </div>
-  <nav class="tabs" id="tabs"></nav>
-</header>
-<main class="wrap" id="main"></main>
-<div id="scrim"></div>
-<aside id="panel" aria-hidden="true"></aside>
-<div id="guide" class="modal" hidden></div>
-<nav class="bnav" id="bnav"></nav>
+<header><div class="hd"><div class="br">CREW<span>作品サマリーダッシュボード</span></div><nav class="nav" id="nav"></nav><div class="sp"></div><div class="wk" id="wk"></div><select class="hs ac" id="ac" aria-label="表示"></select><button class="gbt" data-gd aria-label="数字の見方" title="数字の見方">?</button></div></header>
+<main id="m"></main>
+<div id="ov"></div><aside id="pn" aria-label="くわしい内容"></aside><div id="sh"></div>
 <div id="tip"></div><div id="toast"></div>
-
 <script src="crew_titles_local.js"></script>
 <script>
 (function(){
@@ -864,27 +290,17 @@ const MK={[YR]:mkMarket(YR,1.3),[YR-1]:mkMarket(YR-1,0)};
 const woy=d=>Math.min(51,Math.floor(days(d,new Date(d.getFullYear(),0,1))/7));
 
 /* 状態 */
+let S={s:0,pg:'now',acct:'ind',ly:'f2',bt:null,lv:'pre',vw:'list',so:'d',sp:'sat',fo:0,fk:'all',fz:'all',fd:'all',cm:'it',cq:null,fav:{}};
+try{const v=JSON.parse(localStorage.getItem('crewAllS5')||'null');if(v)S=Object.assign(S,v)}catch(e){}
+const MXB=7;S.pg='now';S.cq=null;S.s=clamp(S.s|0,0,MXB);
+const save=()=>{try{localStorage.setItem('crewAllS5',JSON.stringify(S))}catch(e){}};
 const DISTS=[...new Set(T.map(t=>t.d))].sort((a,b)=>T.filter(t=>t.d===b).length-T.filter(t=>t.d===a).length);
-const pages=()=>[{k:'mkt',n:'今週',s:'今週'},{k:'ttl',n:'作品',s:'作品'},{k:'fav',n:'気になる作品',s:'気になる'},...(GAIE()?[{k:'dist',n:'配給会社ごと',s:'各社'}]:[])];
-const ICON={ttl:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21"/>',fav:'<path d="m12 3.6 2.55 5.2 5.75.84-4.16 4.05.98 5.72L12 16.72l-5.12 2.69.98-5.72L3.7 9.64l5.75-.84z"/>',dist:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',pre:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',post:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',mkt:'<path d="M3 12h4l3-8 4 16 3-8h4"/>'};
-const F0={grp:'all',k:'all',sz:'all',d:'all',fav:false};
-let S={s:0,pg:'mkt',tg:'pre',acct:'gaie',fv:{},f:{...F0},pv:'date',rk:'it',ps:'sat',pw:'tbl',cm:'it',cq:null,cp:null};
-try{const v=JSON.parse(localStorage.getItem('crewAllS4')||'null');if(v&&v.v===1){S=Object.assign(S,v.S);S.f=Object.assign({...F0},v.S.f||{})}}catch(e){}
-if(!['gaie','ind'].includes(S.acct)&&!DISTS.includes(S.acct))S.acct='gaie';
-if(!S.fv||typeof S.fv!=='object')S.fv={};
-S.pg='mkt';S.tg='pre';
-S.s=clamp(S.s|0,0,MAXBACK);
-const save=()=>{try{localStorage.setItem('crewAllS4',JSON.stringify({v:1,S}))}catch(e){}};
-const DIST=()=>DISTS.includes(S.acct);
-const isOwn=t=>DIST()&&t.d===S.acct;
-let FV=null;
-const FK=()=>(REAL?'r:':'s:')+S.acct;
-const favs=()=>FV||(FV=new Set(S.fv[FK()]||(DIST()?T.filter(t=>t.d===S.acct).map(t=>t.n):[])));
-const isFav=t=>favs().has(t.n);
-const STAR=(on,z=14)=>`<svg class="st" viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true"><path d="m12 3.6 2.55 5.2 5.75.84-4.16 4.05.98 5.72L12 16.72l-5.12 2.69.98-5.72L3.7 9.64l5.75-.84z" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>`;
-const GAIE=()=>S.acct==='gaie';
-
-/* その週の数字 */
+if(!['ind','gaie'].includes(S.acct)&&!DISTS.includes(S.acct))S.acct='ind';
+const GAIE=()=>S.acct==='gaie',FK=()=>(REAL?'r:':'s:')+S.acct;
+const isOwn=t=>t.d===S.acct;
+const isFav=t=>{const f=S.fav[FK()];return f?f.includes(t.n):isOwn(t)};
+const favs=()=>new Set(T.filter(isFav).map(t=>t.n));
+function togFav(t){let f=S.fav[FK()]||T.filter(isOwn).map(x=>x.n);const on=!f.includes(t.n);S.fav[FK()]=on?[...f,t.n]:f.filter(n=>n!==t.n);toast(on?`「${t.n}」を気になる作品に入れた`:`「${t.n}」を気になる作品から外した`)}
 function snap(s){
   const j=NW-1-s,wd=WKS[j];
   const pre=[],post=[];
@@ -906,55 +322,15 @@ function snap(s){
   post.slice().sort((a,b)=>b.nf-a.nf).forEach((x,i)=>x.frk=i+1);
   return{j,wd,pre,post};
 }
-let SN=snap(S.s);
-const dpx=(v,unit='pt')=>v==null?'<span class="dp new">初</span>':`<span class="dp ${v>.05?'up':v<-.05?'dn':'fl'}">${v>0?'+':''}${f1(v)}</span>`;
 const dd=(a,b)=>a==null||b==null?null:a-b;
-const tname=(t,cls='tl')=>`<button class="${cls}" data-id="${t.id}">${esc(t.n)}</button>`;
+const SNC={},snapC=s=>SNC[s]||(SNC[s]=snap(s));
+let SN=snapC(S.s);
 const wlab=W=>W<0?`公開${-W}週前`:`公開${W}週目`;
-
+const hasPrev=()=>NW-1-(S.s+1)>=1;
+const mvTag=(r0,r1)=>!hasPrev()?'':r0==null?'<span class="mv nw">初</span>':r0>r1?`<span class="mv up">▲${r0-r1}</span>`:r0<r1?`<span class="mv fl">▼${r1-r0}</span>`:'<span class="mv fl">＝</span>';
 /* グラフ */
 const CH=[];
 function niceStep(range,n){const raw=range/n,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return(m<1.5?1:m<3?2:m<7?5:10)*p}
-function lineDraw(el,c){
-  const W=Math.max(260,el.clientWidth),H=c.h||170,m={l:40,r:c.rlab?58:12,t:10,b:24};
-  const all=c.series.flatMap(s=>s.data).filter(v=>v!=null);
-  let lo=c.min!=null?c.min:Math.min(...all),hi=c.max!=null?c.max:Math.max(...all);
-  if(c.zero)lo=0;
-  const st=niceStep((hi-lo)||1,4);lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;if(hi===lo)hi=lo+st;
-  const dec=st<.1?2:st<1?1:0,n=c.n,sx=i=>m.l+(n<=1?0:i/(n-1))*(W-m.l-m.r),sy=v=>H-m.b-(v-lo)/(hi-lo)*(H-m.t-m.b);
-  let g='';
-  for(let k=0;lo+k*st<=hi+1e-9;k++){const v=+(lo+k*st).toFixed(6);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${sy(v)}" y2="${sy(v)}" stroke="${v===lo?'#d9d4ca':'#efece6'}" stroke-width="1"/><text x="${m.l-6}" y="${sy(v)+3.5}" text-anchor="end">${c.fmt?c.fmt(v,dec):v.toFixed(dec)}</text>`}
-  const xls=c.xl||[],xk=Math.max(1,Math.ceil(xls.length*38/(W-m.l-m.r)));xls.filter((x,k)=>k%xk===0).forEach(x=>{g+=`<text x="${sx(x.i)}" y="${H-6}" text-anchor="middle">${x.t}</text>`});
-  if(c.mark!=null)g+=`<line x1="${sx(c.mark)}" x2="${sx(c.mark)}" y1="${m.t}" y2="${H-m.b}" stroke="#d9d4ca" stroke-dasharray="3 3"/>`;
-  c.series.forEach(s=>{
-    let d='',pen=false;s.data.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+sx(i).toFixed(1)+' '+sy(v).toFixed(1);pen=true});
-    g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w||2}" ${s.dash?'stroke-dasharray="5 4"':''} stroke-linejoin="round" stroke-linecap="round"/>`;
-    let li=-1;s.data.forEach((v,i)=>{if(v!=null)li=i});
-    if(li>=0){if(s.dot!==false)g+=`<circle cx="${sx(li)}" cy="${sy(s.data[li])}" r="3.6" fill="${s.c}" stroke="#fff" stroke-width="2"/>`;
-      if(c.rlab)g+=`<text class="lb" x="${sx(li)+8}" y="${sy(s.data[li])+4}" style="fill:${s.lc||'#2b2f33'}">${esc(s.n)}</text>`}
-  });
-  g+=`<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${H-m.b}" stroke="#4a545c" stroke-width="1" opacity="0"/><g class="hd"></g><rect class="ov" x="${m.l}" y="0" width="${W-m.l-m.r}" height="${H}" fill="transparent"/>`;
-  el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`;
-  const svg=el.firstChild,ov=svg.querySelector('.ov'),xh=svg.querySelector('.xh'),hd=svg.querySelector('.hd');
-  const mv=e=>{const b=svg.getBoundingClientRect(),x=(e.touches?e.touches[0].clientX:e.clientX)-b.left;let i=Math.round((x-m.l)/(W-m.l-m.r)*(n-1));i=clamp(i,0,n-1);
-    const vals=c.series.map(s=>({s,v:s.data[i]})).filter(o=>o.v!=null);if(!vals.length){hideTip();return}
-    xh.setAttribute('x1',sx(i));xh.setAttribute('x2',sx(i));xh.setAttribute('opacity',.5);
-    hd.innerHTML=vals.map(o=>`<circle cx="${sx(i)}" cy="${sy(o.v)}" r="4" fill="${o.s.c}" stroke="#fff" stroke-width="2"/>`).join('');
-    showTip(`<b>${c.tl(i)}</b>`+vals.map(o=>`<div class="r"><span>${esc(o.s.n)}</span><span>${c.tf(o.v)}</span></div>`).join(''),e)};
-  ov.addEventListener('mousemove',mv);ov.addEventListener('touchstart',mv,{passive:true});
-  ov.addEventListener('mouseleave',()=>{xh.setAttribute('opacity',0);hd.innerHTML='';hideTip()});
-}
-function barDraw(el,c){
-  const W=Math.max(240,el.clientWidth),H=c.h||140,m={l:46,r:8,t:16,b:22},n=c.data.length;
-  const hi0=Math.max(...c.data.map(d=>d.v)),st=niceStep(hi0||1,3),hi=Math.ceil(hi0/st)*st||1;
-  const bw=Math.min(34,(W-m.l-m.r)/n*.62),sx=i=>m.l+(i+.5)*(W-m.l-m.r)/n,sy=v=>H-m.b-v/hi*(H-m.t-m.b);
-  let g='';for(let k=0;k*st<=hi+1e-9;k++){const v=+(k*st).toFixed(6);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${sy(v)}" y2="${sy(v)}" stroke="${v===0?'#d9d4ca':'#efece6'}"/><text x="${m.l-6}" y="${sy(v)+3.5}" text-anchor="end">${c.fmt(v)}</text>`}
-  c.data.forEach((d,i)=>{const x=sx(i)-bw/2,y=sy(d.v),h=Math.max(1,H-m.b-y),r=Math.min(4,bw/2,h);
-    g+=`<path d="M${x} ${H-m.b}V${y+r}Q${x} ${y} ${x+r} ${y}H${x+bw-r}Q${x+bw} ${y} ${x+bw} ${y+r}V${H-m.b}Z" fill="${c.color}" data-i="${i}"/><text x="${sx(i)}" y="${H-6}" text-anchor="middle">${d.l}</text>`;
-    if(i===n-1)g+=`<text class="lb" x="${sx(i)}" y="${y-5}" text-anchor="middle">${c.lab(d.v)}</text>`});
-  el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`;
-  el.querySelectorAll('path[data-i]').forEach(p=>{p.addEventListener('mousemove',e=>{const d=c.data[+p.dataset.i];showTip(`<b>${d.l}</b><div class="r"><span>${c.tn}</span><span>${c.lab(d.v)}</span></div>`,e)});p.addEventListener('mouseleave',hideTip)});
-}
 const RAMP=['#eef3f9','#cddcee','#9dbbdc','#6893c3','#3f6ea5','#1f4a7a'];
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 function ramp(f){f=clamp(f,0,1)*(RAMP.length-1);const i=Math.min(RAMP.length-2,Math.floor(f)),k=f-i,a=hx(RAMP[i]),b=hx(RAMP[i+1]);return`rgb(${a.map((x,n)=>Math.round(x+(b[n]-x)*k)).join(',')})`}
@@ -1093,17 +469,16 @@ function cmpList(c,kind){
 function drawAll(){CH.forEach(c=>{if(document.body.contains(c.el))c.fn(c.el,c.cfg)})}
 function chart(fn,cfg,cls=''){const id='ch'+CH.length;CH.push({id,fn,cfg});return`<div class="ch ${cls}" id="${id}"></div>`}
 function mountCharts(){CH.forEach(c=>{c.el=document.getElementById(c.id)});drawAll()}
-
+function spark(t,j,own){
+  const a=[];for(let k=Math.max(0,j-7);k<=j;k++)if(t.it[k]!=null)a.push(t.it[k]);
+  if(a.length<2)return'<span class="sk-na">調べ始めたばかり</span>';
+  const W=84,H=24,lo=Math.min(...a),hi=Math.max(lo+1.2,Math.max(...a)),x=i=>3+i/(a.length-1)*(W-8),y=v=>H-4-(v-lo)/(hi-lo)*(H-8),c=own?'#2d5f96':'#8f9aa5';
+  return`<svg class="sk" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${a.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(a.length-1).toFixed(1)}" cy="${y(a[a.length-1]).toFixed(1)}" r="2.4" fill="${c}"/></svg>`;
+}
 const tip=$('#tip');
 function showTip(h,e){tip.innerHTML=h;tip.style.opacity=1;const x=(e.touches?e.touches[0].clientX:e.clientX),y=(e.touches?e.touches[0].clientY:e.clientY);const w=tip.offsetWidth,hh=tip.offsetHeight;tip.style.left=Math.min(innerWidth-w-8,x+14)+'px';tip.style.top=(y+hh+20>innerHeight?y-hh-12:y+14)+'px'}
 function hideTip(){tip.style.opacity=0}
 function toast(m){const t=$('#toast');t.textContent=m;t.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.opacity=0,2400)}
-
-/* ページ */
-const head=(h,q)=>`<div class="pg-head"><h1>${h}</h1><span class="pg-q">${q}</span><span class="chip">${SAMPLE_TX}</span>${favs().size?'<span class="chip own"><i class="mk" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--own)"></i>気になる作品</span>':''}${GAIE()?'<span class="chip int">社内表示</span>':''}</div>`;
-const segB=(key,cur,opts,attr)=>`<div class="seg">${opts.map(([v,l])=>`<button class="${v===cur?'on':''}" data-${attr}="${key}" data-v="${v}">${l}</button>`).join('')}</div>`;
-
-/* 絵（見本）：作品ごとに自動で描くSVG。本番は配給会社の画像に差し替える */
 const ART={
   night:{m:'stars',g:['#0b1240','#33266b','#b9608f'],tx:'#fff4dc',ac:'#ffd98a',fg:'#0a0d24',pc:'#070a1c'},
   rail:{m:'rail',g:['#061114','#123238','#4a1818'],tx:'#f1e6cf',ac:'#e3b65a',fg:'#030809',pc:'#010304'},
@@ -1160,32 +535,9 @@ function poster(t,size){const th=thOf(t),w=200,h=300,xs=size==='xs',id='ap'+(++_
     s+=`<text x="${w/2}" y="${h*.965}" font-size="10" fill="#fff" text-anchor="middle" letter-spacing="1" ${FT} font-weight="700">${t.o.getMonth()+1}.${t.o.getDate()} 公開</text>`}
   return svgW(w,h,s,t.n+' のポスター（見本）')}
 function wideArt(t,w,h){return svgW(w,h,scene(thOf(t),w,h,hash(t.n)*7+3,{hz:.86,nofig:1}),'')}
-const po=(t,cls,size)=>`<span class="${cls}">${poster(t,size)}</span>`;
-function nmCell(t,inner){return`<td class="nm nmc"><div class="nmw">${po(t,'th-po','xs')}<div>${inner}</div></div></td>`}
-function miniSpark(a,c){const W=96,H=30,lo=Math.min(...a),hi=Math.max(lo+1e-6,Math.max(...a)),x=i=>2+i/(a.length-1)*(W-6),y=v=>H-4-(v-lo)/(hi-lo)*(H-8);
-  return`<svg class="msk" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="M${x(0)} ${H}${a.map((v,i)=>'L'+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('')}L${x(a.length-1)} ${H}Z" fill="${c}" opacity=".1"/><polyline points="${a.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"/><circle cx="${x(a.length-1).toFixed(1)}" cy="${y(a[a.length-1]).toFixed(1)}" r="2.6" fill="${c}"/></svg>`}
-function ring(v,c){const r=17,C=2*Math.PI*r,f=clamp(v/100,0,1);return`<svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="${r}" fill="none" stroke="#e8e4dc" stroke-width="5"/><circle cx="23" cy="23" r="${r}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 23 23)"/></svg>`}
-
-const dtx=v=>v==null?'<span class="d2 nw">初</span>':`<span class="d2 ${v>.05?'up':v<-.05?'dn':'fl'}">${v>0?'+':''}${f1(v)}</span>`;
-const vcell=(v,d)=>`<td class="v vc">${pct(v)}${dtx(d)}</td>`;
-function spark(t,j,own){
-  const a=[];for(let k=Math.max(0,j-7);k<=j;k++)if(t.it[k]!=null)a.push(t.it[k]);
-  if(a.length<2)return'<span class="sk-na">調べ始めたばかり</span>';
-  const W=84,H=24,lo=Math.min(...a),hi=Math.max(lo+1.2,Math.max(...a)),x=i=>3+i/(a.length-1)*(W-8),y=v=>H-4-(v-lo)/(hi-lo)*(H-8),c=own?'#2d5f96':'#8f9aa5';
-  return`<svg class="sk" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${a.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(a.length-1).toFixed(1)}" cy="${y(a[a.length-1]).toFixed(1)}" r="2.4" fill="${c}"/></svg>`;
-}
-const SNC={};const snapC=s=>SNC[s]||(SNC[s]=snap(s));
-const hasPrev=()=>NW-1-(S.s+1)>=1;
-const RKM={
-  it:{n:'観たい率',d:'公開前の作品・上位20',k:20,list:sn=>sn.pre.slice().sort((a,b)=>b.it-a.it),val:p=>p.it,fmt:v=>f1(v)+'<span class="u">%</span>',sub:p=>`${md(p.t.o)}公開`},
-  up:{n:'伸び',d:'観たい率の前の週からの伸び・上位10',k:10,list:sn=>sn.pre.filter(p=>p.pit!=null&&p.it-p.pit>0).sort((a,b)=>(b.it-b.pit)-(a.it-a.pit)),val:p=>p.it-p.pit,fmt:v=>'+'+f1(v)+'<span class="u">pt</span>',sub:p=>`${md(p.t.o)}公開・観たい率 ${f1(p.it)}%`},
-  aw:{n:'認知率',d:'公開前の作品・上位20',k:20,list:sn=>sn.pre.slice().sort((a,b)=>b.aw-a.aw),val:p=>p.aw,fmt:v=>f1(v)+'<span class="u">%</span>',sub:p=>`${md(p.t.o)}公開`}
-};
-const mvTag=(r0,r1)=>!hasPrev()?'':r0==null?'<span class="mv nw">初</span>':r0>r1?`<span class="mv up">▲${r0-r1}</span>`:r0<r1?`<span class="mv fl">▼${r1-r0}</span>`:'<span class="mv fl">＝</span>';
-const streakOf=(id,met='it')=>{let c=0;for(let s=S.s;s<=S.s+11&&NW-1-s>=1;s++){if(RKM[met].list(snapC(s)).slice(0,10).some(p=>p.t.id===id))c++;else break}return c};
+const po=(t,c,s)=>`<span class="${c||''}">${poster(t,s)}</span>`;
 const V8=/\.github\.io$/.test(location.hostname)?'https://puriowing.github.io/crew_bytitle_v8/':'crew_bytitle_v8.html';
 function v8url(t,it){const q=new URLSearchParams({t:t.n,d:t.d,day:String(-days(t.o,SN.wd)),view:'client',phase:'3',karte:'1'});if(it)q.set('it',it);if(!REAL)q.set('names','sample');return V8+'?'+q}
-const ownAct=t=>t.ctr?`<a class="btn sm pri" href="${esc(v8url(t))}" target="_blank" rel="noopener">詳細を開く</a>`:`<button class="btn sm lock" data-id="${t.id}">${LOCK}理由と内訳</button>`;
 const ITN={u_pre:'年代別の観たい率',i_notwant:'観たくない理由',a_log:'施策の記録',i_pillars:'なぜ観たいか',i_sat:'満足度とすすめたい度',u_age:'年代と性別',o_final:'最終興収の見通し'};
 function ownQ(t){
   const p=SN.pre.find(x=>x.t.id===t.id);
@@ -1204,356 +556,252 @@ function ownQ(t){
   if(b&&v>b.hi)return{q:'同じ週の作品より落ちにくい。誰が観に来ているか？',f:`初週末を100として ${Math.round(v)}（同じ週の作品の半数は ${Math.round(b.lo)}〜${Math.round(b.hi)}）`,it:'u_age'};
   return{q:'このペースで、最終でどこまで伸びるか？',f:`公開${r.n}週目・累計 ${yenT(r.c)}`,it:'o_final'};
 }
-function qBox(t,withName){const q=ownQ(t);if(!q)return'';
-  const act=t.ctr?`<a class="btn sm pri" href="${esc(v8url(t,q.it))}" target="_blank" rel="noopener">詳細で「${ITN[q.it]}」を見る</a>`:`<button class="btn sm lock" data-lk="${t.id}">${LOCK}詳細で見る</button>`;
-  return`<div class="oq">${withName?po(t,'th-po','xs'):'<span class="oq-ic" aria-hidden="true">?</span>'}<div class="oq-b">${withName?`<span class="oq-t">${esc(t.n)}</span>`:''}<b>${q.q}</b><small>${q.f}</small></div>${act}</div>`}
 
-/* ① 自社の作品 */
-function matesHTML(p){
-  const sn=SN,ms=sn.pre.filter(q=>q.t.id!==p.t.id&&Math.abs(days(q.t.o,p.t.o))<=3).sort((a,b)=>b.it-a.it);
-  const pos=ms.filter(q=>q.it>p.it).length+1;
-  const jump=`<button class="lnk" data-jump="${+p.t.o}">公開日ごとの一覧で、この日の並びを見る</button>`;
-  if(!ms.length)return`<div class="mt"><div class="oc-sh">同じ週末に公開する作品</div><p class="note" style="margin:4px 0 0">前後3日に公開するほかの作品は、この週の調査にはありません。</p>${jump}</div>`;
-  const cj=`<div class="mt-a"><button class="lnk" data-cmpj="${p.t.id}">この顔ぶれを並べて比べる</button>${jump}</div>`;
-  return`<div class="mt"><div class="oc-sh">同じ週末に公開する作品<span>前後3日・${ms.length}本。この作品の観たい率は ${pos}番目／${ms.length+1}本</span></div>
-    <div class="mt-l">${ms.slice(0,4).map(q=>`<button class="mt-it" data-id="${q.t.id}">${po(q.t,'th-po','xs')}<span><b>${esc(q.t.n)}</b><small>${esc(q.t.d)}・${md(q.t.o)}公開・観たい率 ${f1(q.it)}%</small></span></button>`).join('')}</div>
-    ${ms.length>4?`<p class="note" style="margin:4px 0 0">ほか${ms.length-4}本</p>`:''}${cj}</div>`;
-}
-function favCard(p,lead){
-  const t=p.t,sn=SN,pv=hasPrev()?snapC(S.s+1).pre.find(q=>q.t.id===t.id):null,mine=isOwn(t);
-  const k=(l,v,d)=>`<div class="ok"><small>${l}</small><b class="num">${f1(v)}${v==null?'':'<small>%</small>'}</b>${v==null?'':dpx(d)}</div>`;
-  return`<div class="oc${lead?' lead':''}">
-    <div class="oc-top">${lead?`<span class="oc-bg">${wideArt(t,1200,300)}</span>`:''}
-      <button class="oc-po" data-id="${t.id}" aria-label="${esc(t.n)}">${poster(t,lead?'':'xs')}</button>
-      <div class="oc-t">${lead?'<span class="chip lab">公開がいちばん近い作品</span>':''}
-        <button class="oc-n" data-id="${t.id}">${esc(t.n)}</button>
-        <small>${esc(t.d)}・${esc(t.k)}・${mdJ(t.o)}（${WD[t.o.getDay()]}）公開・あと${days(t.o,sn.wd)}日</small>
-        <div class="oc-k">${k('観たい率',p.it,dd(p.it,p.pit))}${k('認知率',p.aw,dd(p.aw,p.paw))}${k('知っている人のうち観たい人',p.cr,dd(p.cr,p.pcr))}<div class="ok"><small>観たい率の順位</small><b class="num">${p.rk}<small>位／${sn.pre.length}本</small></b>${mvTag(pv?pv.rk:null,p.rk)}</div></div>
-      </div></div>
-    <div class="oc-body">${mine?qBox(t):''}<div class="oc-c"><div class="oc-sh">公開までの観たい率の伸び方<span>灰色の帯＝全作品の半数が入る幅・点線＝全作品の中央値</span></div>${bandChart(t,'it',lead?240:200)}</div>
-      ${matesHTML(p)}
-      <div class="oc-f"><button class="btn sm" data-id="${t.id}">くわしい動き</button>${mine&&t.ctr?ownAct(t):''}<button class="btn sm fvx" data-fav="${t.id}">${STAR(1)}気になる作品から外す</button></div></div>
-  </div>`;
-}
-function favSug(){
-  const F=favs(),nf=p=>!F.has(p.t.n),a=SN.pre.filter(nf).sort((x,y)=>y.it-x.it).slice(0,5),b=SN.post.filter(nf).filter(p=>p.srk<=10).sort((x,y)=>x.srk-y.srk).slice(0,3);
-  if(!a.length&&!b.length)return'';
-  const it=(p,pre)=>`<div class="fv-si">${po(p.t,'th-po','xs')}<button class="fv-sn" data-id="${p.t.id}"><b>${esc(p.t.n)}</b><small>${esc(p.t.d)}・${pre?`${md(p.t.o)}公開・観たい率 ${f1(p.it)}%`:`${wlab(p.n)}・満足度 ${p.srk}位`}</small></button><button class="btn sm fv-add" data-fav="${p.t.id}">${STAR(0)}入れる</button></div>`;
-  return`<div class="card" style="margin-top:16px"><div class="card-h"><h2>入れる作品の候補</h2><span class="d">公開前は観たい率、公開後は満足度の上位から</span></div><div class="fv-sg">${a.map(p=>it(p,1)).join('')}${b.map(p=>it(p,0)).join('')}</div><p class="note">ほかの作品は、公開前の作品のカードや、作品のくわしい動きの「☆」から入れられます。</p></div>`;
-}
-function pageFav(){
-  const sn=SN,F=favs(),op=sn.pre.filter(p=>F.has(p.t.n)).sort((a,b)=>a.t.o-b.t.o||b.it-a.it),oq=sn.post.filter(p=>F.has(p.t.n)).sort((a,b)=>a.t.o-b.t.o),out=F.size-op.length-oq.length;
-  let h=head('気になる作品',F.size?`追いかけている作品（${F.size}本）の、全作品（公開前${sn.pre.length}本・公開後${sn.post.length}本）の中での位置`:'追いかけたい作品を集めて、全作品の中での位置を見る');
-  if(!op.length&&!oq.length)return h+`<div class="card fv-empty"><div class="fv-e-ic">${STAR(0,30)}</div><b>${F.size?'この週に調べている気になる作品はありません':'気になる作品はまだありません'}</b><p>追いかけたい作品を入れておくと、公開までの伸び方・同じ週末に公開する作品・公開後の評価を、ここでまとめて見られます。どのページでも青い枠で目立つようになります。</p></div>`+favSug();
-  if(op.length)h+=`<div class="oc-grid">${op.map((p,i)=>favCard(p,i===0)).join('')}</div>`;
-  if(oq.length){const mq=DIST()?oq.filter(p=>isOwn(p.t)):[];
-    h+=`<div class="card" style="margin-top:16px"><div class="card-h"><h2>公開中の気になる作品</h2><span class="d">公開8週目まで</span></div><div class="tw"><table class="tb"><tr><th>作品</th><th class="hm">配給</th><th>公開日</th><th>主な客層</th>${PTH}</tr>
-      ${oq.map(p=>`<tr class="row own" data-id="${p.t.id}">${nmCell(p.t,`${esc(p.t.n)}<small>${esc(p.t.k)}<span class="mo">・${esc(p.t.d)}</span></small>`)}<td class="ds hm">${esc(p.t.d)}</td><td class="ds">${md(p.t.o)}<br><span class="wl">${wlab(p.n)}</span></td><td class="ds">${esc(p.t.aud)}</td>${ptd(p)}</tr>`).join('')}</table></div>
-      <p class="note">満足度・口コミ・ふだん来ない人は、公開中の全作品の中で上位10作品に入ったときだけ順位を出します。</p>
-      ${mq.length?`<div class="oq-l"><div class="oc-sh">この週の問い</div>${mq.map(p=>qBox(p.t,1)).join('')}</div>`:''}</div>`}
-  return h+(out>0?`<p class="note">ほか${out}本は、この週の調査の対象外です（公開12週より前か、公開9週目以降）。</p>`:'')+favSug()+`<p class="note">気になる作品は、作品のカードやくわしい動きの「☆」で入れたり外したりできます。青い枠は、どのページでも気になる作品です。${DIST()?'「？」は、この週の数字から自動で拾った、自社の作品ごとの問いです（1作品に1つ）。答えは作品宣伝ダッシュボードで見られます。詳細を契約している作品は、答えが載っているページがそのまま開きます。':''}</p>`;
-}
-function pageDist(){
-  const sn=SN,rows=DISTS.map(d=>{const pr=sn.pre.filter(p=>p.t.d===d),pq=sn.post.filter(p=>p.t.d===d),ts=[...pr.map(p=>p.t),...pq.map(p=>p.t)];return{d,pr,pq,ts,ctr:ts.filter(t=>t.ctr).length,top:pr.filter(p=>p.rk<=10).length}}).filter(r=>r.ts.length);
-  return head('配給会社ごと','この週に調べている作品を、配給会社ごとに')+`<div class="card"><div class="tw"><table class="tb dist"><tr><th>配給会社</th><th>調べている作品</th><th class="r">公開前</th><th class="r">公開後</th><th class="r">観たい率の<br>上位10</th><th class="r">詳細の<br>契約</th><th></th></tr>
-    ${rows.map(r=>`<tr><td class="nm">${esc(r.d)}</td><td><div class="dthumbs">${r.ts.slice(0,7).map(t=>`<button class="dth${t.ctr?' ctr':''}" data-id="${t.id}" title="${esc(t.n)}">${poster(t,'xs')}</button>`).join('')}${r.ts.length>7?`<span class="note" style="margin:0">ほか${r.ts.length-7}本</span>`:''}</div></td><td class="v">${r.pr.length}<span class="u">本</span></td><td class="v">${r.pq.length}<span class="u">本</span></td><td class="v">${r.top||'—'}${r.top?'<span class="u">本</span>':''}</td><td class="v">${r.ctr}<span class="u">／${r.ts.length}本</span></td><td><button class="btn sm" data-acct="${esc(r.d)}">この会社の表示</button></td></tr>`).join('')}</table></div>
-    <p class="note">「この会社の表示」を押すと、その会社が見る画面に切り替わります（気になる作品に、その会社の作品が入った状態）。ポスターの緑の枠は詳細を契約している作品。この週に調べている作品がない会社は出していません。</p></div>`;
-}
+/* 客層 */
+const LY=[['f1','女性 10〜20代','女10〜20'],['f2','女性 30〜40代','女30〜40'],['f3','女性 50代以上','女50〜'],['m1','男性 10〜20代','男10〜20'],['m2','男性 30〜40代','男30〜40'],['m3','男性 50代以上','男50〜']];
+const LN=Object.fromEntries(LY.map(l=>[l[0],l[1]]));
+const KB={'邦画アニメ':[1.5,1,.35,1.6,1.1,.4],'洋画アニメ':[1.3,1.5,.6,1,1.1,.5],'邦画実写':[1.2,1.1,1.1,.8,.75,.9],'洋画実写':[.8,.9,.8,1.1,1.3,1.2]};
+T.forEach(t=>{const r=rng(hash(t.n+'ly')),b=(KB[t.k]||KB['邦画実写']).map(v=>Math.pow(v,.8)*Math.exp((r()-.5)*.85));
+  const a=t.aud,g=/女性/.test(a)?0:/男性/.test(a)?3:-1,y=/10代|20代/.test(a)?0:/30代|40代/.test(a)?1:/50代/.test(a)?2:-1;
+  if(g>=0&&y>=0)b[g+y]*=1.6;if(a==='親子連れ'){b[1]*=1.4;b[4]*=1.3}
+  const m=b.reduce((x,v)=>x+v,0)/6;t.m={};LY.forEach((l,i)=>t.m[l[0]]=b[i]/m);
+  const w=t.it.filter(v=>v!=null);t.lit=w.length?w[w.length-1]:t.A*t.R*1.05});
+const med=W=>{const B=growBand('it');if(!B.length)return 1;return(B.find(b=>b.w===W)||B.reduce((a,b)=>Math.abs(b.w-W)<Math.abs(a.w-W)?b:a)).md};
+const str=p=>p.it/med(p.W);
+const wkOf=o=>{const g=o.getDay();return addD(o,g===6?-1:g===0?-2:5-g)};
+const PM=()=>new Map(SN.pre.map(p=>[p.t.id,p]));
+let MP;
+function build(){SN=snapC(S.s);let f=wkOf(addD(SN.wd,2));const W=[];
+  for(let i=0;i<12;i++){const d=addD(f,7*i),ps=SN.pre.filter(p=>+wkOf(p.t.o)===+d).map(p=>({p,x:str(p)})).sort((a,b)=>b.x-a.x);
+    const c={};LY.forEach(l=>c[l[0]]=ps.reduce((s,o)=>s+o.x*o.p.t.m[l[0]],0));W.push({d,i,ps,c,far:i>=8,sum:ps.reduce((s,o)=>s+o.x,0)})}
+  MP=W}
+/* ふつうの週末＝直近8回の調査で、9週以内の週末×客層の厚みの中央値 */
+let GP=1.5,REF=2.15;(()=>{const z=[],s0=S.s;for(let s=0;s<=MXB;s++){S.s=s;build();MP.forEach(w=>{if(!w.far&&w.ps.length)LY.forEach(l=>z.push(w.c[l[0]]))})}S.s=s0;z.sort((a,b)=>a-b);if(z.length>20){REF=z[z.length>>1];GP=REF*.7}})();
+const lvl=v=>v<GP?0:v<REF*.88?1:v<REF*1.5?2:v<REF*2.56?3:4;
+const LC=['#fff','#dbe7f3','#a9c5e2','#5f8dc0','#285a92'],LT=['手薄','少なめ','ふつう','厚い','とても厚い'];
+const wl=d=>`${md(d)}の週末`;
+const sm=(t,n=13)=>esc(t.n.length>n?t.n.slice(0,n-1)+'…':t.n);
+const ps=(t,w,xs)=>`<span class="po"${w?` style="width:${w}px"`:''}>${poster(t,xs?'xs':'')}</span>`;
+const P1=v=>`<span class="n">${f1(v)}<small>%</small></span>`;
+const DL=v=>v==null?'<span class="dl z">初めて</span>':`<span class="dl${v>.05?'':' z'}">${v>0?'+':''}${f1(v)}</span>`;
 
-/* ② 公開前 */
-function sparkW(t,own){
-  const a=[];for(let k=Math.max(0,SN.j-7);k<=SN.j;k++)if(t.it[k]!=null)a.push(t.it[k]);
-  if(a.length<2)return'<span class="sk-na">調べ始めたばかり</span>';
-  const W=100,H=22,lo=Math.min(...a),hi=Math.max(lo+1.2,Math.max(...a)),x=i=>2+i/(a.length-1)*(W-4),y=v=>H-3-(v-lo)/(hi-lo)*(H-6),c=own?'#2d5f96':'#8f9aa5',ns=' vector-effect="non-scaling-stroke"',e=a.length-1;
-  return`<svg class="skw" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"${ns}/><path d="M${x(e).toFixed(1)} ${y(a[e]).toFixed(1)}Z" stroke="${c}" stroke-width="5" stroke-linecap="round"${ns}/></svg>`;
-}
-function preCard(p){const own=isFav(p.t);
-  return`<div class="pcw"><button class="pc${own?' own':''}" data-id="${p.t.id}"><span class="pc-po">${poster(p.t,'xs')}</span><span class="pc-b"><span class="pc-n">${esc(p.t.n)}</span><span class="pc-s">${esc(p.t.d)}・${esc(p.t.k)}${GAIE()&&p.t.ctr?'・詳細を契約':''}</span>
-    <span class="pc-v"><span><em>観たい率</em><span class="pcv"><b class="num">${f1(p.it)}<small>%</small></b>${dtx(dd(p.it,p.pit))}</span></span><span><em>認知率</em><span class="pcv"><b class="num">${f1(p.aw)}<small>%</small></b>${dtx(dd(p.aw,p.paw))}</span></span></span>${sparkW(p.t,own)}</span><span class="pc-cr"><span>知っている人のうち観たい人</span><span class="pcv">${p.cr==null?'<b class="num na">—</b>':`<b class="num">${f1(p.cr)}<small>%</small></b>${dtx(dd(p.cr,p.pcr))}`}</span></span>${(()=>{const f=fcPre(p.t,p.W);return`<span class="pc-cr"><span>初週末の興収の見込み</span><span class="pcv"><b class="num">${yen(f.v)}</b><small class="fcr">${fcRg(f)}</small></span></span>`})()}</button><button class="fvb${own?' on':''}" data-fav="${p.t.id}" aria-pressed="${own}" aria-label="${esc(p.t.n)}を気になる作品${own?'から外す':'に入れる'}" title="${own?'気になる作品から外す':'気になる作品に入れる'}">${STAR(own,16)}</button></div>`}
-function preDate(){
-  const f=S.f;let a=SN.pre.slice();
-  if(f.grp!=='all'){const[x,y]=f.grp.split('-').map(Number);a=a.filter(p=>-p.W>=x&&-p.W<=y)}
-  if(f.k!=='all')a=a.filter(p=>p.t.k===f.k);
-  if(f.sz!=='all')a=a.filter(p=>p.t.sz===f.sz);
-  if(f.d!=='all')a=a.filter(p=>p.t.d===f.d);
-  if(f.fav)a=a.filter(p=>isFav(p.t));
-  const g={};a.forEach(p=>{const k=+p.t.o;(g[k]=g[k]||[]).push(p)});
-  const body=Object.keys(g).map(Number).sort((x,y)=>x-y).map(k=>{const d=new Date(k),l=g[k].sort((x,y)=>y.it-x.it);
-    return`<section class="dg" id="dg-${k}"><div class="dg-h"><b class="num">${md(d)}</b><span>${WD[d.getDay()]}曜</span><small>あと${days(d,SN.wd)}日・${l.length}本</small></div><div class="dg-l">${l.map(preCard).join('')}</div></section>`}).join('');
-  const flt=`<div class="flt">
-    <label>公開まで ${segB('grp',f.grp,[['all','すべて'],['1-4','1〜4週'],['5-8','5〜8週'],['9-12','9〜12週']],'f')}</label>
-    <label>区分 <select class="sel" data-fs="k"><option value="all">すべて</option>${KINDS.map(k=>`<option ${f.k===k?'selected':''}>${k}</option>`).join('')}</select></label>
-    <label>公開規模 <select class="sel" data-fs="sz"><option value="all">すべて</option>${Object.entries(SZN).map(([k,v])=>`<option value="${k}" ${f.sz===k?'selected':''}>${v}</option>`).join('')}</select></label>
-    <label>配給 <select class="sel" data-fs="d"><option value="all">すべて</option>${DISTS.map(d=>`<option ${f.d===d?'selected':''}>${esc(d)}</option>`).join('')}</select></label>
-    <button class="tgl${f.fav?' on':''}" data-ffav="1">${STAR(f.fav)}気になる作品だけ</button></div>`;
-  return flt+(body||'<p class="note">条件に合う作品はありません</p>')+`<p class="note">公開日ごとに、観たい率の高い順。数字の横は前の週の調査との差（ポイント）、小さな線は直近8週の観たい率。「知っている人のうち観たい人」は観たい率÷認知率で、認知率が${CRMIN}%未満の作品は「—」です。「初」はこの週から調べ始めた作品。右上の「☆」で気になる作品に入れられます。公開規模は配給会社が公表している公開館数の予定です。初週末の興収の見込みの横は、見込みの幅です（公開が先の作品ほど幅が広くなります）。${FCN}</p>`;
-}
-function preRank(){
-  const mk=RKM[S.rk]?S.rk:'it',M=RKM[mk],cur=M.list(SN).slice(0,M.k),pi={};
-  if(hasPrev())M.list(snapC(S.s+1)).slice(0,M.k).forEach((p,i)=>pi[p.t.id]=i+1);
-  const sk=mk==='it'?new Map(cur.slice(0,10).map(p=>[p.t.id,streakOf(p.t.id)])):new Map(),M2={...M,sub:p=>M.sub(p)+((sk.get(p.t.id)||0)>=2?`・${sk.get(p.t.id)}週続けて上位10`:'')};
-  const mv=(p,i)=>mvTag(pi[p.t.id],i+1),mx=Math.max(...cur.map(M.val),1);
-  const rows=cur.map((p,i)=>{const own=isFav(p.t);
-    return`<div class="rr${own?' own':''}"><span class="rk-n">${i+1}</span>${mv(p,i)||'<span></span>'}<div class="rt">${po(p.t,'th-po','xs')}<div>${tname(p.t,'rk-t')}<small>${esc(p.t.d)}・${M2.sub(p)}</small></div></div><span class="rk-b"><i style="width:${M.val(p)/mx*100}%"></i></span><span class="rk-v num">${M.fmt(M.val(p))}</span></div>`}).join('');
-  const out=SN.pre.some(p=>isFav(p.t))&&!cur.some(p=>isFav(p.t));
-  return`<div class="flt">${segB('rk',mk,Object.entries(RKM).map(([k,v])=>[k,v.n]),'st')}<span class="note" style="margin:0">${M.d}</span></div>
-    <div class="rk">${rows||'<p class="note">この週は該当する作品がありません。</p>'}</div>
-    <p class="note">▲▼は前の週の順位からの動き。${mk==='it'?'「○週続けて上位10」は、観たい率の上位10に続けて入っている週数（2週以上）。':''}「初」は前の週は${M.k}位より下か、調べていなかった作品。下位の一覧は作りません。すべての作品の数字は「公開日ごと」で見られます。${out?'気になる作品の順位は「気になる作品」で見られます。':''}</p>`;
-}
-function preCmp(){
-  if(!SN.pre.length)return'<p class="note">この週の調査では、公開前の作品はありません。</p>';
-  const met=['aw','cr'].includes(S.cm)?S.cm:'it',mn=MN[met],c=cmpPreCfg(met);
-  return`<div class="flt">${segB('cm',met,[['it','観たい率'],['aw','認知率'],['cr','知っている人のうち観たい人']],'st')}<span class="note" style="margin:0">灰色の帯＝同じ時期の全作品の半数が入る幅・点線＝中央値${favs().size?'・青い枠＝気になる作品':''}</span></div>
-    <div class="sub-h" style="margin-top:4px">${met==='cr'?'':'公開までの'}${mn}：全作品の現在地</div>${chart(cmpDraw,c,'cmpch')}${cmpList(c,'q')}
-    <p class="note">横は公開まであと何週か、縦はこの週の調査の${mn}。灰色の帯は、公開まで同じ週数だった全作品の半数が入る幅です。帯より上にある作品は、同じ時期の作品より${{it:'観たい人が多い',aw:'知られている',cr:'知った人が観たい気持ちになっている'}[met]}作品です。${met==='cr'?`知っている人のうち観たい人は、観たい率÷認知率。認知率が${CRMIN}%未満の作品は、知っている人が少なく数字がぶれるため出していません。`:''}グラフの作品か下の一覧から選ぶと、これまでの線が出ます（4本まで）。「詳細」で、その作品のくわしい動きが開きます。</p>`;
-}
-function preBody(){
-  const v=['wkd','rank','cmp'].includes(S.pv)?S.pv:'date';
-  return`<div class="card"><div class="vsw">${segB('pv',v,[['date','公開日ごと'],['wkd','週末ごと'],['rank','順位'],['cmp','並べて比べる']],'st')}</div>${v==='date'?preDate():v==='wkd'?`<div class="sub-h">公開週末ごとの顔ぶれ<small>公開前の全作品（${SN.pre.length}本）を、最初の週末ごとに</small></div>${crowdHTML()}`:v==='rank'?preRank():preCmp()}</div>`;
-}
+/* 作品どうしの重なり */
+const anyRate=()=>MK[SN.wd.getFullYear()].share[woy(SN.wd)];
+function lift(a,b){let s=0;LY.forEach(l=>s+=a.m[l[0]]*b.m[l[0]]);s/=6;const k=a.k===b.k?1.45:a.k.slice(2)===b.k.slice(2)?1.12:a.k.slice(0,2)===b.k.slice(0,2)?1.02:.82;
+  const h=hash([a.n,b.n].sort().join('|'))%1000/1000;return s*k*Math.exp((h-.5)*.8)}
+const wantOf=t=>{const p=PM().get(t.id);return p?p.it:t.lit};
+const baseOf=b=>wantOf(b)/anyRate()*100;
+const both=(a,b)=>clamp(baseOf(b)*lift(a,b),.5,82);
+const live=()=>[...SN.pre.map(p=>p.t),...SN.post.map(p=>p.t)].filter(t=>wantOf(t)*132.8>=100);
 
-const SEC={pre:['公開前の作品',()=>`公開12週前から公開までの全作品（${SN.pre.length}本）。週1回の調査の数字`],post:['公開後の作品',()=>`公開8週目までの全作品（${SN.post.length}本）。鑑賞後アンケートの数字`]};
-function pageTtl(){
-  const k=S.tg==='post'?'post':'pre';
-  return head('作品',SEC[k][1]())+`<div class="ptg">${['pre','post'].map(x=>`<button class="${x===k?'on':''}" data-st="tg" data-v="${x}">${SEC[x][0]}<b class="num">${SN[x].length}</b><small>本</small></button>`).join('')}</div>`+(k==='post'?postBody():preBody());
-}
-/* ③ 公開後 */
-const rkC=r=>r<=10?r+'<span class="u">位</span>':'<span style="color:var(--sub-weak)">—</span>';
-const PM={sat:{n:'満足度',k:'srk'},wom:{n:'口コミ',k:'wrk'},nf:{n:'ふだん来ない人',k:'frk'}};
-const PTH=`<th class="r">最終興収の<br>見込み</th><th class="r">満足度</th><th class="r">口コミで<br>観に来た人</th><th class="r">ふだん映画館に<br>来ない人</th>`;
-const ptd=p=>`<td class="v fcc">${(()=>{const f=fcPost(p.t,p.n);return`${yen(f.v)}<small class="fcr">${fcRg(f)}</small>`})()}</td><td class="v">${rkC(p.srk)}</td><td class="v">${rkC(p.wrk)}</td><td class="v">${rkC(p.frk)}</td>`;
-function postBody(){
-  const pw=S.pw==='aud'?'aud':'tbl',sw=`<div class="vsw">${segB('pw',pw,[['tbl','表'],['aud','客層ごとの顔ぶれ']],'st')}</div>`;
-  if(pw==='aud')return`<div class="card">${sw}${postAud()}</div>`;
-  if(!SN.post.length)return`<div class="card">${sw}<p class="note">この週の調査では、公開8週目までの作品はありません。</p></div>`;
-  const ps=['sat','wom','nf','date'].includes(S.ps)?S.ps:'sat',byD=(x,y)=>x.n-y.n||x.t.n.localeCompare(y.t.n,'ja');
-  let a=SN.post.slice();
-  if(ps==='date')a.sort(byD);else{const k=PM[ps].k;a.sort((x,y)=>(x[k]<=10?x[k]:99)-(y[k]<=10?y[k]:99)||byD(x,y))}
-  const rows=a.map(p=>{const own=isFav(p.t),r=ps==='date'?'':(p[PM[ps].k]<=10?p[PM[ps].k]:'');return`<tr class="row${own?' own':''}" data-id="${p.t.id}"><td class="v rkc">${r}</td>${nmCell(p.t,`${esc(p.t.n)}<small>${esc(p.t.k)}<span class="mo">・${esc(p.t.d)}</span></small>`)}
-    <td class="ds hm">${esc(p.t.d)}</td><td class="ds">${md(p.t.o)}<br><span class="wl">${wlab(p.n)}</span></td><td class="ds">${esc(p.t.aud)}</td>${ptd(p)}</tr>`}).join('');
-  const nt={sat:'満足度の上位10作品を順位どおりに。',wom:'観ようと決めた理由に「口コミ・評判」を選んだ人の割合の、上位10作品を順位どおりに。',nf:'ふだん映画館に来ない人（年1回以下・初めて）の割合の、上位10作品を順位どおりに。',date:'公開日の新しい順。'}[ps]+(ps==='date'?'':'11位より下の作品は順位を出さず、公開日の新しい順に並べます。');
-  return`<div class="card">${sw}<div class="flt">${segB('ps',ps,[['sat','満足度'],['wom','口コミ'],['nf','ふだん来ない人'],['date','公開日']],'st')}<span class="note" style="margin:0">${nt}</span></div>
-    <div class="tw"><table class="tb"><tr><th class="r">順位</th><th>作品</th><th class="hm">配給</th><th>公開日</th><th>主な客層</th>${PTH}</tr>${rows}</table></div>
-    <p class="note">すべて、参加している映画館の鑑賞後アンケートから。満足度・口コミ・ふだん来ない人は、上位10作品だけ順位を出しています。主な客層は、観た人の中でいちばん多い性別×年代（または親子連れ）。最終興収の見込みの下は、見込みの幅です。${FCN}</p></div>`;
-}
-const AGES=['10代','20代','30代','40代','50代以上'],SEXES=['女性','男性'];
-function postAud(){
-  if(!SN.post.length)return'<p class="note">この週の調査では、公開8週目までの作品はありません。</p>';
-  const G=new Map();SN.post.forEach(p=>{const k=p.t.aud;if(!G.has(k))G.set(k,[]);G.get(k).push(p)});
-  G.forEach(l=>l.sort((x,y)=>(x.srk<=10?x.srk:99)-(y.srk<=10?y.srk:99)||x.n-y.n));
-  const cells=SEXES.flatMap(sx=>AGES.map(a=>a+'・'+sx)),oth=['親子連れ',...[...G.keys()].filter(k=>k!=='親子連れ'&&!cells.includes(k))];
-  const cnt=k=>(G.get(k)||[]).length,all=[...cells,...oth],mxK=all.reduce((b,k)=>cnt(k)>cnt(b)?k:b,all[0]),emp=all.filter(k=>!cnt(k));
-  const h=`いちばん作品が集まっている客層は「${mxK}」（${cnt(mxK)}本）`+(emp.length?`。${emp.slice(0,2).map(k=>`「${k}」`).join('')}${emp.length>2?`など${emp.length}つ`:''}の客層は0本`:'');
-  const tp=p=>`<b>${esc(p.t.n)}</b><div class="r"><span>${esc(p.t.d)}</span><span>${wlab(p.n)}</span></div><div class="r"><span>主な客層</span><span>${esc(p.t.aud)}</span></div>${p.srk<=10?`<div class="r"><span>満足度</span><span>${p.srk}位</span></div>`:''}`;
-  const pb=p=>`<button class="cw-p${isFav(p.t)?' own':''}" data-id="${p.t.id}" data-tp="${esc(tp(p))}" aria-label="${esc(p.t.n)}">${poster(p.t,'xs')}</button>`;
-  const cell=k=>{const l=G.get(k)||[];return`<div class="ag-c${l.length?'':' emp'}"><div class="ag-ct"><span class="ag-cl">${k}</span><span class="ag-n num">${l.length}<small>本</small></span></div><div class="ag-ps">${l.map(pb).join('')}</div></div>`};
-  return`<h2 class="wk-h" style="margin-top:12px">${h}</h2>
-    <div class="ag"><span></span>${AGES.map(a=>`<span class="ag-h">${a}</span>`).join('')}${SEXES.map(sx=>`<span class="ag-r">${sx}</span>${AGES.map(a=>cell(a+'・'+sx)).join('')}`).join('')}</div>
-    <div class="ag ag-o">${oth.map(k=>`<span class="ag-r">${k}</span>${cell(k)}`).join('')}</div>
-    ${favs().size?'<div class="lg" style="margin-top:10px"><span><i class="cw-lg own"></i>気になる作品</span></div>':''}
-    <p class="note">公開8週目までの作品を、観た人の中でいちばん多い性別×年代（または親子連れ）のマスに置いています。マスの中は満足度の順位が高い順。0本のマスは、いま公開中の作品に、その客層が中心の作品がないということです。作品に重ねると名前、押すとくわしい動きが出ます。</p>`;
-}
+/* 今週わかったこと */
+const cellGap=()=>MP.filter(w=>!w.far&&w.ps.length).flatMap(w=>LY.map(l=>({w,l:l[0],v:w.c[l[0]]}))).filter(c=>c.v<GP).sort((a,b)=>a.v-b.v);
+function facts(){
+  const big=MP.slice().sort((a,b)=>b.sum-a.sum)[0],gaps=cellGap(),gw={};gaps.forEach(g=>(gw[g.w.i]=gw[g.w.i]||[]).push(g.l));
+  const gi=Object.keys(gw).sort((a,b)=>gw[b].length-gw[a].length||a-b)[0],gW=gi!=null?MP[gi]:null,gL=gW?gw[gi]:[];
+  const hold=gL.length?SN.post.slice().sort((a,b)=>b.t.m[gL[0]]-a.t.m[gL[0]]).filter(x=>x.srk<=10)[0]:null;
+  const keep=SN.post.filter(x=>x.n>=3&&x.srk<=10&&x!==hold).map(x=>({x})).sort((a,b)=>(a.x.srk-b.x.srk))[0];
+  const nw=MP.find(w=>w.ps.length),nx=nw&&nw.ps.slice().sort((a,b)=>b.p.it-a.p.it)[0];
+  const prs=[];MP.forEach(w=>{for(let i=0;i<w.ps.length;i++)for(let j=i+1;j<w.ps.length;j++){const a=w.ps[i].p.t,b=w.ps[j].p.t;if(w.i<8)prs.push({w,a,b,v:both(b,a),l:lift(a,b)})}});
+  const pr=prs.sort((x,y)=>y.l-x.l)[0];
+  const up=SN.pre.filter(p=>p.pit!=null).map(p=>({p,d:p.it-p.pit})).sort((a,b)=>b.d-a.d)[0];
+  const aws=SN.pre.map(p=>p.aw).sort((a,b)=>a-b),am=aws[aws.length>>1];
+  const hid=SN.pre.filter(p=>p.cr!=null&&p.aw<am).sort((a,b)=>b.cr-a.cr)[0];
+  const tr=[];SN.post.forEach(x=>SN.pre.filter(p=>p.W>=-8&&p.it>1.5).forEach(p=>tr.push({a:x.t,b:p.t,l:lift(x.t,p.t),v:both(x.t,p.t)})));tr.sort((a,b)=>b.l-a.l);
+  const open=gaps.filter(g=>g.w.i!==+gi).reduce((m,g)=>{(m[g.w.i]=m[g.w.i]||{w:g.w,l:[]}).l.push(g.l);return m},{}),op2=Object.values(open).sort((a,b)=>b.l.length-a.l.length)[0];
+  return{big,nw,nx,gW,gL,keep,hold,pr,up,hid,tr:tr[0],op2}}
+const LJ=a=>a.length>=6?'どの客層も':a.length>=3&&['f1','f2','f3'].every(k=>a.includes(k))?'女性向けの作品が':a.length>=3&&['m1','m2','m3'].every(k=>a.includes(k))?'男性向けの作品が':a.slice(0,2).map(k=>`<span style="white-space:nowrap">${LN[k]}</span>`).join('と')+(a.length>2?'など':'')+'に向けた作品が';
+const IC=d=>`<span class="ic">${md(d)}</span>`;
+const HX=(go,img,b,s)=>`<button class="hx" ${go}>${img}<span><b>${b}</b><span class="s">${s}</span></span></button>`;
+function hints(){const F=facts(),o=[];
+  if(F.gW)o.push(HX(`data-c="${F.gW.i}:${F.gL[0]}"`,F.hold&&F.gL.length<6?ps(F.hold.t,0,1):IC(F.gW.d),`${wl(F.gW.d)}は、${LJ(F.gL)}手薄`,F.hold&&F.gL.length<6?`公開中の作品では「${sm(F.hold.t,16)}」に${LN[F.gL[0]]}が多い`:`この週末の公開は${F.gW.ps.length}本`));
+  {const c=MP.filter(w=>!w.far).flatMap(w=>LY.map(l=>({w,l:l[0],v:w.c[l[0]],n:w.ps.filter(q=>q.x*q.p.t.m[l[0]]>=1.2)}))).filter(q=>q.n.length>1).sort((x,y)=>y.v-x.v)[0];if(c)o.push(HX(`data-c="${c.w.i}:${c.l}"`,ps(c.n.sort((x,y)=>y.x*y.p.t.m[c.l]-x.x*x.p.t.m[c.l])[0].p.t,0,1),`${LN[c.l]}が観たい作品は、${wl(c.w.d)}に集まっている`,c.n.slice(0,2).map(q=>sm(q.p.t,14)).join('／')))}
+  if(F.pr)o.push(HX(`data-pr="${F.pr.b.id}"`,ps(F.pr.a,0,1),`${wl(F.pr.w.d)}は、観たい人が重なる作品がある`,`「${sm(F.pr.b,12)}」を観たい人の${Math.round(F.pr.v)}%が「${sm(F.pr.a,12)}」も観たい`));
+  if(F.op2)o.push(HX(`data-c="${F.op2.w.i}:${F.op2.l[0]}"`,IC(F.op2.w.d),`${wl(F.op2.w.d)}は、${LJ(F.op2.l)}手薄`,`この週末の公開は${F.op2.w.ps.length}本`));
+  if(F.tr)o.push(HX(`data-pr="${F.tr.b.id}"`,ps(F.tr.b,0,1),`「${sm(F.tr.b,13)}」と「${sm(F.tr.a,13)}」は、観たい人が重なっている`,`重なりは、ふつうの${f1(F.tr.l)}倍`));
+  if(F.hid)o.push(HX(`data-t="${F.hid.t.id}"`,ps(F.hid.t,0,1),`「${sm(F.hid.t,16)}」は、まだ知られていないが、知った人の関心は高い`,`認知率は${f1(F.hid.aw)}%。知っている人のうち${f1(F.hid.cr)}%が観たい`));
+  return`<div class="hxg">${o.join('')}</div>`}
 
-/* ④ 全体の動き */
-function firstWkd(o){const w=o.getDay();return addD(o,w===6?-1:w===0?-2:5-w)}
-function crowdData(){const GB=growBand('it'),G=new Map();
-  SN.pre.forEach(p=>{const f=+firstWkd(p.t.o),b=GB.find(x=>x.w===p.W);if(!G.has(f))G.set(f,[]);G.get(f).push({p,b,top:!!(b&&p.it>=b.hi)})});
-  return[...G.keys()].sort((a,b)=>a-b).map(k=>{const f=new Date(k),l=G.get(k).sort((a,b)=>(b.top-a.top)||(b.p.it-a.p.it));return{f,wk:Math.ceil(days(f,SN.wd)/7),l,nt:l.filter(x=>x.top).length,own:l.some(x=>isFav(x.p.t))}})}
-function crowdHTML(){const C=crowdData();if(!C.length)return'<p class="note">この週の調査では、公開前の作品はありません。</p>';
-  const tp=x=>{const p=x.p,t=p.t;return`<b>${esc(t.n)}</b><div class="r"><span>${esc(t.d)}</span><span>${md(t.o)}（${WD[t.o.getDay()]}）公開</span></div><div class="r"><span>観たい率</span><span>${f1(p.it)}%</span></div>${x.b?`<div class="r"><span>同じ時期の上位4分の1</span><span>${f1(x.b.hi)}%以上</span></div>`:''}`};
-  return`<div class="lg" style="margin:0 0 10px"><span><i class="cw-lg"></i>観たい率が同じ時期の上位4分の1</span><span><i class="cw-lg lo"></i>それ以外</span>${favs().size?'<span><i class="cw-lg own"></i>気になる作品</span>':''}</div>
-    <div class="cw">${C.map(c=>`<div class="cw-c"><div class="cw-h"><b class="num">${c.l.length}</b><small>本</small>${c.nt?`<span class="cw-t">上位${c.nt}</span>`:''}</div><div class="cw-st">${c.l.map(x=>`<button class="cw-p${x.top?'':' lo'}${isFav(x.p.t)?' own':''}" data-id="${x.p.t.id}" data-tp="${esc(tp(x))}" aria-label="${esc(x.p.t.n)}">${poster(x.p.t,'xs')}</button>`).join('')}</div><div class="cw-x${c.own?' own':''}"><b class="num">${md(c.f)}</b><small>${c.wk<=0?'調査の週末':`あと${c.wk}週`}</small></div></div>`).join('')}</div>
-    <p class="note">公開前の作品を、公開して最初の週末（金〜日）ごとに積み上げています（水曜公開などは、その週の週末に入れています）。色のついた作品は、観たい率が、公開まで同じ週数だった全作品の上位4分の1に入る作品です。高く積み上がった週末ほど公開本数が多く、色のついた作品が多い週末ほど、観たい人の多い作品が集まっています。</p>`}
-const qn=t=>`「${esc(t.n)}」`;
-const goBtn=(go,l)=>`<button class="btn sm" data-go="${go}">${l} →</button>`;
-function bandDot(p,B,mx){
-  const X=v=>clamp(v/mx*100,0,100).toFixed(1)+'%',own=isFav(p.t);
-  return`<span class="bd">${B?`<i class="bd-b" style="left:${X(B.lo)};width:calc(${X(B.hi)} - ${X(B.lo)})"></i><i class="bd-m" style="left:${X(B.md)}"></i>`:''}<i class="bd-p${own?' own':''}" style="left:${X(p.it)}"></i></span>`;
-}
-function wkMarket(){
-  const wd=SN.wd,w=woy(wd),mk=MK[YR],ml=MK[YR-1],sh=mk.share[w],shL=ml.share[w],pe=mk.per[w],peL=ml.per[w],df=sh-shL,nP=SN.pre.length,nPL=Math.max(1,nP+hash('cnt'+SN.j)%7-3);
-  const tr=mk.share.slice(Math.max(0,w-11),w+1);
-  const hblock=(key,title,tf)=>{
-    const rows=[{n:(YR-1)+'年',y:YR-1,data:ml[key]},{n:YR+'年',y:YR,data:mk[key].map((v,i)=>i<=w?v:null)}];
-    const allv=rows.flatMap(r=>r.data).filter(v=>v!=null),lo=Math.min(...allv),hi=Math.max(...allv);
-    return`<div class="sub-h">${title}</div>${chart(heatDraw,{rows,lo,hi,tf,nm:title,mark:{r:1,i:w}})}
-      <div class="hm-foot"><span class="hlg"><span class="num">${tf(lo)}</span><i style="background:linear-gradient(90deg,${RAMP.join(',')})"></i><span class="num">${tf(hi)}</span></span><span>この週 <b class="num">${tf(mk[key][w])}</b>・去年の同じ週 <span class="num">${tf(ml[key][w])}</span></span></div>`;
-  };
-  return`<div class="card c12 wk-m"><div class="mkt">
-    <div class="mkt-l"><span class="eb">映画館全体</span><span class="mkt-s">観たい作品が1本以上ある人は <b class="num">${f1(sh)}<small>%</small></b>。去年の同じ週より <b class="num">${df>=0?'+':''}${f1(df)}<small>pt</small></b></span></div>
-    <div class="mkt-r"><span class="mkt-xs"><span class="mkt-x">観たい作品がある人の平均本数 <b class="num">${pe.toFixed(2)}本</b><small>（去年 ${peL.toFixed(2)}本）</small></span><span class="mkt-n">調べた作品 <span class="num">${nP}本</span>（去年 <span class="num">${nPL}本</span>）。多い週ほど本数は増えやすい</span></span>${tr.length>1?`<span class="mkt-sp" title="直近12週の観たい作品がある人">${miniSpark(tr,'#4a545c')}<small>直近12週</small></span>`:''}</div></div>
-    <details class="mx"><summary>1年の流れを見る</summary>${hblock('share','観たい作品が1本以上ある人',v=>f1(v)+'%')+hblock('per','観たい作品がある人の平均本数',v=>(Math.round(v*100)/100).toFixed(2)+'本')}<p class="note">1マスが1週。色が濃いほど盛り上がっている週です。黒い枠がこの週。</p></details></div>`;
-}
-function wkAud(){
-  const ebx=`<div class="eb">観た人の評価<span>公開中の作品・鑑賞後アンケートから</span></div>`;
-  if(!SN.post.length)return`<div class="card c12">${ebx}<p class="note">この週は、公開8週目までの作品がありません。</p></div>`;
-  const top=SN.post.filter(p=>p.srk<=5).sort((x,y)=>x.srk-y.srk),nw=SN.post.filter(p=>p.n===1).sort((x,y)=>x.srk-y.srk),k=top.filter(p=>p.n===1).length;
-  const h=`観た人の満足度は${qn(top[0].t)}が1位（${wlab(top[0].n)}）`+(k===1&&top[0].n!==1?(f=>`。公開1週目の${qn(f.t)}も${f.srk}位に入った`)(top.find(p=>p.n===1)):k>1?`。公開1週目の作品が${k}本、上位5に入った`:'');
-  const row=p=>`<div class="au-r${isFav(p.t)?' own':''}"><span class="rk-n">${p.srk}</span><div class="wt">${po(p.t,'th-po','xs')}<div>${tname(p.t,'rk-t')}<small>${esc(p.t.d)}・${wlab(p.n)}</small></div></div><span class="au-a"><em>主な客層</em>${esc(p.t.aud)}</span></div>`;
-  const nrow=p=>`<div class="au-r au-n${isFav(p.t)?' own':''}"><div class="wt">${po(p.t,'th-po','xs')}<div>${tname(p.t,'rk-t')}<small>${esc(p.t.d)}・${md(p.t.o)}公開${p.srk<=10?`・満足度 ${p.srk}位`:''}</small></div></div><span class="au-a"><em>主な客層</em>${esc(p.t.aud)}</span></div>`;
-  return`<div class="card c12">${ebx}<h2 class="wk-h">${h}</h2>
-    <div class="wk2"><div><div class="sub-h">満足度の上位5本</div>${top.map(row).join('')}</div>
-    <div class="wk2-s">${nw.length?`<div class="sub-h">公開1週目の作品<small>観に来た人</small></div>${nw.map(nrow).join('')}`:'<div class="sub-h">公開1週目の作品</div><p class="note">この週末に公開した作品はありません。</p>'}</div></div>
-    <div class="wk-ft"><span class="note">参加している映画館の鑑賞後アンケートから。満足度は点数を出さず、上位10作品だけ順位を出しています。主な客層は、観た人の中でいちばん多い層です。</span>${goBtn('post:ps:sat:pw:tbl','満足度の順に全作品')}</div></div>`;
-}
-function wkOpen(){
-  const C=crowdData().filter(c=>c.wk>=1).slice(0,2),GB=growBand('it');
-  if(!C.length)return`<div class="card c7"><div class="eb">これから公開</div><p class="note">この週の調査では、公開前の作品はありません。</p></div>`;
-  const all=C.flatMap(c=>c.l),mx=Math.max(...all.map(x=>Math.max(x.p.it,x.b?x.b.hi:0)))*1.12;
-  const c0=C[0],t0=c0.l.slice().sort((x,y)=>y.p.it-x.p.it)[0];
-  const h=`${mdJ(c0.f)}（金）からの週末は${c0.l.length}本。観たい率は${qn(t0.p.t)}がいちばん高い（${f1(t0.p.it)}%）`;
-  const row=x=>{const p=x.p,own=isFav(p.t);return`<div class="op-r${own?' own':''}"><div class="wt">${po(p.t,'th-po','xs')}<div>${tname(p.t,'rk-t')}<small>${esc(p.t.d)}・${md(p.t.o)}（${WD[p.t.o.getDay()]}）・${SZN[p.t.sz]||''}</small></div></div>
-    <span class="op-v"><em>観たい率</em><b class="num">${f1(p.it)}<small>%</small></b>${dtx(dd(p.it,p.pit))}</span><span class="op-v"><em>認知率</em><b class="num">${f1(p.aw)}<small>%</small></b>${dtx(dd(p.aw,p.paw))}</span><span class="op-v"><em>初週末の<br>見込み</em><b class="num">${yen(fcPre(p.t,p.W).v)}</b></span>
-    <span class="op-b">${bandDot(p,x.b,mx)}${x.top?'<span class="tg">同じ時期の上位4分の1</span>':''}</span></div>`};
-  const blk=c=>`<div class="op-g"><div class="op-h"><b class="num">${mdJ(c.f)}</b><span>（金）からの週末</span><small>${c.l.length}本・あと${c.wk}週</small></div>${c.l.slice().sort((x,y)=>y.p.it-x.p.it).map(row).join('')}</div>`;
-  return`<div class="card c7"><div class="eb">これから公開<span>次の2つの週末に公開する作品</span></div><h2 class="wk-h">${h}</h2>${C.map(blk).join('')}
-    <div class="lg op-lg"><span><i class="bd-lg"></i>公開まで同じ週数だった全作品の半数が入る幅</span><span><i class="bd-lg md"></i>真ん中</span><span><i class="bd-lg pt"></i>この作品の観たい率</span></div>
-    <div class="wk-ft"><span class="note">数字の横は前の週の調査との差（ポイント）。水曜公開などは、その週の週末に入れています。${FCN}</span>${goBtn('pre:pv:date','公開前の全作品')}</div></div>`;
-}
-function wkRise(){
-  const up=SN.pre.filter(p=>p.pit!=null&&p.it-p.pit>0).sort((a,b)=>(b.it-b.pit)-(a.it-a.pit)).slice(0,5);
-  const ct=RKM.it.list(SN).slice(0,10).map(p=>p.t.id),pt=hasPrev()?RKM.it.list(snapC(S.s+1)).slice(0,10).map(p=>p.t.id):null;
-  const isNew=p=>pt&&ct.includes(p.t.id)&&!pt.includes(p.t.id);
-  const ebx=`<div class="eb">観たい率の伸び<span>公開前の作品</span></div>`;
-  if(!up.length)return`<div class="card c5">${ebx}<p class="note">この週は、前の週より観たい率が伸びた作品はありません。</p></div>`;
-  const h=`いちばん伸びたのは${qn(up[0].t)}（+${f1(up[0].it-up[0].pit)}pt）`;
-  const other=SN.pre.filter(p=>isNew(p)&&!up.includes(p));
-  const row=(p,i)=>`<div class="up-r${isFav(p.t)?' own':''}"><span class="rk-n">${i+1}</span><div class="wt">${po(p.t,'th-po','xs')}<div>${tname(p.t,'rk-t')}<small>${esc(p.t.d)}・${md(p.t.o)}公開・あと${-p.W}週</small>${isNew(p)?'<span class="tg">上位10入り</span>':''}</div></div>
-    <span class="up-sk">${spark(p.t,SN.j,isFav(p.t))}</span><span class="up-v"><b class="num">${f1(p.it)}<small>%</small></b><span class="d2 up">+${f1(p.it-p.pit)}</span></span></div>`;
-  return`<div class="card c5">${ebx}<h2 class="wk-h">${h}</h2>${up.map(row).join('')}
-    ${other.length?`<p class="up-o">このほか、観たい率の上位10に入った作品：${other.map(p=>tname(p.t)).join('、')}</p>`:''}
-    <div class="wk-ft"><span class="note">前の週の調査からの伸び（ポイント）の大きい順。線は直近8週の観たい率。「上位10入り」は、前の週は観たい率の上位10の外だった作品。</span>${goBtn('pre:pv:rank','観たい率の順位')}</div></div>`;
-}
-function pageMkt(){
-  return head('今週',`${mdJ(SN.wd)}・${mdJ(addD(SN.wd,1))}の調査。観た人の評価、これから公開する作品、観たい率が伸びた作品`)+`<div class="grid">${wkMarket()}${wkAud()}${wkOpen()}${wkRise()}</div>`;
-}
+/* 今週の動き */
+const GO=(k,l)=>`<button class="lnk mgo" data-go="${k}">${l}</button>`;
+function nowCards(){const w=MP.find(q=>q.ps.length),a=w?w.ps.map(o=>o.p).sort((x,y)=>y.it-x.it):[],big=a.length<3,
+    up=SN.pre.filter(p=>p.pit!=null&&p.it-p.pit>.04).sort((x,y)=>(y.it-y.pit)-(x.it-x.pit)).slice(0,3),st=SN.post.filter(x=>x.srk<=10).sort((x,y)=>x.srk-y.srk).slice(0,3);
+  const op=p=>`<button class="op${big?' lg2':''}" data-t="${p.t.id}">${ps(p.t,0,0)}<span class="tx"><b>${esc(p.t.n)}</b><span class="k">観たい率</span><span class="v">${P1(p.it)}${DL(dd(p.it,p.pit))}</span><span class="k">認知率 <span class="n">${f1(p.aw)}<small>%</small></span></span>${big?`<span class="k ho">観たい率が高い客層<br><b>${LY.slice().sort((x,y)=>p.t.m[y[0]]-p.t.m[x[0]])[0][1]}</b></span>`:''}</span></button>`;
+  return`<div class="nw3"><section class="jb"><h3>${w&&w.i===0?'今週末に公開':'次に公開'}<small>${w?`${wl(w.d)}・${a.length}本`:''}</small></h3><div class="ops${big?' b2':a.length===3?' b3':''}">${a.slice(0,4).map(op).join('')||'<p class="nt">調査した作品なし</p>'}</div>${a.length>4?`<p class="nt" style="margin:0 0 8px">ほか${a.length-4}本</p>`:''}</section>
+  <section class="jb"><h3>観たい率が伸びた<small>前の週から</small></h3>${up.map(p=>`<button class="mv3" data-t="${p.t.id}">${ps(p.t,0,1)}<span class="tx"><b>${esc(p.t.n)}</b><small>${md(p.t.o)}公開</small></span><span class="sp8">${spark(p.t,SN.j,isFav(p.t))}</span><span class="vv">${P1(p.it)}<br>${DL(p.it-p.pit)}</span></button>`).join('')||'<p class="nt">前の週より伸びた作品はない</p>'}${GO('up','伸びの順に全作品')}</section>
+  <section class="jb"><h3>観た人の満足度<small>公開中の作品</small></h3>${st.map(x=>`<button class="mv3 s" data-t="${x.t.id}">${ps(x.t,0,1)}<span class="tx"><b>${esc(x.t.n)}</b><small>公開${x.n}週目・主な客層は${esc(x.t.aud)}</small></span><span class="vv"><span class="n">${x.srk}<small>位</small></span></span></button>`).join('')||'<p class="nt">公開中の作品なし</p>'}${GO('sat','満足度の順に全作品')}</section></div>`}
+function nowTx(){const w=MP.find(q=>q.ps.length),u1=facts().up;return`${u1&&u1.d>.04?`「${sm(u1.p.t,20)}」の観たい率がいちばん伸びた`:'観たい率が大きく伸びた作品はない'}${w?`。${wl(w.d)}は${w.ps.length}本が公開`:''}`}
 
-/* 作品のくわしい動き */
-function lockBox(t,post){
-  const items=post?['満足度の中身','観ようと決めた理由','どこで知ったか','性別×年代ごとの客層','初動比率と見込みの根拠','観客の声']:['観たい理由の上位','観ない理由','性別×年代ごとの動き','どこで知ったか','施策ごとの反応','見込みの根拠'];
-  const r=rng(hash(t.n)+3);
-  const fake=[...Array(5)].map(()=>`<div class="lr"><span>■■■■■■</span><i style="width:${30+r()*65}%"></i><span>■■%</span></div>`).join('')+`<div class="lkh">${[...Array(12)].map(()=>`<b style="opacity:${.25+r()*.75}"></b>`).join('')}</div>`;
-  return`<div class="lockbox"><div class="lk-blur">${fake}</div><div class="lk-ov"><span class="lk-ic">${LOCK}</span><b>ここから先は作品宣伝ダッシュボードで</b><p>この作品の理由と内訳は、詳細で毎日見られます。</p><div class="lk-items">${items.map(x=>`<span>${x}</span>`).join('')}</div><button class="btn pri" data-act="ask">詳細について問い合わせる</button></div></div>`;
-}
-const pkc=(k,r,v)=>`<div class="ncard"><div class="k">${k}</div><div class="v num">${r<=10?r+'<small>位</small>':'—'}</div><div class="m">${r<=10?f1(v)+'%':'上位10作品だけ表示'}</div></div>`;
-function pnBest(p){const id=p.t.id,hs=[...Array(p.n)].map((_,i)=>snapC(S.s+p.n-1-i).post.find(x=>x.t.id===id));
-  return`<div class="pnb">${[['満足度','srk'],['口コミで観に来た人','wrk'],['ふだん映画館に来ない人','frk']].map(([l,k])=>{let b=null;hs.forEach((q,i)=>{if(q&&q[k]<=10&&(!b||q[k]<b.r))b={r:q[k],w:i+1}});return`<div class="pnb-r"><span>${l}</span>${b?`<b class="num">${b.r}<small>位</small></b><small>${b.w}週目</small>`:'<span class="pnb-n">—</span>'}</div>`}).join('')}</div>`}
-const fcBox=(k,f)=>`<div class="pn-sec"><div class="ncard fcb"><div class="k">${k}<span class="chip">参考値</span></div><div class="v num">${yen(f.v)}</div><div class="m">見込みの幅 ${fcRg(f)}</div></div><p class="note" style="margin-top:4px">${FCN}</p></div>`;
-function openPanel(id,lk){
-  const t=T[id],j=SN.j,own=isOwn(t),fv=isFav(t),wd=SN.wd,dU=days(t.o,wd),post=dU<=0;
-  let n0=Math.max(0,j-12);while(n0<j-1&&t.aw[n0]==null)n0++;const idx=[...Array(j-n0+1)].map((_,k)=>n0+k);
-  let h=`<div class="pn-hero"><div class="pn-bg">${wideArt(t,520,240)}</div><button class="pn-x" data-act="close" aria-label="閉じる">✕</button><div class="pn-hin"><span class="pn-po">${poster(t)}</span><div><div class="pn-meta"><span>${esc(t.d)}・${esc(t.k)}</span></div><h2>${esc(t.n)}</h2><div class="pn-meta">${mdJ(t.o)}（${WD[t.o.getDay()]}）公開</div><button class="fvt${fv?' on':''}" data-fav="${t.id}" aria-pressed="${fv}">${STAR(fv)}${fv?'気になる作品':'気になる作品に入れる'}</button></div></div></div>`;
-  if(!post){
-    const p=SN.pre.find(x=>x.t.id===id);
-    h+=`<div class="pn-meta"><span class="chip">${wlab(p.W)}</span><span>観たい率は ${p.rk}位／${SN.pre.length}本</span></div>
-      <div class="pn-sec pn-kp"><div class="ncard"><div class="k">認知率</div><div class="v num">${f1(p.aw)}<small>%</small></div><div class="m">${dpx(dd(p.aw,p.paw))}</div></div><div class="ncard"><div class="k">観たい率</div><div class="v num">${f1(p.it)}<small>%</small></div><div class="m">${dpx(dd(p.it,p.pit))}</div></div><div class="ncard"><div class="k">知っている人のうち観たい人</div><div class="v num">${f1(p.cr)}<small>%</small></div><div class="m">${dpx(dd(p.cr,p.pcr))}</div></div></div>${fcBox('初週末の興収の見込み',fcPre(t,p.W))}`;
-    const xl=idx.map((jj,k)=>({i:k,t:md(WKS[jj])})).filter((x,k,a)=>k%3===(a.length-1)%3);
-    h+=`<div class="pn-sec"><div class="sub-h">観たい率の伸び方</div><div id="pnc2" class="ch"></div><div class="sub-h">認知率の伸び方</div><div id="pnc1" class="ch"></div><div class="lg"><span><i style="background:${fv?'#2d5f96':'#2b2f33'}"></i>この作品</span><span><i style="background:#e4e8ec;height:10px"></i>全作品の半数が入る幅</span><span><i style="background:repeating-linear-gradient(90deg,#8f9aa5 0 5px,transparent 5px 9px)"></i>全作品の中央値</span></div><p class="note" style="margin-top:4px">公開日にそろえて、公開何週前にどこまで来ているかを全作品と比べています。</p></div>`;
-    setTimeout(()=>{const c1=$('#pnc1'),c2=$('#pnc2');if(!c1)return;growDraw(c1,bandCfg(t,'aw',190));growDraw(c2,bandCfg(t,'it',190))},30);
-  }else{
-    const p=SN.post.find(x=>x.t.id===id);
-    h+=`<div class="pn-meta"><span class="chip">${wlab(p.n)}</span><span>主な客層：${esc(t.aud)}</span></div>
-      <div class="pn-sec pn-kp"><div class="ncard"><div class="k">満足度</div><div class="ringw">${p.srk<=10?ring(p.sat,fv?'#2d5f96':'#8f9aa5'):''}<div class="v num">${p.srk<=10?p.srk+'<small>位</small>':'—'}</div></div><div class="m">${p.srk<=10?`${f1(p.sat)}%`:'上位10作品だけ表示'}</div></div>${pkc('口コミで観に来た人',p.wrk,p.wom)}${pkc('ふだん映画館に来ない人',p.frk,p.nf)}</div>${fcBox('最終興収の見込み',fcPost(t,p.n))}
-      <div class="pn-sec"><div class="sub-h">公開からの最高順位</div>${pnBest(p)}<p class="note" style="margin-top:4px">鑑賞後アンケートから。公開してから上位10作品に入った週のうち、いちばん高い順位とその週。</p></div>`;
-  }
-  if(GAIE()){const q=ownQ(t);h+=`<div class="pn-msg"><b>社内表示</b>：詳細の契約 ${t.ctr?'あり':'なし'}。配給会社の表示では、その会社の作品にだけ、この下に次の問いと、${t.ctr?'答えが載っている詳細のページへの入口':'詳細のご案内'}が出ます（ほかの会社の作品には出ません）。${q?`<div class="oq-pv">「${q.q}」<small>→ 詳細「${ITN[q.it]}」</small></div>`:''}</div>`}
-  else if(own)h+=`<div class="pn-sec"><div class="sub-h">この週の問い</div>${qBox(t)}</div>`+(t.ctr?`<div class="pn-msg">この作品は作品宣伝ダッシュボードを契約しています。観たい理由・性別×年代ごとの動き・興収の見込みの根拠などは、詳細で毎日見られます。<div class="hint"><a class="btn" href="${esc(v8url(t))}" target="_blank" rel="noopener">詳細を開く</a></div></div>`:lockBox(t,post));
-  else h+=`<div class="pn-msg">理由や内訳などのくわしい中身は、この作品の配給会社だけが見られます。</div>`;
-  const pn=$('#panel');pn.innerHTML=h;pn.scrollTop=0;pn.setAttribute('aria-hidden','false');document.body.classList.add('pn');
-  if(lk)setTimeout(()=>{const lb=pn.querySelector('.lockbox');if(lb)pn.scrollTop=Math.max(0,lb.offsetTop-140)},320);
-}
-function favToggle(id){const t=T[id],x=new Set(favs()),on=!x.has(t.n);if(on)x.add(t.n);else x.delete(t.n);S.fv[FK()]=[...x];FV=null;hideTip();
-  const pn=$('#panel'),re=document.body.classList.contains('pn')&&pn.querySelector('.fvt[data-fav="'+id+'"]'),sc=pn.scrollTop,y=scrollY;
-  render();scrollTo(0,y);if(re){openPanel(id);pn.scrollTop=sc}
-  toast(on?`「${t.n}」を気になる作品に入れました`:`「${t.n}」を気になる作品から外しました`)}
-function closePanel(){document.body.classList.remove('pn','gd');$('#panel').setAttribute('aria-hidden','true');$('#guide').hidden=true}
+/* 12週間の地図 */
+const szOf=x=>x>=3?74:x>=1.6?58:x>=.8?42:33;
+const cellBt=(w,l,tx)=>{const v=w.c[l],k=lvl(v),none=!w.ps.length;if(w.far&&k===0||none)return`<button class="cl na" data-c="${w.i}:${l}">${tx||''}</button>`;
+  return`<button class="cl${k===0?' gap':''}" data-c="${w.i}:${l}" style="${k?`background:${LC[k]};color:${k>2?'#fff':'#3f4a55'}`:''}">${tx||(k===0?'手薄':'')}</button>`};
+const pBt=(o,z)=>`<button class="pb1${isFav(o.p.t)?' fav':''}" data-t="${o.p.t.id}" data-tp="${o.p.t.id}" aria-label="${esc(o.p.t.n)}">${ps(o.p.t,z,z<58)}${o.x>=1.6?`<span class="pc n">${f1(o.p.it)}<small>%</small></span>`:''}</button>`;
+function mapHTML(sheet){const hf=T.some(isFav);
+  return`<section class="map${S.fo&&hf?' dimf':''}"><div class="mh"><h2>${sheet?`この先12週間<small>${leadTx()}</small>`:'公開する作品と、客層ごとの厚み'}</h2>${sheet?'':`<span class="sp"></span>${hf?`<button class="gb${S.fo?' on':''}" data-fo>☆ 気になる作品だけ濃く</button>`:''}`}</div>
+  <div class="sky"><div class="yl">ポスターが大きいほど<br>観たい人が多い<br>（公開までの週数を<br>そろえて比較）</div>${MP.map(w=>`<div class="wkc${w.far?' far':''}">${w.ps.map(o=>pBt(o,Math.round(szOf(o.x)*(sheet?.68:1)))).join('')}</div>`).join('')}
+  <div></div>${MP.map(w=>`<div class="wd"><b>${md(w.d)}</b><small>${w.ps.length?`${w.ps.length}本`:'なし'}・あと${w.i+1}週</small>${w.ps.length?`<div class="tt">${esc(w.ps[0].p.t.n)}</div>`:''}</div>`).join('')}
+  ${LY.map(l=>`<button class="ly" data-ly="${l[0]}">${l[1]}</button>${MP.map(w=>`<div>${cellBt(w,l[0])}</div>`).join('')}`).join('')}</div>
+  <div class="mlist">${MP.map(w=>`<div class="mr"><div class="dt"><b>${md(w.d)}</b><small>あと${w.i+1}週<br>${w.ps.length}本</small></div><div><div class="ps">${w.ps.map(o=>pBt(o,Math.round(szOf(o.x)*.86))).join('')||'<small style="color:var(--sub)">調査した作品なし</small>'}</div>${w.ps.length?`<div style="font-size:11.5px;color:var(--ink2);margin-top:5px;line-height:1.45">${sm(w.ps[0].p.t,20)}${w.ps.length>1?`　ほか${w.ps.length-1}本`:''}</div>`:''}<div class="m6">${LY.map(l=>cellBt(w,l[0],l[2].replace(/^(.)/,'$1\n'))).join('')}</div></div></div>`).join('')}</div>
+  <div class="lg"><span>その客層が観たい作品の厚み</span>${LC.map((c,i)=>`<span><i style="background:${c};${i?'':'border:1.5px dashed #b9a06a'}"></i>${LT[i]}${i?'':'（ふつうの週末の7割未満）'}</span>`).join('')}<span><i style="background:repeating-linear-gradient(135deg,#ece8e0 0 4px,#fff 4px 8px)"></i>判断できない（9週より先は、調査に入っていない作品がある）</span></div></section>`}
+const SP=s=>s.split('。').filter(Boolean).map((x,i,a)=>`<span style="display:inline-block">${x}${i<a.length-1?'。':''}</span>`).join('');
+function leadTx(){const F=facts();return`${wl(F.big.d)}がいちばん厚い。${F.gW?`${wl(F.gW.d)}は${LJ(F.gL)}手薄`:'大きな空きはない'}`}
+function pgNow(){const a=anyRate(),b=MK[SN.wd.getFullYear()-1].share[woy(SN.wd)],d=a-b;
+  return`<div class="lead"><div><h1>${SP(nowTx())}</h1><p>${mdJ(SN.wd)}の調査。これから公開する${SN.pre.length}本と、公開中の${SN.post.length}本</p></div><div class="rt"><button class="kp" data-y><small>観たい作品が1本以上ある人</small><span class="n">${f1(a)}<small>%</small></span><em>去年の同じ週より${d>=0?'+':''}${f1(d)}</em><span class="go">1年の流れを見る</span></button><button class="pb" data-sh>今週の1枚にする</button></div></div>
+  ${nowCards()}
+  <div class="sec2"><h2>この先12週間</h2><span class="ld">${leadTx()}</span></div>${mapHTML()}
+  <div class="sec2"><h2>今週の読みどころ</h2><span>数字から見えること</span></div>${hints()}${favNow()}`}
 
-function openGuide(){
-  const g=$('#guide');
-  g.innerHTML=`<button class="pn-x" data-act="close" aria-label="閉じる">✕</button><h2>数字の見方</h2>
-  <table class="gl">
-   <tr><th>この画面</th><td>作品サマリーダッシュボード＝全作品を週1回。理由や内訳まで見る作品宣伝ダッシュボード＝契約した作品を毎日。</td></tr>
-   <tr><th>認知率</th><td>作品のタイトルを「知っている」と答えた人の割合。</td></tr>
-   <tr><th>観たい率</th><td>「映画館で観たい」と答えた人の割合（すでに観た人は除く）。</td></tr>
-   <tr><th>知っている人のうち<br>観たい人</th><td>観たい率 ÷ 認知率。知った人がどのくらい観たい気持ちになっているか。</td></tr>
-   <tr><th>気になる作品</th><td>自分で選んで集めた作品。どのページでも青い枠で目立たせます。作品のカードやくわしい動きの「☆」で入れたり外したりできます。</td></tr>
-   <tr><th>前週差</th><td>前の週の調査との差（ポイント）。「初」はこの週から調べ始めた作品。</td></tr>
-   <tr><th>観たい作品がある人</th><td>調べた作品のうち、1本以上を「観たい」と答えた人の割合。映画館に来る理由を持っている人の広さ。</td></tr>
-   <tr><th>観たい作品がある人の平均本数</th><td>観たい作品が1本以上ある人が、「観たい」と答えた作品の数の平均。観たい作品がない人は含めないので、上の割合（広さ）とは別に、作品の顔ぶれの厚さ（深さ）を表す。調べた作品が多い週ほど増えやすいので、横に添えた作品の数とあわせて見る。</td></tr>
-      <tr><th>満足度</th><td>鑑賞後アンケートで「とても満足」「満足」と答えた人の割合。上位10作品だけ順位を出します。</td></tr>
-   <tr><th>口コミで観に来た人</th><td>鑑賞後アンケートで、観ようと決めた理由に「口コミ・評判」を選んだ人の割合。上位10作品だけ順位を出します。</td></tr>
-   <tr><th>ふだん映画館に来ない人</th><td>鑑賞後アンケートで、映画館に来るのが年1回以下、または初めてと答えた人の割合。新しいお客さんを映画館に連れてきた作品がわかります。上位10作品だけ順位を出します。</td></tr>
-   <tr><th>主な客層</th><td>鑑賞後アンケートで、いちばん多かった性別×年代（または親子連れ）。</td></tr>
-   <tr><th>興収の見込み</th><td>公開前の作品は初週末（3日間）、公開後の作品は最終の興収の見込み。横の幅は、見込みが外れうる範囲の目安です。${FCN}</td></tr>
-  </table>
-  <h3>調査について</h3>
-  <table class="gl">
-   <tr><th>公開前の調査</th><td>鑑賞意向調査。毎週土・日に、過去1年に映画館で1本以上観た人 約3,300人に聞いています（性別×年代で人数を割り付け）。対象は公開12週前（小さな公開は8週前）から公開までの作品。</td></tr>
-   <tr><th>鑑賞後アンケート</th><td>参加している映画館で観た人に、観た直後に聞いています。</td></tr>
-   <tr><th>この週</th><td>公開前 ${SN.pre.length}本・公開後 ${SN.post.length}本を調べています。公開前の調査の回答 ${(3250+(hash('n'+SN.j)%140)).toLocaleString()}人、鑑賞後アンケート ${(9800+(hash('c'+SN.j)%3600)).toLocaleString()}件。</td></tr>
-   <tr><th>更新</th><td>週1回（月曜）。作品ごとに毎日の動きを見るときは作品宣伝ダッシュボードを使います。</td></tr>
-  </table>
-  <h3>この画面で見られないもの</h3>
-  <p class="note" style="margin-top:0">作品ごとの観たい理由・観ない理由、性別×年代などの内訳、どこで知ったか、施策ごとの反応、興収の見込みの根拠（初動比率など）は、その作品の配給会社が作品宣伝ダッシュボードで見られます。ほかの会社の作品のくわしい中身は、どの画面でも見られません。</p>`;
-  g.hidden=false;document.body.classList.add('gd');
-}
+/* 気になる作品（今週の下段） */
+const qBox=t=>{const q=ownQ(t);if(!q)return'';return`<div class="q"><i aria-hidden="true">?</i><div><b>${q.q}</b><small>${q.f}</small>${t.ctr?`<a class="gb" href="${esc(v8url(t,q.it))}" target="_blank" rel="noopener">作品宣伝ダッシュボードで「${ITN[q.it]}」を見る</a>`:'<button class="gb" data-ask>作品宣伝ダッシュボードの案内を受け取る</button>'}</div></div>`};
+const FK1=(l,v)=>`<span><span class="k">${l}</span><br>${v}</span>`;
+function favNow(){const a=SN.pre.filter(p=>isFav(p.t)).sort((x,y)=>x.t.o-y.t.o||y.it-x.it),b=SN.post.filter(x=>isFav(x.t)).sort((x,y)=>y.t.o-x.t.o),n=a.length+b.length;
+  const hd=(s)=>`<div class="sec2"><h2>気になる作品の今週</h2><span>${s}</span></div>`;
+  if(!n)return hd('')+`<div class="emp"><span>☆を付けた作品の今週の動きが、ここに並ぶ</span><button class="gb" data-pg="all">全作品から選ぶ</button></div>`;
+  const pv=hasPrev()?new Map(snapC(S.s+1).pre.map(p=>[p.t.id,p.rk])):new Map();
+  const cp=p=>{const t=p.t,w=MP.find(q=>+q.d===+wkOf(t.o)),m=w?w.ps.map(o=>o.p.t).filter(x=>x!==t).map(x=>({x,v:both(t,x)})).sort((x,y)=>y.v-x.v)[0]:null;
+    return`<div class="fvc"><button class="fvh" data-t="${t.id}">${ps(t,0,1)}<span><b class="t">${esc(t.n)}</b><small class="s">${md(t.o)}公開・あと${days(t.o,SN.wd)}日</small><span class="fvk">${FK1('観たい率',P1(p.it)+DL(dd(p.it,p.pit)))}${FK1('全作品の中で',`<span class="n">${p.rk}<small>位／${SN.pre.length}本</small></span>${mvTag(pv.get(t.id),p.rk)}`)}${FK1('認知率',P1(p.aw)+DL(dd(p.aw,p.paw)))}</span></span></button>${m?`<button class="mtx" data-pr="${t.id}">同じ週末の公開は、ほかに${w.ps.length-1}本。この作品を観たい人の${Math.round(m.v)}%が「${sm(m.x,16)}」も観たい</button>`:'<span class="mtx">同じ週末に公開するほかの作品はない</span>'}${isOwn(t)?qBox(t):''}</div>`};
+  const cq=x=>{const t=x.t,f=fcPost(t,x.n);return`<div class="fvc"><button class="fvh" data-t="${t.id}">${ps(t,0,1)}<span><b class="t">${esc(t.n)}</b><small class="s">${md(t.o)}公開・${wlab(x.n)}・主な客層は${esc(t.aud)}</small><span class="fvk">${FK1('満足度',RK(x.srk))}${FK1('口コミで観に来た人',RK(x.wrk))}${FK1('最終興収の見込み（参考値）',`<span class="n">${yen(f.v)}</span>`)}</span></span></button>${isOwn(t)?qBox(t):''}</div>`};
+  const all=[...a.map(p=>[p,1]),...b.map(p=>[p,0])],sh=all.slice(0,6);
+  return hd(`${n}本。全作品の中での位置${DISTS.includes(S.acct)?'と、今週の数字から見つけた問い':''}`)+`<div class="fvg">${sh.map(([p,k])=>k?cp(p):cq(p)).join('')}</div>${n>6?`<button class="gb" data-fall style="margin-top:14px">ほか${n-6}本も全作品で見る</button>`:''}`}
+
+/* 客層 */
+function pgLy(){const l=S.ly,pre=SN.pre.map(p=>({p,v:p.it*p.t.m[l]})).sort((a,b)=>b.v-a.v),post=SN.post.map(x=>{const tot=LY.reduce((s,k)=>s+x.t.m[k[0]],0);return{x,v:x.t.m[l]/tot*100}}).sort((a,b)=>b.v-a.v);
+  const any=k=>clamp(anyRate()*(.72+.09*SN.pre.reduce((s,p)=>s+str(p)*p.t.m[k],0)/SN.pre.length*2.2),18,70);
+  const g=MP.filter(w=>!w.far&&w.ps.length&&w.c[l]<GP),tk=MP.slice().sort((a,b)=>b.c[l]-a.c[l])[0];
+  return`<div class="lead"><div><h1>${SP(`${LN[l]}が今いちばん観たいのは「${sm(pre[0].p.t,20)}」${g.length?`。${g.slice(0,2).map(w=>md(w.d)).join('と')}の週末は手薄`:''}`)}</h1><p>客層を選ぶと、これから観たい作品・いま観に来ている作品・手薄な週末がわかる</p></div></div>
+  <div class="lys">${LY.map(k=>`<button class="lyb${k[0]===l?' on':''}" data-ly="${k[0]}"><b>${k[1]}</b><small>観たい作品がある人</small><span class="n">${f1(any(k[0]))}<small style="display:inline">%</small></span></button>`).join('')}</div>
+  <div class="two"><section class="box"><h2>これから観たい作品</h2><p class="d">この客層の観たい率が高い順。下の数字は、全体の観たい率と比べた倍率</p><div class="tops">${pre.slice(0,5).map(o=>`<button class="tp" data-t="${o.p.t.id}">${ps(o.p.t)}<span class="nm">${esc(o.p.t.n)}</span>${P1(o.v)}<small class="k">全体の${f1(o.p.t.m[l])}倍・${md(o.p.t.o)}公開</small></button>`).join('')}</div></section>
+  <section class="box"><h2>いま観に来ている作品</h2><p class="d">公開中の作品のうち、観客に占めるこの客層の割合が高い順</p>${post.slice(0,4).map(o=>`<button class="li" data-t="${o.x.t.id}">${ps(o.x.t,0,1)}<span><b>${esc(o.x.t.n)}</b><small>公開${o.x.n}週目${o.x.srk<=10?`・満足度${o.x.srk}位`:''}</small></span><span class="r">${P1(o.v)}<span class="bar"><i style="width:${Math.min(100,o.v*2)}%"></i></span></span></button>`).join('')}</section></div>
+  <section class="box" style="margin-top:22px"><h2>${LN[l]}から見た12週間</h2><p class="d">この客層が観たい作品を、公開する週末ごとに2本まで。いちばん厚いのは${wl(tk.d)}</p><div class="wks">${MP.map(w=>{const a=w.ps.map(o=>({o,v:o.x*o.p.t.m[l]})).filter(o=>o.v>=.75).sort((a,b)=>b.v-a.v).slice(0,2);return`<div class="c"><div class="pp">${a.map(o=>`<button data-t="${o.o.p.t.id}" data-tp="${o.o.p.t.id}" aria-label="${esc(o.o.p.t.n)}">${ps(o.o.p.t,0,1)}</button>`).join('')}</div>${cellBt(w,l)}<b>${md(w.d)}</b></div>`}).join('')}</div></section>`}
+
+/* 組み合わせ */
+function pgPr(){const L=live();let t=L.find(x=>x.id===S.bt);if(!t){const f=facts();t=f.tr?f.tr.b:SN.pre[0].t}S.bt=t.id;
+  const o=+wkOf(t.o),isP=t.o>SN.wd,R=L.filter(x=>x!==t).map(x=>({x,dw:Math.round((+wkOf(x.o)-o)/6048e5),l:lift(t,x)}));
+  const c1=isP?R.filter(r=>r.dw<=-1&&r.dw>=-9).sort((a,b)=>b.l-a.l).slice(0,5):[],c2=R.filter(r=>Math.abs(r.dw)<=(isP?0:2)&&(isP||r.x.o<=SN.wd)).map(r=>({...r,v:both(t,r.x)})).sort((a,b)=>b.v-a.v).slice(0,5),c3=R.filter(r=>r.dw>=1&&r.x.o>SN.wd).sort((a,b)=>b.l-a.l).slice(0,5);
+  const mx=80,row=(r,v,bs)=>`<button class="pl" data-bt="${r.x.id}" title="この作品を中心に見る">${ps(r.x,0,1)}<span><b>${esc(r.x.n)}</b><small>${r.x.o>SN.wd?md(r.x.o)+'公開':'公開中'}・${esc(r.x.d)}</small><span class="rw">${P1(v)}<span class="x2">ふつうの${f1(v/bs)}倍</span></span><span class="bar" style="display:block"><i style="width:${v/mx*100}%"></i><u style="left:${Math.min(99,bs/mx*100)}%"></u></span></span></button>`;
+  const col=(h,d,rows)=>`<section class="box"><h2>${h}</h2><p class="d">${d}</p>${rows||'<p class="nt" style="padding-bottom:12px">あてはまる作品がない</p>'}</section>`;
+  const top=c1[0]||c3[0],G=[['これから公開',SN.pre.slice().sort((a,b)=>a.t.o-b.t.o)],['公開中',SN.post.slice().sort((a,b)=>b.t.o-a.t.o)]];
+  return`<div class="lead"><div><h1>${isP&&c1[0]?`「${sm(c1[0].x,18)}」を観たい人には、「${sm(t,18)}」も観たい人が多い`:c3[0]?`「${sm(t,18)}」を観たい人には、「${sm(c3[0].x,18)}」も観たい人が多い`:'観たい人の重なり'}</h1><p>観たい人がどの作品と重なっているかを、公開の順に並べる</p></div></div>
+  <div class="pair"><div class="base"><select class="pick" id="pick" aria-label="作品を選ぶ">${G.map(g=>`<optgroup label="${g[0]}">${g[1].map(p=>`<option value="${p.t.id}"${p.t===t?' selected':''}>${md(p.t.o)}　${esc(p.t.n)}</option>`).join('')}</optgroup>`).join('')}</select>${ps(t)}<h2>${esc(t.n)}</h2><p>${esc(t.d)}・${mdJ(t.o)}${isP?'公開':'公開（公開中）'}</p><button class="gb" data-t="${t.id}">この作品の数字を見る</button></div>
+  <div><div class="pcs">${isP?col('先に公開する作品','その作品を観たい人のうち、この作品も観たい人の割合',c1.map(r=>row(r,both(r.x,t),baseOf(t))).join('')):''}
+  ${col(isP?'同じ週末に公開する作品':'公開日が近い作品',`${isP?'':'公開日が前後2週。'}この作品を観たい人のうち、その作品も観たい人の割合`,c2.map(r=>row(r,r.v,baseOf(r.x))).join(''))}
+  ${col(isP?'あとに公開する作品':'これから公開する作品','この作品を観たい人のうち、その作品も観たい人の割合',c3.map(r=>row(r,both(t,r.x),baseOf(r.x))).join(''))}</div>
+  <p class="nt">黒い縦線は「観たい作品が1本以上ある人」全体での割合で、これより右なら、重なりがふつうより大きい。4週分の回答を合わせ、観たい人が100人以上いる作品だけを出している。並びは観たい人の重なりだけで決まり、配給会社の名前は使わない。</p></div></div>`}
+
+/* 全作品 */
+const s6=(t,l)=>`<span class="st6">${LY.map(k=>{const v=t.m[k[0]];return`<i title="${k[1]} 全体の${f1(v)}倍" style="background:${ramp((v-.4)/1.7)}"></i>`}).join('')}</span>`;
+const TH6='<th><span class="st6h" style="margin-bottom:2px"><span style="grid-column:span 3">女性</span><span style="grid-column:span 3">男性</span></span><span class="st6h"><span>若</span><span>中</span><span>上</span><span>若</span><span>中</span><span>上</span></span></th>';
+const SB=t=>`<button class="star${isFav(t)?' on':''}" data-fv="${t.id}" aria-label="気になる作品">${`<svg viewBox="0 0 24 24" width="17" height="17"><path d="m12 3.6 2.55 5.2 5.75.84-4.16 4.05.98 5.72L12 16.72l-5.12 2.69.98-5.72L3.7 9.64l5.75-.84z" fill="${isFav(t)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.9"/></svg>`}</button>`;
+const RK=k=>k<=10?`<span class="n">${k}<small>位</small></span>`:'<span style="color:var(--weak)">—</span>';
+const TN=(t,s)=>`<td><div class="tn">${ps(t,0,1)}<div><b>${esc(t.n)}</b><small>${s}</small></div></div></td>`;
+const SG=(k,cur,o)=>`<div class="sg">${o.map(a=>`<button class="${a[0]===cur?'on':''}" data-${k}="${a[0]}">${a[1]}</button>`).join('')}</div>`;
+const SL=(id,cur,o,lb)=>`<select class="hs${cur!=='all'&&id!=='so'&&id!=='sp'?' on':''}" id="${id}" aria-label="${lb}">${o.map(a=>`<option value="${esc(a[0])}"${a[0]===cur?' selected':''}>${esc(a[1])}</option>`).join('')}</select>`;
+const FL=p=>(!S.fo||isFav(p.t))&&(S.fk==='all'||p.t.k===S.fk)&&(S.fz==='all'||p.t.sz===S.fz)&&(S.fd==='all'||p.t.d===S.fd);
+const SK={it:p=>p.it,up:p=>p.pit==null?-99:p.it-p.pit,aw:p=>p.aw},PK={sat:'srk',wom:'wrk',nf:'frk'};
+function preTb(){const key=SK[S.so],ord=sn=>new Map(sn.pre.slice().sort((a,b)=>key(b)-key(a)).map((p,i)=>[p.t.id,i+1])),rk=key&&ord(SN),pv=key&&S.so!=='up'&&hasPrev()?ord(snapC(S.s+1)):null,L=SN.pre.filter(FL);let rows='';
+  const r=p=>{const f=fcPre(p.t,p.W),no=rk?`<span class="rkn n">${rk.get(p.t.id)}</span>`:'';return`<tr class="t" data-t="${p.t.id}"><td><div class="tn">${no}${ps(p.t,0,1)}<div><b>${esc(p.t.n)}</b><small>${esc(p.t.d)}・${md(p.t.o)}（${WD[p.t.o.getDay()]}）・${SZN[p.t.sz]}</small>${pv?mvTag(pv.get(p.t.id),rk.get(p.t.id)):''}</div></div></td><td class="r" data-l="観たい率">${P1(p.it)}${DL(dd(p.it,p.pit))}</td><td class="r" data-l="認知率">${P1(p.aw)}${DL(dd(p.aw,p.paw))}</td><td class="r" data-l="知っている人のうち">${p.cr==null?'—':P1(p.cr)}</td><td data-l="客層（左から女性3・男性3）" class="w2">${s6(p.t)}</td><td class="r" data-l="初週末の見込み"><span class="n">${yen(f.v)}</span><br><small style="color:var(--sub)">${fcRg(f)}</small></td><td class="sv">${SB(p.t)}</td></tr>`};
+  if(!key)MP.forEach(w=>{const a=L.filter(p=>+wkOf(p.t.o)===+w.d).sort((a,b)=>b.it-a.it);if(a.length)rows+=`<tr class="g"><td colspan="7">${wl(w.d)}　あと${w.i+1}週・${a.length}本</td></tr>`+a.map(r).join('')});
+  else rows=L.slice().sort((a,b)=>key(b)-key(a)).map(r).join('');
+  return rows?`<table class="ltb"><thead><tr><th>作品</th><th class="r">観たい率</th><th class="r">認知率</th><th class="r">知っている人の<br>うち観たい人</th>${TH6}<th class="r">初週末の興収の<br>見込み（参考値）</th><th></th></tr></thead><tbody>${rows}</tbody></table>`:'<p class="nt" style="margin:0">条件に合う作品がない</p>'}
+function postTb(){const L=SN.post.filter(FL),k=PK[S.sp],nd=(a,b)=>b.t.o-a.t.o;
+  const r=x=>{const f=fcPost(x.t,x.n);return`<tr class="t" data-t="${x.t.id}">${TN(x.t,`${esc(x.t.d)}・${md(x.t.o)}公開・${x.n}週目`)}<td data-l="主な客層">${esc(x.t.aud)}</td><td data-l="客層（左から女性3・男性3）" class="w2">${s6(x.t)}</td><td class="r" data-l="満足度">${RK(x.srk)}</td><td class="r" data-l="口コミで観に来た人">${RK(x.wrk)}</td><td class="r" data-l="ふだん来ない人">${RK(x.frk)}</td><td class="r w2" data-l="最終興収の見込み"><span class="n">${yen(f.v)}</span><br><small style="color:var(--sub)">${fcRg(f)}</small></td><td class="sv">${SB(x.t)}</td></tr>`};let rows='';
+  if(S.sp==='aud'){const G={};L.forEach(x=>(G[x.t.aud]=G[x.t.aud]||[]).push(x));Object.keys(G).sort((a,b)=>G[b].length-G[a].length||a.localeCompare(b,'ja')).forEach(a=>rows+=`<tr class="g"><td colspan="8">${esc(a)}　${G[a].length}本</td></tr>`+G[a].sort((x,y)=>x.srk-y.srk).map(r).join(''))}
+  else rows=L.slice().sort((a,b)=>k?((a[k]<=10||b[k]<=10)?a[k]-b[k]:nd(a,b)):nd(a,b)).map(r).join('');
+  return rows?`<table class="ltb"><thead><tr><th>作品</th><th>主な客層</th>${TH6}<th class="r">満足度</th><th class="r">口コミで<br>観に来た人</th><th class="r">ふだん映画館に<br>来ない人</th><th class="r">最終興収の<br>見込み（参考値）</th><th></th></tr></thead><tbody>${rows}</tbody></table>`:'<p class="nt" style="margin:0">条件に合う作品がない</p>'}
+/* 並べて比べる */
+function cmpView(){const met=['aw','cr'].includes(S.cm)?S.cm:'it';S.cm=met;const c=cmpPreCfg(met),pm=PM(),A=cmpGet('q').slice().sort((a,b)=>a[1]-b[1]).map(x=>({p:pm.get(x[0]),s:x[1]})).filter(x=>x.p),mx=Math.max(1,...A.flatMap(x=>LY.map(l=>x.p.it*x.p.t.m[l[0]])));
+  const row=(l,f)=>`<tr><td>${l}</td>${A.map(f).join('')}</tr>`,td=h=>`<td>${h}</td>`;
+  const tb=A.length?`<section class="box tw" style="margin-top:18px"><h2>選んだ作品を同じ物差しで並べる</h2><p class="d">客層の色は、選んだ作品の中で濃いほど観たい率が高い</p><table class="ct"><thead><tr><th></th>${A.map(x=>`<th><button class="hd2" data-t="${x.p.t.id}" style="--c:${CMPC[x.s]}">${ps(x.p.t,0,1)}<b>${sm(x.p.t,22)}</b><i></i></button></th>`).join('')}</tr></thead><tbody>
+    ${row('公開日',x=>td(`<span class="n">${md(x.p.t.o)}</span>`))}${row('観たい率',x=>td(P1(x.p.it)+DL(dd(x.p.it,x.p.pit))))}${row('認知率',x=>td(P1(x.p.aw)+DL(dd(x.p.aw,x.p.paw))))}${row('知っている人のうち観たい人',x=>td(x.p.cr==null?'—':P1(x.p.cr)))}${row('初週末の興収の見込み（参考値）',x=>{const f=fcPre(x.p.t,x.p.W);return td(`<span class="n">${yen(f.v)}</span><br><small style="color:var(--sub)">${fcRg(f)}</small>`)})}
+    <tr class="g"><td colspan="${A.length+1}">客層ごとの観たい率</td></tr>${LY.map(l=>row(l[1],x=>{const v=x.p.it*x.p.t.m[l[0]],r=v/mx;return`<td><div class="hc n" style="background:${ramp(r)};color:${r>.55?'#fff':'#2b2f33'}">${f1(v)}<small>%</small></div></td>`})).join('')}
+    ${A.length>1?`<tr class="g"><td colspan="${A.length+1}">上の作品を観たい人のうち、次の作品も観たい人</td></tr>${A.map(y=>row(sm(y.p.t,18),x=>x===y?'<td style="color:var(--weak)">—</td>':td(`<span class="n">${Math.round(both(x.p.t,y.p.t))}<small>%</small></span>`))).join('')}`:''}</tbody></table></section>`:'';
+  return`<section class="box"><div class="flt" style="margin-bottom:6px">${SG('cm',met,[['it','観たい率'],['aw','認知率'],['cr','知っている人のうち観たい人']])}<span class="nt" style="margin:0">灰色の帯は、公開まで同じ週数だった全作品の半数が入る幅。点線は中央値${favs().size?'。青い枠は気になる作品':''}</span></div>${chart(cmpDraw,c,'cmpch')}<p class="nt">帯より上の作品は、同じ時期の作品より${{it:'観たい人が多い',aw:'知られている',cr:'知った人が観たい気持ちになっている'}[met]}。ポスターか下の一覧を押すと、これまでの線が出る（4本まで）。${met==='cr'?`認知率が${CRMIN}%未満の作品は、知っている人が少なく数字がぶれるため出していない。`:''}</p></section>${tb}<section class="box" style="margin-top:18px">${cmpList(c,'q')}</section>`}
+/* 配給会社ごと（社内） */
+function distTb(){const rows=DISTS.map(d=>{const a=SN.pre.filter(p=>p.t.d===d),b=SN.post.filter(p=>p.t.d===d),ts=[...a,...b].map(p=>p.t);return{d,a,b,ts,c:ts.filter(t=>t.ctr).length,top:a.filter(p=>p.rk<=10).length}}).filter(r=>r.ts.length),N=(v,s)=>v?`<span class="n">${v}<small>${s}</small></span>`:'—';
+  return`<section class="box tw"><table><thead><tr><th>配給会社</th><th>調べている作品</th><th class="r">これから公開</th><th class="r">公開中</th><th class="r">観たい率の<br>上位10</th><th class="r">作品宣伝<br>ダッシュボードの契約</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.d)}</b></td><td><div class="dths">${r.ts.slice(0,7).map(t=>`<button class="${t.ctr?'c':''}" data-t="${t.id}" title="${esc(t.n)}">${ps(t,0,1)}</button>`).join('')}${r.ts.length>7?`<small style="align-self:center;color:var(--sub)">ほか${r.ts.length-7}本</small>`:''}</div></td><td class="r">${N(r.a.length,'本')}</td><td class="r">${N(r.b.length,'本')}</td><td class="r">${N(r.top,'本')}</td><td class="r">${N(r.c,`／${r.ts.length}本`)}</td><td><button class="gb" data-acct="${esc(r.d)}">この会社の表示</button></td></tr>`).join('')}</tbody></table></section><p class="foot">「この会社の表示」を押すと、その会社が見る画面に切り替わる。ポスターの緑の枠は、作品宣伝ダッシュボードを契約している作品。</p>`}
+function pgAll(){const lv=S.lv==='dist'&&!GAIE()?'pre':S.lv,pr=lv==='pre',cv=pr&&S.vw==='cmp';
+  const tabs=[['pre','これから公開',SN.pre.length],['post','公開中',SN.post.length],...(GAIE()?[['dist','配給会社ごと','']]:[])];
+  const top=`<div class="lead" style="align-items:center"><div><h1>全作品</h1><p>同じ調査・同じ数字で、公開12週前から公開8週目まで</p></div></div><div class="flt"><div class="tg2">${tabs.map(a=>`<button class="${lv===a[0]?'on':''}" data-lv="${a[0]}">${a[1]} <span class="n">${a[2]}</span></button>`).join('')}</div>${pr?SG('vw',cv?'cmp':'list',[['list','一覧'],['cmp','並べて比べる']]):''}</div>`;
+  if(lv==='dist')return top+distTb();if(cv)return top+cmpView();
+  const f=`<div class="flt fs">${pr?SL('so',S.so,[['d','公開日ごと'],['it','観たい率の順'],['up','伸びの順'],['aw','認知率の順']],'並び順'):SL('sp',S.sp,[['sat','満足度の順'],['wom','口コミの順'],['nf','ふだん来ない人の順'],['date','公開日の新しい順'],['aud','主な客層ごと']],'並び順')}${SL('fk',S.fk,[['all','区分：すべて'],...KINDS.map(k=>[k,k])],'区分')}${SL('fz',S.fz,[['all','公開規模：すべて'],...Object.entries(SZN)],'公開規模')}${SL('fd',S.fd,[['all','配給：すべて'],...DISTS.map(d=>[d,d])],'配給')}<button class="gb${S.fo?' on':''}" data-fo>☆ 気になる作品だけ</button></div>`;
+  return top+f+`<section class="box tw">${pr?preTb():postTb()}</section><p class="foot">${FCN}客層の色は、全体の観たい率（公開中は観客）と比べて濃いほど多い。${pr?'公開規模は、配給会社が公表している公開館数の予定。':'満足度・口コミ・ふだん来ない人は、上位10本だけ順位を出す。'}</p>`}
+
+/* 右のパネル */
+function openPn(h){$('#pn').innerHTML=h;$('#pn').classList.add('on');$('#ov').classList.add('on');$('#pn').scrollTop=0;mountCharts()}
+let PC=0;
+function closePn(){$('#pn').classList.remove('on');$('#ov').classList.remove('on')}
+const lb6=(v,ref,suf)=>{const mx=Math.max(...v,ref)*1.05;return`<div class="lb6">${LY.map((l,i)=>`<span>${l[1]}</span><span class="bar"><i style="width:${v[i]/mx*100}%"></i><u style="left:${ref/mx*100}%"></u></span><span class="n">${f1(v[i])}<small>%</small></span>`).join('')}</div>`};
+function pnT(id){const t=T[id],p=SN.pre.find(x=>x.t===t),x=SN.post.find(y=>y.t===t);CH.length=PC;let b='';
+  const pr=live().filter(o=>o!==t).map(o=>({o,l:lift(t,o)})).sort((a,b)=>b.l-a.l).slice(0,3);
+  if(p){const f=fcPre(t,p.W),sw=MP.find(w=>+w.d===+wkOf(t.o));
+    b=`<h3>全作品の中の位置</h3><div class="k3"><div><small>観たい率（${p.rk}位／${SN.pre.length}本）</small>${P1(p.it)}${DL(dd(p.it,p.pit))}</div><div><small>認知率</small>${P1(p.aw)}${DL(dd(p.aw,p.paw))}</div><div><small>初週末の興収の見込み（参考値）</small><span class="n">${yen(f.v)}</span></div></div>
+    <h3>だれが観たいと思っているか</h3>${lb6(LY.map(l=>p.it*t.m[l[0]]),p.it)}<p class="nt">黒い縦線は、この作品の全体の観たい率。</p>
+    <h3>観たい率の伸び方</h3>${bandChart(t,'it',210)}
+    ${sw&&sw.ps.length>1?`<h3>同じ週末に公開する作品</h3><div style="display:flex;gap:10px;flex-wrap:wrap">${sw.ps.filter(o=>o.p.t!==t).map(o=>`<button data-t="${o.p.t.id}" style="width:64px" title="${esc(o.p.t.n)}">${ps(o.p.t)}<small class="n" style="font-size:12px">${f1(o.p.it)}%</small></button>`).join('')}</div><button class="gb" data-cj="${t.id}" style="margin-top:8px">並べて比べる</button>`:''}`}
+  else if(x){const f=fcPost(t,x.n),tot=LY.reduce((s,k)=>s+t.m[k[0]],0);
+    b=`<h3>全作品の中の位置</h3><div class="k3"><div><small>満足度</small>${RK(x.srk)}</div><div><small>口コミで観に来た人</small>${RK(x.wrk)}</div><div><small>最終興収の見込み（参考値）</small><span class="n">${yen(f.v)}</span></div></div><h3>だれが観に来ているか</h3>${lb6(LY.map(l=>t.m[l[0]]/tot*100),100/6)}<p class="nt">黒い縦線は、6つの客層が同じ割合だったときの目安。</p><h3>公開からの最高順位</h3>${pnBest(x)}`}
+  b+=`<h3>観たい人が重なる作品</h3>${pr.map(r=>`<button class="li" data-t="${r.o.id}" style="grid-template-columns:36px minmax(0,1fr) 108px">${ps(r.o,36,1)}<span><b>${esc(r.o.n)}</b><small>${r.o.o>SN.wd?md(r.o.o)+'公開':'公開中'}</small></span><span class="r"><span class="x2">ふつうの${f1(r.l)}倍</span></span></button>`).join('')}<button class="gb" data-pr="${t.id}" style="margin-top:8px">組み合わせで見る</button>`;
+  if(GAIE()){const q=ownQ(t);b+=`<div class="int"><b>社内表示</b>　作品宣伝ダッシュボードの契約：${t.ctr?'あり':'なし'}${q?`<br>この配給会社の画面に出る問い：「${q.q}」`:''}</div>`}
+  else if(isOwn(t))b+=`<h3>今週の問い</h3>${qBox(t)}<div class="door"><b>この先は作品宣伝ダッシュボード</b><ul>${(p?['なぜ観たいのか、なぜ迷っているのか','どの施策で伸びたのか','目標の興収に届くか、次に何をするか']:['何が決め手で観に来たのか','どの施策が来場につながったのか','目標の興収に届くか、次に何をするか']).map(q=>`<li>${q}</li>`).join('')}</ul>${t.ctr?`<a class="gb" href="${esc(v8url(t))}" target="_blank" rel="noopener">作品宣伝ダッシュボードを開く</a>`:'<button class="gb" data-ask>案内を受け取る</button>'}</div>`;
+  openPn(`<div class="ph"><div class="bg">${wideArt(t,520,200)}</div><button class="cls" data-x aria-label="閉じる">✕</button>${ps(t)}<div><p>${esc(t.d)}・${t.k}</p><h2>${esc(t.n)}</h2><p>${ymdJ(t.o)}公開</p><button class="gb${isFav(t)?' on':''}" data-fv="${t.id}" data-keep="1" style="margin-top:8px">${isFav(t)?'★ 気になる作品':'☆ 気になる作品に入れる'}</button></div></div><div class="pbd">${b}</div>`)}
+function pnBest(p){const hs=[...Array(p.n)].map((_,i)=>snapC(S.s+p.n-1-i).post.find(x=>x.t===p.t));
+  return`<div class="pnb">${[['満足度','srk'],['口コミで観に来た人','wrk'],['ふだん来ない人','frk']].map(([l,k])=>{let b=null;hs.forEach((q,i)=>{if(q&&q[k]<=10&&(!b||q[k]<b.r))b={r:q[k],w:i+1}});return`<div>${l}${b?`<span class="n">${b.r}<small>位</small></span>${b.w}週目`:'<span class="n">—</span>'}</div>`}).join('')}</div><p class="nt">上位10作品に入った週のうち、いちばん高い順位とその週。</p>`}
+const PH=(h,s)=>`<div style="display:flex;align-items:flex-start;gap:12px"><div><h2 style="font-size:20px">${h}</h2><p class="nt" style="margin-top:2px">${s}</p></div><button data-x aria-label="閉じる" style="margin-left:auto;font-size:18px;padding:4px 10px">✕</button></div>`;
+/* 1年の流れ */
+function pnY(){CH.length=PC;const w=woy(SN.wd),mk=MK[YR],ml=MK[YR-1],df=mk.share[w]-ml.share[w];
+  const bl=(k,t,tf)=>{const rows=[{n:(YR-1)+'年',y:YR-1,data:ml[k]},{n:YR+'年',y:YR,data:mk[k].map((v,i)=>i<=w?v:null)}],al=rows.flatMap(r=>r.data).filter(v=>v!=null),lo=Math.min(...al),hi=Math.max(...al);
+    return`<h3>${t}</h3>${chart(heatDraw,{rows,lo,hi,tf,nm:t,mark:{r:1,i:w}})}<div class="hm-foot"><span class="hlg"><span class="n">${tf(lo)}</span><i style="background:linear-gradient(90deg,${RAMP.join(',')})"></i><span class="n">${tf(hi)}</span></span><span>この週 <b class="n" style="color:var(--ink)">${tf(mk[k][w])}</b>・去年の同じ週 <span class="n">${tf(ml[k][w])}</span></span></div>`};
+  openPn(`<div class="pbd">${PH('映画館全体の1年の流れ',`観たい作品が1本以上ある人は、去年の同じ週より${df>=0?'+':''}${f1(df)}ポイント`)}${bl('share','観たい作品が1本以上ある人',v=>f1(v)+'%')}<p class="nt">映画館に来る理由を持っている人の広さ。</p>${bl('per','観たい作品がある人の平均本数',v=>(Math.round(v*100)/100).toFixed(2)+'本')}<p class="nt">作品の顔ぶれの厚さ。調べた作品が多い週ほど増えやすい（この週は${SN.pre.length}本）。</p><p class="nt">1マスが1週。色が濃いほど高く、黒い枠がこの週。</p></div>`)}
+/* 数字の見方 */
+function pnG(){CH.length=PC;const G=a=>`<table class="gl"><tbody>${a.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</tbody></table>`;
+  openPn(`<div class="pbd">${PH('数字の見方','全作品を、週1回・同じ調査で見る画面')}
+  <h3>作品と作品のあいだを見る数字</h3>${G([['客層ごとの厚み','その客層の観たい率を「公開まで同じ週数の全作品の中央値」で割り、同じ週末の作品を足したもの。公開が先の作品ほど数字が低く出る分をそろえている。'],['手薄','厚みが、ふつうの週末の7割に届かないところ。週末と客層にだけ使い、作品の良し悪しは表さない。'],['判断できない','9週より先の週末は、まだ調査に入っていない作品があるため、手薄かどうかを言わない。'],['観たい人の重なり','ある作品を観たい人のうち、もう1本も観たい人の割合。4週分の回答を合わせ、観たい人が100人以上の作品だけを出す。'],['ふつうの○倍','「観たい作品が1本以上ある人」全体での割合と比べた倍率。1倍より大きいほど、観たい人が重なっている。']])}
+  <h3>作品ごとの数字</h3>${G([['認知率','作品のタイトルを「知っている」と答えた人の割合。'],['観たい率','「映画館で観たい」と答えた人の割合（すでに観た人は除く）。'],['知っている人のうち観たい人','観たい率 ÷ 認知率。知った人がどのくらい観たい気持ちになっているか。'],['数字の横の＋−','前の週の調査との差（ポイント）。'],['満足度','鑑賞後アンケートで「とても満足」「満足」と答えた人の割合。上位10作品だけ順位を出す。'],['口コミで観に来た人','観ようと決めた理由に「口コミ・評判」を選んだ人の割合。上位10作品だけ順位を出す。'],['ふだん映画館に来ない人','映画館に来るのが年1回以下、または初めてと答えた人の割合。上位10作品だけ順位を出す。'],['興収の見込み',`公開前の作品は初週末（3日間）、公開中の作品は最終の興収の見込み。幅は、見込みが外れうる範囲の目安。${FCN}`]])}
+  <h3>調査について</h3>${G([['公開前の調査','毎週土・日に、過去1年に映画館で1本以上観た人 約3,300人に聞く（性別×年代で人数を割り付け）。対象は公開12週前（小さな公開は8週前）から公開までの作品。'],['鑑賞後アンケート','参加している映画館で観た人に、観た直後に聞く。'],['更新','週1回（月曜）。1つの作品の理由・施策・毎日の動きは、作品宣伝ダッシュボードで見る。']])}</div>`)}
+function pnC(i,l){const w=MP[i],k=lvl(w.c[l]);CH.length=PC;
+  const a=w.ps.map(o=>({o,v:o.p.it*o.p.t.m[l]})).sort((x,y)=>y.v-x.v),h=SN.post.map(x=>({x,v:x.t.m[l]})).sort((a,b)=>b.v-a.v).slice(0,4),nb=[MP[i-1],MP[i+1]].filter(Boolean);
+  openPn(`<div class="pbd"><div style="display:flex;align-items:flex-start;gap:12px"><div><h2 style="font-size:20px">${wl(w.d)} × ${LN[l]}</h2><p class="nt" style="margin-top:2px">${w.far?'9週より先は、まだ調査に入っていない作品がある':`この客層が観たい作品は「${LT[k]}」`}</p></div><button data-x aria-label="閉じる" style="margin-left:auto;font-size:18px;padding:4px 10px">✕</button></div>
+  <h3>この週末に公開する作品</h3>${a.length?a.map(o=>`<button class="li" data-t="${o.o.p.t.id}">${ps(o.o.p.t,0,1)}<span><b>${esc(o.o.p.t.n)}</b><small>この客層の観たい率。全体は${f1(o.o.p.it)}%</small></span><span class="r">${P1(o.v)}</span></button>`).join(''):'<p class="nt">調査した作品なし</p>'}
+  <h3>いま公開中で、この客層が多い作品</h3><p class="nt" style="margin:0 0 4px">観客に占めるこの客層の割合を、公開中の作品の平均と比べた倍率</p>${h.map(o=>`<button class="li" data-t="${o.x.t.id}">${ps(o.x.t,0,1)}<span><b>${esc(o.x.t.n)}</b><small>公開${o.x.n}週目${o.x.srk<=10?`・満足度${o.x.srk}位`:''}</small></span><span class="r"><span class="x2">平均の${f1(o.v)}倍</span></span></button>`).join('')}
+  <h3>前後の週末の厚み</h3><div style="display:grid;grid-template-columns:repeat(${nb.length+1},1fr);gap:8px;text-align:center;font-size:12.5px">${[...nb,w].sort((a,b)=>a.i-b.i).map(q=>`<div style="${q===w?'font-weight:700':''}">${cellBt(q,l,lvl(q.c[l])?LT[lvl(q.c[l])]:q.far?'—':'手薄')}${md(q.d)}</div>`).join('')}</div>
+  <button class="gb" data-ly="${l}" style="margin-top:20px">${LN[l]}の12週間を見る</button></div>`)}
+function sheet(){$('#sh').innerHTML=`<div class="shb"><button class="gb" data-xs>閉じる</button><button class="pb" data-pt>印刷・PDFにする</button></div><div class="sheet"><div class="sh0"><span>CREW 作品サマリー　今週の1枚</span><span>${ymdJ(SN.wd)}の調査・${REAL?'作品名は実在・絵と数字は見本':'作品名・絵・数字はすべて見本'}</span></div><h1>${SP(nowTx())}</h1>${nowCards()}${mapHTML(1)}${hints()}</div>`;$('#sh').classList.add('on')}
 
 /* 描画 */
-function render(){
-  SN=snapC(S.s);CH.length=0;FV=null;
-  document.body.classList.toggle('gaie',GAIE());document.body.classList.toggle('client',!GAIE());
-  $('#tabs').innerHTML=pages().map(p=>`<button class="tab${S.pg===p.k?' on':''}" data-pg="${p.k}">${p.n}</button>`).join('');
-  $('#bnav').innerHTML=pages().map(p=>`<button class="${S.pg===p.k?'on':''}" data-pg="${p.k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[p.k]}</svg>${p.s}</button>`).join('');
-  if(S.pg==='pre'||S.pg==='post')S.pg='ttl';
-  if(!pages().some(p=>p.k===S.pg))S.pg='mkt';
-  const fn={mkt:pageMkt,ttl:pageTtl,fav:pageFav,dist:pageDist}[S.pg]||pageMkt;
-  $('#main').innerHTML=fn()+`<p class="note" style="margin-top:22px">数字の見方 <button class="btn sm" data-act="guide">用語と調査について</button></p>`;
-  $('#wkPrev').disabled=S.s>=MAXBACK;$('#wkNext').disabled=S.s<=0;$('#wkSel').value=S.s;$('#acctSel').value=S.acct;
-  mountCharts();save();
-}
-const NAR=matchMedia('(max-width:600px)');
-function fillSel(){const n=NAR.matches;
-  $('#wkSel').innerHTML=[...Array(MAXBACK+1)].map((_,s)=>{const d=WKS[NW-1-s];return`<option value="${s}">${n?`${md(d)}${s===0?' 最新':''}`:`${d.getFullYear()}/${md(d)}（${WD[d.getDay()]}）調査${s===0?'・最新':''}`}</option>`}).join('');
-  $('#acctSel').innerHTML=`<option value="gaie">${n?'社内':'ガイエ（社内）'}</option><optgroup label="業界の方"><option value="ind">${n?'業界の方':'興行・宣伝・メディアなど'}</option></optgroup><optgroup label="配給会社">${DISTS.map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join('')}</optgroup>`;
-  $('#wkSel').value=S.s;$('#acctSel').value=S.acct}
-fillSel();NAR.addEventListener('change',fillSel);
-$('#wkSel').addEventListener('change',e=>{S.s=+e.target.value;closePanel();render()});
-$('#wkPrev').addEventListener('click',()=>{if(S.s<MAXBACK){S.s++;closePanel();render()}});
-$('#wkNext').addEventListener('click',()=>{if(S.s>0){S.s--;closePanel();render()}});
-$('#acctSel').addEventListener('change',e=>{S.acct=e.target.value;S.f.fav=false;S.f.d='all';S.cq=S.cp=null;closePanel();render()});
-$('#btnGuide').addEventListener('click',openGuide);
-$('#scrim').addEventListener('click',closePanel);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});
-document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-pg],[data-f],[data-st],[data-fs],[data-own],[data-id],[data-act],[data-acct],[data-jump],[data-cmp],[data-cmprm],[data-cmpx],[data-cmpj],[data-lk],[data-fav],[data-ffav],[data-go]');if(!b)return;
-  if(b.matches('select'))return;
-  if(b.dataset.pg){S.pg=b.dataset.pg;closePanel();render();scrollTo(0,0);return}
-  if(b.dataset.go){const[pg,...kv]=b.dataset.go.split(':');if(pg==='pre'||pg==='post'){S.pg='ttl';S.tg=pg}else S.pg=pg;for(let i=0;i<kv.length;i+=2)S[kv[i]]=kv[i+1];closePanel();render();scrollTo(0,0);return}
-  if(b.dataset.f){S.f[b.dataset.f]=b.dataset.v;render();return}
-  if(b.dataset.st){S[b.dataset.st]=b.dataset.v;render();return}
-  if(b.dataset.ffav){S.f.fav=!S.f.fav;render();return}
-  if(b.dataset.fav){favToggle(+b.dataset.fav);return}
-  if(b.dataset.cmp||b.dataset.cmprm){const[k,id]=(b.dataset.cmp||b.dataset.cmprm).split(':');cmpToggle(k,+id);return}
-  if(b.dataset.cmpx){const[a,k]=b.dataset.cmpx.split(':');S['c'+k]=a==='clr'?[]:null;render();return}
-  if(b.dataset.cmpj){const p=SN.pre.find(x=>x.t.id===+b.dataset.cmpj);if(!p)return;const ms=SN.pre.filter(q=>q.t.id!==p.t.id&&Math.abs(days(q.t.o,p.t.o))<=3).sort((x,y)=>y.it-x.it).slice(0,3),a=[];
-    [p,...ms].forEach(q=>a.push([q.t.id,freeSlot(a,q.t)]));S.cq=a;S.pg='ttl';S.tg='pre';S.pv='cmp';S.cm='it';closePanel();render();scrollTo(0,0);return}
-  if(b.dataset.acct){S.acct=b.dataset.acct;S.f.fav=false;S.f.d='all';S.pg='fav';S.cq=S.cp=null;closePanel();render();scrollTo(0,0);return}
-  if(b.dataset.jump){S.pg='ttl';S.tg='pre';S.pv='date';S.f={...F0};closePanel();render();const el=document.getElementById('dg-'+b.dataset.jump);if(el){const hh=(document.querySelector('.top')||{offsetHeight:0}).offsetHeight;scrollTo({top:el.getBoundingClientRect().top+scrollY-hh-12})}else scrollTo(0,0);return}
-  if(b.dataset.lk){openPanel(+b.dataset.lk,1);return}
-  if(b.dataset.act==='close'){closePanel();return}
-  if(b.dataset.act==='guide'){openGuide();return}
-  if(b.dataset.act==='ask'){toast('見本：担当者から作品宣伝ダッシュボードのご案内をお送りします');return}
-  if(b.dataset.id!=null&&!b.closest('#panel')){if(e.target.closest('a'))return;openPanel(+b.dataset.id)}
-});
-document.addEventListener('change',e=>{const s=e.target.closest('[data-fs]');if(s){S.f[s.dataset.fs]=s.value;render()}});
+const PG=[['now','今週'],['ly','客層'],['pr','組み合わせ'],['all','全作品']];
+function render(){CH.length=0;build();hideTip();
+  $('#nav').innerHTML=PG.map(p=>`<button class="${S.pg===p[0]?'on':''}" data-pg="${p[0]}">${p[1]}</button>`).join('');
+  $('#wk').innerHTML=`<button class="ib" data-w="1" aria-label="前の週"${S.s>=MXB?' disabled':''}>‹</button><select class="hs" id="ws" aria-label="調査の週">${[...Array(MXB+1)].map((_,i)=>`<option value="${i}"${i===S.s?' selected':''}>${md(WKS[NW-1-i])}の調査${i?'':'・最新'}</option>`).join('')}</select><button class="ib" data-w="-1" aria-label="次の週"${S.s<=0?' disabled':''}>›</button>`;
+  $('#ac').innerHTML=`<option value="ind">業界の方</option><optgroup label="配給会社">${DISTS.map(d=>`<option${S.acct===d?' selected':''}>${esc(d)}</option>`).join('')}</optgroup><optgroup label="社内"><option value="gaie"${GAIE()?' selected':''}>ガイエ（社内）</option></optgroup>`;
+  $('#m').innerHTML={now:pgNow,ly:pgLy,pr:pgPr,all:pgAll}[S.pg]()+`<p class="foot">${REAL?'作品名は実在・絵と数字は見本。':'作品名・絵・数字はすべて見本。'}　<button class="lnk" data-gd>数字の見方</button></p>`;PC=CH.length;mountCharts();save()}
+function setAc(v){S.acct=v;S.fo=0;S.cq=null;S.fd='all';if(v!=='gaie'&&S.lv==='dist')S.lv='pre'}
+document.addEventListener('click',e=>{const b=e.target.closest('button,tr.t');if(e.target.id==='ov'){closePn();return}if(!b)return;const d=b.dataset;
+  if(d.cmp){const[k,id]=d.cmp.split(':');cmpToggle(k,+id);return}if(d.cmpx){S.cq=d.cmpx.startsWith('clr')?[]:null;render();return}if(d.id!=null){pnT(+d.id);return}
+  if('gd' in d){pnG();return}if('y' in d){pnY();return}if('ask' in d){toast('見本：担当者から作品宣伝ダッシュボードの案内を送る');return}
+  if(d.go){S.pg='all';S.vw='list';if(d.go==='up'){S.lv='pre';S.so='up'}else{S.lv='post';S.sp='sat'}render();scrollTo(0,0);return}
+  if(d.cm){S.cm=d.cm;render();return}if(d.vw){S.vw=d.vw;render();return}if('fall' in d){S.fo=1;S.lv='pre';S.vw='list';S.pg='all';render();scrollTo(0,0);return}
+  if(d.acct){setAc(d.acct);S.pg='now';closePn();render();scrollTo(0,0);return}
+  if(d.cj){const t=T[+d.cj],w=MP.find(q=>+q.d===+wkOf(t.o)),a=[t,...w.ps.map(o=>o.p.t).filter(x=>x!==t)].slice(0,4);S.cm='it';S.cq=a.map((x,i)=>[x.id,i]);S.pg='all';S.lv='pre';S.vw='cmp';closePn();render();scrollTo(0,0);return}
+  if('x' in d)closePn();else if('xs' in d)$('#sh').classList.remove('on');else if('pt' in d)print();else if('sh' in d)sheet();
+  else if(d.fv){togFav(T[+d.fv]);render();if(d.keep)pnT(+d.fv)}
+  else if(d.pg){S.pg=d.pg;closePn();render();scrollTo(0,0)}
+  else if(d.w){S.s=clamp(S.s+ +d.w,0,MXB);render()}
+  else if('fo' in d){S.fo=S.fo?0:1;render()}
+  else if(d.lv){S.lv=d.lv;render()}
+  else if(d.ly){S.ly=d.ly;const mv=S.pg!=='ly';S.pg='ly';closePn();render();if(mv)scrollTo(0,0)}
+  else if(d.pr){S.bt=+d.pr;S.pg='pr';closePn();$('#sh').classList.remove('on');render();scrollTo(0,0)}
+  else if(d.bt){S.bt=+d.bt;render();scrollTo(0,0)}
+  else if(d.c){const[a,l]=d.c.split(':');pnC(+a,l)}
+  else if(d.t)pnT(+d.t)});
+document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;if(i==='ws')S.s=+v;else if(i==='ac')setAc(v);else if(i==='pick')S.bt=+v;else if(['so','sp','fk','fz','fd'].includes(i))S[i]=v;else return;render()});
 document.addEventListener('mouseover',e=>{const b=e.target.closest('.cc-b'),k=b&&b.dataset.cmp;document.querySelectorAll('.cm-mk.hov').forEach(x=>{if(x.dataset.cmp!==k)x.classList.remove('hov')});if(k){const m=document.querySelector(`.cm-mk[data-cmp="${k}"]`);if(m)m.classList.add('hov')}});
-const cwTip=e=>{const b=e.target.closest('.cw-p');if(b&&b.dataset.tp)showTip(b.dataset.tp,e)};
-document.addEventListener('mouseover',cwTip);document.addEventListener('mousemove',cwTip);
-document.addEventListener('mouseout',e=>{if(e.target.closest('.cw-p'))hideTip()});
-document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details.mx')&&e.target.open)drawAll()},true);
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawAll,150)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePn();$('#sh').classList.remove('on')}});
+document.addEventListener('mousemove',e=>{const b=e.target.closest&&e.target.closest('[data-tp],.cl[data-c]');if(!b){if(!e.target.closest||!e.target.closest('.ch'))hideTip();return}
+  if(b.dataset.tp){const t=T[+b.dataset.tp],p=SN.pre.find(x=>x.t===t);if(p)showTip(`<b>${esc(t.n)}</b><div class="r"><span>${esc(t.d)}・${md(t.o)}公開</span></div><div class="r"><span>観たい率</span><span>${f1(p.it)}%</span></div><div class="r"><span>同じ時期の中央値</span><span>${f1(med(p.W))}%</span></div>`,e)}
+  else{const[a,l]=b.dataset.c.split(':'),w=MP[a];showTip(`<b>${wl(w.d)}・${LN[l]}</b><div>${w.far&&lvl(w.c[l])===0?'まだ判断できない':LT[lvl(w.c[l])]}</div><div>${w.ps.map(o=>({o,v:o.p.it*o.p.t.m[l]})).sort((x,y)=>y.v-x.v).slice(0,3).map(o=>`<div class="r"><span>${sm(o.o.p.t,14)}</span><span>${f1(o.v)}%</span></div>`).join('')}</div>`,e)}});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(drawAll,150)});
 render();
 })();
 </script>
-</body>
-</html>
+</body></html>
