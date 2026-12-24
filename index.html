@@ -626,8 +626,8 @@ function hints(){const F=facts(),o=[];
   {const c=MP.filter(w=>!w.far).flatMap(w=>LY.map(l=>({w,l:l[0],v:w.c[l[0]],n:w.ps.filter(q=>q.x*q.p.t.m[l[0]]>=1.2)}))).filter(q=>q.n.length>1).sort((x,y)=>y.v-x.v)[0];if(c)o.push(HX(`data-c="${c.w.i}:${c.l}"`,`${LN[c.l]}が観たい作品は、${wl(c.w.d)}に集まっている`,c.n.slice(0,2).map(q=>sm(q.p.t,14)).join('／')))}
   if(F.pr)o.push(HX(`data-pr="${F.pr.b.id}"`,`${wl(F.pr.w.d)}は、観たい人が重なる作品がある`,`「${sm(F.pr.b,12)}」を観たい人の${Math.round(F.pr.v)}%が「${sm(F.pr.a,12)}」も観たい`));
   const fd=MP.filter(w=>!w.far&&w.ps.length).map(w=>({w,a:lvl(w.c.q1,'q1'),b:lvl(w.c.q4,'q4')})).map(x=>({...x,d:Math.abs(x.a-x.b)})).sort((x,y)=>y.d-x.d||Math.max(y.a,y.b)-Math.max(x.a,x.b))[0];
-  if(fd&&fd.d>0){const k=fd.a>fd.b?['q1','q4']:['q4','q1'],V=fd.a>fd.b?[fd.a,fd.b]:[fd.b,fd.a],t=fd.w.ps.slice().sort((x,y)=>y.x*y.p.t.h[k[0]]-x.x*x.p.t.h[k[0]])[0].p;
-    o.push(HX(`data-c="${fd.w.i}:${k[0]}"`,`${wl(fd.w.d)}の厚みは、${LN[k[0]]}で「${LT[V[0]]}」、${LN[k[1]]}で「${LT[V[1]]}」`,`「${sm(t.t,12)}」は、${LN[k[0]]}で観たい率${rkIn(t,k[0])}位・全体${t.rk}位`))}
+  if(fd&&fd.d>0){const k=fd.a>fd.b?['q1','q4']:['q4','q1'],V=fd.a>fd.b?[fd.a,fd.b]:[fd.b,fd.a],t=fd.w.ps.map(o=>({p:o.p,r:rkIn(o.p,k[0])})).filter(o=>o.r<o.p.rk).sort((x,y)=>(y.p.rk-y.r)-(x.p.rk-x.r))[0];
+    o.push(HX(`data-c="${fd.w.i}:${k[0]}"`,`${wl(fd.w.d)}の厚みは、${LN[k[0]]}で「${LT[V[0]]}」、${LN[k[1]]}で「${LT[V[1]]}」`,t?`「${sm(t.p.t,12)}」は、${LN[k[0]]}で観たい率${t.r}位・全体${t.p.rk}位`:`この週末の公開は${fd.w.ps.length}本`))}
   else if(F.op2)o.push(HX(`data-c="${F.op2.w.i}:${F.op2.l[0]}"`,`${wl(F.op2.w.d)}は、${LJ(F.op2.l)}手薄`,`この週末の公開は${F.op2.w.ps.length}本`));
   if(F.tr)o.push(HX(`data-pr="${F.tr.b.id}"`,`「${sm(F.tr.b,13)}」と「${sm(F.tr.a,13)}」は、観たい人が重なっている`,`重なりは、ふつうの${f1(F.tr.l)}倍`));
   if(F.hid)o.push(HX(`data-t="${F.hid.t.id}"`,`「${sm(F.hid.t,16)}」は、まだ知られていないが、知った人の関心は高い`,`認知率は${f1(F.hid.aw)}%。知っている人のうち${f1(F.hid.cr)}%が観たい`));
