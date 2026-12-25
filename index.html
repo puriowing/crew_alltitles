@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="CREWサマリー">
 <title>CREW 作品サマリーダッシュボード</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
+<style id="css">
 :root{--bg:#f7f5f1;--ink:#2b2f33;--ink2:#4a5057;--sub:#646d76;--weak:#8a929a;--rule:#e8e4dc;--rule2:#d9d4ca;--accent:#4e8780;--accent2:#2f5d57;--accent-soft:#e9f2f0;--own:#2d5f96;--own-soft:#eef3f9;--neu:#f1eee8;--lab:118px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -114,10 +114,10 @@ td .n{font-size:16px}.dl{font-size:11.5px;color:var(--own);font-weight:700;margi
 .sheet .wkc{min-height:60px;padding:2px 0 4px;gap:2px}.sheet .pb1,.sheet .pb1.b1,.sheet .pb1.b0{padding:2px 5px;line-height:11.5px}.sheet .pb1 b{font-size:9.5px}.sheet .pb1 .n{font-size:11.5px;line-height:13px;margin-top:0}.sheet .cl{height:17px;line-height:15px;margin:1px 0;font-size:9.5px}.sheet .ly{font-size:11px}.sheet .wd{padding:3px 2px 4px}.sheet .wd b{font-size:14px}.sheet .lg{margin-top:6px;font-size:10px}.sheet .mh{margin-bottom:0}.sheet .mh h2{font-size:14.5px}.sheet .mh h2 small{font-family:'Noto Sans JP';font-size:11.5px;font-weight:700;color:var(--ink2);margin-left:12px}.sheet .jb h3{font-size:13px}.sheet .sky .yl{font-size:9.5px}
 .sheet .nw3{grid-template-columns:minmax(0,4fr) minmax(0,4.2fr) minmax(0,3.8fr);gap:12px;margin:10px 0 6px}.sheet .nw3>:first-child{grid-column:auto}.sheet .nw3 .jb{padding:9px 13px 5px;border-radius:11px}.sheet .mgo{display:none}.sheet .mv3{padding:3px 0;gap:8px;grid-template-columns:minmax(0,1fr) 84px 50px}.sheet .mv3.s{grid-template-columns:28px minmax(0,1fr)}.sheet .mv3 .rk{font-size:15px}.sheet .mv3 b{font-size:11px;line-height:1.3;-webkit-line-clamp:1}.sheet .mv3 small{font-size:9.5px}.sheet .mv3 .vv .n{font-size:13px}.sheet .mv3 .vv{line-height:1.15}.sheet .mv3 .dl{font-size:10px}
 .sheet .hxg{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}.sheet .hx{padding:7px 12px;border-radius:10px}.sheet .hx b{font-size:11.5px;line-height:1.4}.sheet .hx span.s{font-size:10px;margin-top:0}
+.pb.ln{background:#fff;color:var(--accent2);box-shadow:inset 0 0 0 1.5px var(--accent2)}.pb.ln:hover{background:var(--accent-soft)}.pb:disabled{opacity:.6;cursor:default}.rtb{display:flex;flex-direction:column;gap:8px}.rtb .pb{text-align:center}
+.ta{width:100%;border:1px solid var(--rule2);border-radius:10px;padding:9px 12px;font:inherit;font-size:16px;line-height:1.6;color:var(--ink);resize:vertical}.ta:focus{outline:2px solid var(--accent);border-color:transparent}.pol{margin:0;padding-left:20px;font-size:13px;line-height:1.9}
 .shb{max-width:1180px;margin:0 auto 14px;display:flex;gap:10px;justify-content:flex-end}
 .sh0{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);border-bottom:2px solid var(--accent2);padding-bottom:8px;margin-bottom:14px}
-@media print{html,body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}body>*:not(#sh){display:none!important}#sh{position:static;padding:0;background:#fff;overflow:visible}#sh.on{display:block!important}.shb{display:none}@page{size:A4 landscape;margin:8mm}.sheet{zoom:.87;padding:0;width:1215px;max-width:none;break-inside:avoid}}
-
 .mlist{display:none}.pr1{display:flex;align-items:center;gap:8px;width:100%;border-radius:6px;padding:5px 8px;background:linear-gradient(90deg,#e7e0d3 var(--w),#f7f4ee var(--w))}.pr1 b{flex:1;min-width:0;font-size:12.5px;line-height:1.4}.pr1 .n{font-size:14px}
 button.kp{border-radius:12px;padding:4px 10px}button.kp:hover{background:#efece4}button.kp .go{display:block;font-size:11.5px;color:var(--accent2);font-weight:700}
 .gbt{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.45);text-align:center;font-weight:800;font-family:'Nunito';flex:none}
@@ -182,6 +182,65 @@ button.kp{border-radius:12px;padding:4px 10px}button.kp:hover{background:#efece4
  .ct{min-width:0}.ct th:first-child{width:84px}.ct td,.ct th{padding:5px 3px}.ct td:first-child{font-size:11px}.ct .hd2 .po{width:40px}.ct .hd2 b{font-size:11px}
  .ltb,.ltb tbody{display:block}.ltb thead{display:none}.ltb tr.g,.ltb tr.g td{display:block}.ltb tr.t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;padding:12px 0;border-bottom:1px solid var(--rule);position:relative}.ltb tr.t td{border:0;padding:0;text-align:left}.ltb tr.t td:first-child{grid-column:1/-1;padding-right:36px}.ltb td.sv{position:absolute;right:0;top:12px}.ltb td[data-l]:before{content:attr(data-l);display:block;font-size:10.5px;color:var(--sub);line-height:1.4}.ltb td.w2{grid-column:span 2}.ct .dl{display:block;margin:0}.ct td .n{font-size:14px}.fvk{gap:4px 11px}.fvk .n{font-size:15px}.fvk .dl,.fvk .mv{margin-left:3px;font-size:11px}.flt.fs{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px 12px;padding:0 14px 2px;scrollbar-width:none}.flt.fs>*{flex:none}.tn{min-width:0}.k3,.pnb{gap:6px}.k3 div,.pnb div{padding:9px 8px}.k3 .n{font-size:18px}
 }
+</style>
+<style media="print">html,body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}body>*:not(#sh){display:none!important}#sh{position:static;padding:0;background:#fff;overflow:visible}#sh.on{display:block!important}.shb{display:none}@page{size:A4 landscape;margin:8mm}.sheet{zoom:.87;padding:0;width:1215px;max-width:none;break-inside:avoid}</style>
+<style id="repcss" media="not all">
+@page{size:297mm 210mm;margin:0}
+html,body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;margin:0}
+.rp{position:relative;width:1122px;height:793px;padding:26px 36px 0;overflow:hidden;break-after:page;background:#fff;font-size:12px;line-height:1.55;word-break:auto-phrase}
+.rp:last-child{break-after:auto}
+.rp a{color:inherit;text-decoration:none}
+.rh{display:flex;justify-content:space-between;font-size:10.5px;color:var(--sub);border-bottom:2px solid var(--accent2);padding-bottom:6px;margin-bottom:14px}
+.rp h1{font-size:22px;line-height:1.35}
+.rp .ldt{font-size:13.5px;font-weight:700;color:var(--ink2);margin:3px 0 12px;text-wrap:pretty}
+.rf{position:absolute;left:36px;right:36px;bottom:16px;display:flex;justify-content:space-between;gap:24px;font-size:9.5px;color:var(--sub);border-top:1px solid var(--rule);padding-top:6px}
+.rf .n{font-size:11px;color:var(--ink2)}
+.rp h2{font-size:14px}.rp h2 small{font-family:'Noto Sans JP';font-weight:500;font-size:10.5px;color:var(--sub);margin-left:9px}
+.rnt{font-size:10px;color:var(--sub);line-height:1.65;margin:8px 0 0}
+.el{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.up{color:var(--own);font-family:'Nunito','Noto Sans JP';font-weight:800;font-size:.86em}
+
+/* 1 */
+.ms{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:3px solid var(--accent2);padding-bottom:9px;margin-bottom:16px}
+.ms .b{font-family:'Zen Maru Gothic';font-weight:900;font-size:25px;letter-spacing:.08em;line-height:1.2}.ms .b span{font-size:17px;letter-spacing:.02em;margin-left:12px}
+.ms .d{text-align:right;font-size:11.5px;color:var(--sub);line-height:1.5}.ms .d b{font-size:14px;color:var(--ink)}
+.p1{display:grid;grid-template-columns:minmax(0,1fr) 344px;gap:34px;margin-top:14px}
+.fc{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:14px;align-items:center;padding:6px 0;border-top:1px solid var(--rule)}.fc:first-of-type{border-top:0}
+.fc b{display:block;text-wrap:balance;font-size:13px;line-height:1.5}.fc small{display:block;font-size:11px;color:var(--sub);line-height:1.5}.fc a{font-size:10.5px;color:var(--accent2);font-weight:700;text-align:right;white-space:nowrap}
+.kn{display:flex;align-items:baseline;gap:10px;margin:2px 0 2px}.kn .n{font-size:36px;line-height:1.1}.kn em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.t3{display:grid;grid-template-columns:1.12fr 1fr .95fr;gap:30px;margin-top:16px;border-top:1px solid var(--rule2);padding-top:12px}
+.r3{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:4.5px 0;border-top:1px solid var(--rule)}.t3 h2{margin-bottom:4px}.t3 h2+.r3{border-top:0}
+.r3 b{display:block;font-size:12px;line-height:1.45}.r3 small{font-size:10px;color:var(--sub);display:block;line-height:1.4}.r3 .v{text-align:right;line-height:1.25}.r3 .v .n{font-size:16px}
+
+/* 2 */
+.sk2{display:grid;grid-template-columns:104px repeat(12,minmax(0,1fr));column-gap:4px;align-items:end}
+.sk2 .wkc{min-height:60px;padding:2px 0 5px;gap:2.5px}.sk2 .pb1,.sk2 .pb1.b0,.sk2 .pb1.b1{padding:3px 4px;line-height:11.8px}.sk2 .pb1 b{font-size:9.2px;word-break:auto-phrase}.sk2 .pb1 .n{font-size:11.5px;line-height:13px;margin-top:0}
+.sk2 .pb1.b1 b{-webkit-line-clamp:3}.sk2 .yl{font-size:9.8px;padding-bottom:10px}.sk2 .wd{padding:4px 2px 5px}.sk2 .wd b{font-size:15px}.sk2 .wd small{font-size:9.6px}
+.sk2 .cl{height:22px;line-height:20px;font-size:10px}.sk2 .ly{font-size:11px}.sk2 .gp{grid-column:1/-1;font-size:11px;font-weight:700;color:var(--ink2);padding:9px 0 3px}.sk2 .gp small{font-weight:500;color:var(--sub);font-size:10px;margin-left:8px}
+.lg2{display:flex;flex-wrap:wrap;gap:4px 15px;font-size:10px;color:var(--sub);margin-top:10px;align-items:center}.lg2 i{display:inline-block;width:20px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1.5px}
+
+/* 3 */
+.g6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 30px}
+.lb h2{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1.5px solid var(--ink2);padding-bottom:4px;margin-bottom:4px}
+.lr{display:grid;grid-template-columns:14px minmax(0,1fr) 40px 38px;gap:7px;align-items:center;font-size:11.5px;padding:3px 0 4.5px;line-height:17px;border-top:1px solid var(--rule)}.lb h2+.lr{border-top:0}
+.lr .k{color:var(--sub);font-size:11px;text-align:right}.lr .n.v{text-align:right;font-size:13px}.lr .x{font-size:10.5px;color:var(--sub);text-align:right;white-space:nowrap}.lr .x.h{color:var(--ink);font-weight:700}
+.br2{height:5px;border-radius:0 3px 3px 0;display:block}
+.lp{display:grid;grid-template-columns:66px minmax(0,1fr);gap:1px 8px;margin-top:6px;font-size:10.8px;color:var(--ink2);line-height:16px}.lp>span{color:var(--sub)}
+
+
+/* 4 */
+.p5{display:grid;grid-template-columns:392px minmax(0,1fr);gap:36px}
+.pp{display:grid;grid-template-columns:34px minmax(0,1fr) 72px;gap:8px;padding:7px 0 9px;border-top:1px solid var(--rule)}h2+.rnt+.pp{border-top:0}.pp .d{font-size:12px;color:var(--sub);line-height:18px}.pp .a{font-size:11px;color:var(--sub);line-height:18px;min-width:0}.pp .a b{color:var(--ink);font-size:12px}.pp .v{text-align:right;font-size:10px;color:var(--sub);line-height:1.5;align-self:center}.pp .v .n{color:var(--ink);font-size:18px;line-height:1.2}
+.pp .bb{position:relative;display:block;height:7px;background:#f1eee8;border-radius:3px;margin-top:4px}.pp .bb i{position:absolute;left:0;top:0;bottom:0;background:#5f8dc0;border-radius:3px}.pp .bb u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+
+.ew{display:flex;gap:6px}.ew span{flex:none}
+.sk2 .pb1.b2,.sk2 .pb1.b3{padding:4px 4px}.sk2 .pb1 b{letter-spacing:-.035em}
+.fc a{white-space:nowrap}
+.g6.gq{gap:13px 30px}.hq{border-top:1px solid var(--rule2);padding-top:11px;margin:12px 0 7px!important}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.g4 .lb h2{font-size:12.5px}
+.lr.f{grid-template-columns:14px minmax(0,1fr) auto;padding:4px 0}.lp.f{grid-template-columns:64px minmax(0,1fr);font-size:10.5px}
+.rp .p5{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}.p5 h2+.pp{border-top:0;margin-top:4px}
+.bt{border-top:1px solid var(--rule2);margin-top:14px;padding-top:14px}.bt ul{margin:6px 0 0;padding-left:17px;font-size:11.5px;line-height:1.85;color:var(--ink2)}.bt dl{margin:6px 0 0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:5px 10px;font-size:10.6px;line-height:1.6;color:var(--ink2)}.bt dt{font-weight:700;color:var(--ink)}.bt dd{margin:0}
+.p5 .pp{padding:9px 0 11px}
 </style>
 </head>
 <body>
@@ -586,7 +645,7 @@ const RF={};(()=>{const z={d:[]},s0=S.s;FQ.forEach(l=>z[l[0]]=[]);for(let s=0;s<
 const lvl=(v,l)=>{const r=v/RF[l];return r<.7?0:r<.88?1:r<1.5?2:r<2.56?3:4};
 const LC=['#fff','#dbe7f3','#a9c5e2','#5f8dc0','#285a92'],LT=['手薄','少なめ','ふつう','厚い','とても厚い'];
 const wl=d=>`${md(d)}の週末`;
-const sm=(t,n=13)=>esc(t.n.length>n?t.n.slice(0,n-1)+'…':t.n);
+let SMX=0;const sm=(t,n=13)=>esc(t.n.length>(n+=SMX)?t.n.slice(0,n-1)+'…':t.n);
 const ps=(t,w,xs)=>`<span class="po"${w?` style="width:${w}px"`:''}>${poster(t,xs?'xs':'')}</span>`;
 const P1=v=>`<span class="n">${f1(v)}<small>%</small></span>`;
 const DL=v=>v==null?'<span class="dl z">初めて</span>':`<span class="dl${v>.05?'':' z'}">${v>0?'+':''}${f1(v)}</span>`;
@@ -657,7 +716,7 @@ function mapHTML(sheet){const hf=T.some(isFav);
 const SP=s=>s.split('。').filter(Boolean).map((x,i,a)=>`<span style="display:inline-block">${x}${i<a.length-1?'。':''}</span>`).join('');
 function leadTx(){const F=facts();if(isF(S.ly)){const g={};cellGap(FQ).forEach(c=>(g[c.w.i]=g[c.w.i]||[]).push(c.l));const i=Object.keys(g).sort((a,b)=>g[b].length-g[a].length||a-b)[0];return`${wl(F.big.d)}がいちばん厚い。${i!=null?`${wl(MP[i].d)}は${LJ(g[i].sort())}手薄`:'どの鑑賞頻度にも大きな空きはない'}`}return`${wl(F.big.d)}がいちばん厚い。${F.gW?`${wl(F.gW.d)}は${LJ(F.gL)}手薄`:'大きな空きはない'}`}
 function pgNow(){const a=anyRate(),b=MK[SN.wd.getFullYear()-1].share[woy(SN.wd)],d=a-b;
-  return`<div class="lead"><div><h1>${SP(nowTx())}</h1><p>${mdJ(SN.wd)}の調査。これから公開する${SN.pre.length}本と、公開中の${SN.post.length}本</p></div><div class="rt"><button class="kp" data-y><small>観たい作品が1本以上ある人</small><span class="n">${f1(a)}<small>%</small></span><em>去年の同じ週より${d>=0?'+':''}${f1(d)}</em><span class="go">1年の流れを見る</span></button><button class="pb" data-sh>今週の1枚にする</button></div></div>
+  return`<div class="lead"><div><h1>${SP(nowTx())}</h1><p>${mdJ(SN.wd)}の調査。これから公開する${SN.pre.length}本と、公開中の${SN.post.length}本</p></div><div class="rt"><button class="kp" data-y><small>観たい作品が1本以上ある人</small><span class="n">${f1(a)}<small>%</small></span><em>去年の同じ週より${d>=0?'+':''}${f1(d)}</em><span class="go">1年の流れを見る</span></button><span class="rtb"><button class="pb" data-sh>今週の1枚にする</button>${GAIE()?'<button class="pb ln" data-pdf>週刊レポートPDF</button>':''}</span></div></div>
   ${nowCards()}
   <div class="sec2"><h2>この先12週間</h2><span class="ld">${leadTx()}</span></div>${mapHTML()}
   <div class="sec2"><h2>今週の読みどころ</h2><span>数字から見えること</span></div>${hints()}${favNow()}`}
@@ -782,6 +841,145 @@ function pnC(i,l){const w=MP[i],k=lvl(w.c[l],l),fq=isF(l),who=fq?LN[l]:'この�
   <button class="gb" data-ly="${l}" style="margin-top:20px">${LN[l]}の12週間を見る</button></div>`)}
 function sheet(){$('#sh').innerHTML=`<div class="shb"><button class="gb" data-xs>閉じる</button><button class="pb" data-pt>印刷・PDFにする</button></div><div class="sheet"><div class="sh0"><span>CREW 作品サマリー　今週の1枚</span><span>${ymdJ(SN.wd)}の調査・${REAL?'作品名は実在・絵と数字は見本':'作品名・絵・数字はすべて見本'}</span></div><h1>${SP(nowTx())}</h1>${nowCards()}${mapHTML(1)}${hints()}</div>`;$('#sh').classList.add('on')}
 
+/* 週刊レポート（ガイエだけ）：画面と同じ計算をそのまま使い、紙面だけを組む */
+function repPages(TO){const keep=S,cn=CH.length;S={...S,acct:'ind',fav:{},fo:0};build();try{
+  const F=facts(),PRE=SN.pre,POST=SN.post,tmp=document.createElement('div'),dt=ymdJ(SN.wd),N=REPN,to=TO?`${esc(TO)} 様　配布用`:'';
+  const tag=REAL?'社内確認用の見本（作品名は実在・数字は見本）':'見本（作品名・数字はすべて見本）';
+  const up=v=>v!=null&&v>.05?`<span class="up">+${f1(v)}</span>`:'';
+  const url='https://puriowing.github.io/crew_alltitles/',lk=t=>REAL?t:`<a href="${url}" style="color:var(--accent2);font-weight:700">${t}</a>`;
+  const page=(i,h,l,b)=>`<section class="rp" id="p${i}">${i>1?`<div class="rh"><span>CREW 作品サマリー　週刊レポート</span><span>${to?`${to}　｜　`:''}${dt}の調査</span></div><h1>${h}</h1><p class="ldt">${l}</p>`:''}${b}<div class="rf"><span>${tag}。全作品の数字は${lk('作品サマリーダッシュボード')}で見られる。社外への転送はご遠慮ください。</span><span class="n">${i} / ${N}</span></div></section>`;
+
+  /* 1 今週の動き */
+  SMX=14;tmp.innerHTML=hints();SMX=0;
+  const fcs=[...tmp.querySelectorAll('.hx')].filter(b=>!b.dataset.pr&&!/集まっている/.test(b.textContent)).map(b=>[b.dataset.t?9:2,b.querySelector('b').innerHTML,b.querySelector('.s').innerHTML]);
+  const y=SN.wd.getFullYear(),w=woy(SN.wd),A=MK[y].share,B=MK[y-1].share,X=i=>26+i/51*316,MX=60,Y=v=>158-v/MX*146,ln=(a,n)=>a.slice(0,n).map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
+  const lx=X(w),end=w>40;
+  const cht=`<svg viewBox="0 0 344 180" width="344" height="180" class="ch">${[0,20,40,60].map(v=>`<line x1="26" x2="342" y1="${Y(v)}" y2="${Y(v)}" stroke="#e8e4dc"/><text x="20" y="${Y(v)+3.5}" text-anchor="end" style="font-size:9.5px">${v}</text>`).join('')}${[0,3,6,9].map(m=>`<text x="${X(m*4.33)}" y="174" style="font-size:9.5px">${m+1}月</text>`).join('')}<path d="${ln(B,52)}" fill="none" stroke="#b9b2a5" stroke-width="1.6"/><path d="${ln(A,w+1)}" fill="none" stroke="#2d5f96" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${lx}" cy="${Y(A[w])}" r="4" fill="#2d5f96" stroke="#fff" stroke-width="1.5"/><text class="lb" x="${lx}" y="${Y(A[w])-11}" text-anchor="${end?'end':'middle'}" style="font-size:10.5px;fill:#2b2f33">${y}年</text><text x="${end?X(24):342}" y="${Math.min(...(end?B.slice(18,30):B.slice(44)).map(Y))-9}" text-anchor="${end?'middle':'end'}" style="font-size:10.5px">${y-1}年</text></svg>`;
+  const nw=F.nw,a1=nw?nw.ps.map(o=>o.p).sort((p,q)=>q.it-p.it):[],top6=t=>LY.slice().sort((p,q)=>t.m[q[0]]-t.m[p[0]])[0][1];
+  const ups=PRE.filter(p=>p.pit!=null&&p.it-p.pit>.04).sort((p,q)=>(q.it-q.pit)-(p.it-p.pit)).slice(0,4),st=POST.filter(x=>x.srk<=4).sort((p,q)=>p.srk-q.srk);
+  const mk1=()=>`<div class="ms"><div class="b">CREW<span>作品サマリー　週刊レポート</span></div><div class="d"><b>${to?`${to}　｜　`:''}${dt}の調査</b><br>これから公開する${PRE.length}本・公開中の${POST.length}本</div></div>
+  <h1 style="font-size:25px">${SP(nowTx())}</h1>
+  <div class="p1"><div><h2>今週わかったこと</h2>${fcs.sort((p,q)=>p[0]-q[0]).map(f=>`<div class="fc"><span><b>${f[1]}</b><small>${f[2]}</small></span>${f[0]>N?(REAL?'<a>画面で見る</a>':`<a href="${url}">画面で見る</a>`):`<a href="#p${f[0]}">${f[0]}ページ</a>`}</div>`).join('')}</div>
+  <div><h2>観たい作品が1本以上ある人</h2><div class="kn"><span class="n">${f1(A[w])}<small>%</small></span><em>去年の同じ週は${f1(B[w])}%</em></div>${cht}<p class="rnt">映画館で観たい作品が、いま1本でもある人の割合。映画館に来る理由を持っている人の広さを表す。</p></div></div>
+  <div class="t3"><div><h2>${nw&&nw.i===0?'今週末に公開':'次に公開'}<small>${nw?`${wl(nw.d)}・${a1.length}本`:''}</small></h2>${a1.slice(0,4).map(p=>`<div class="r3"><span style="min-width:0"><b class="el">${esc(p.t.n)}</b><small>認知率 ${f1(p.aw)}%・観たい率が高いのは${top6(p.t)}</small></span><span class="v">${P1(p.it)}</span></div>`).join('')||'<p class="rnt">調査した作品なし</p>'}</div>
+  <div><h2>観たい率が伸びた<small>前の週から</small></h2>${ups.map(p=>`<div class="r3"><span style="min-width:0"><b class="el">${esc(p.t.n)}</b><small>${md(p.t.o)}公開</small></span><span class="v">${P1(p.it)} ${up(p.it-p.pit)}</span></div>`).join('')||'<p class="rnt">前の週より伸びた作品はない</p>'}</div>
+  <div><h2>観た人の満足度<small>公開中の作品</small></h2>${st.map(x=>`<div class="r3"><span style="min-width:0"><b class="el">${esc(x.t.n)}</b><small>公開${x.n}週目・主な客層は${esc(x.t.aud)}</small></span><span class="v"><span class="n">${x.srk}<small>位</small></span></span></div>`).join('')}</div></div>`;
+
+  /* 2 この先12週間 */
+  const l0=(S.ly='f2',leadTx()),l1=(S.ly='q1',leadTx());S.ly='f2';
+  const rows=K=>K.map(l=>`<span class="ly">${l[1]}</span>${MP.map(q=>`<div>${cellBt(q,l[0])}</div>`).join('')}`).join('');
+  const tall=Math.max(...MP.map(q=>q.ps.reduce((s,o)=>s+BH[lvB(o.x)]+2.5,0))),kk=Math.min(1.18,268/tall);
+  const p2=`<div class="sk2"><div class="yl">帯が高いほど<br>観たい人が多い<br>（公開までの週数を<br>そろえて比較）</div>${MP.map(q=>`<div class="wkc${q.far?' far':''}">${q.ps.map(o=>pBt(o,kk)).join('')}</div>`).join('')}
+  <div></div>${MP.map(q=>`<div class="wd"><b>${md(q.d)}</b><small>${q.ps.length?`${q.ps.length}本`:'なし'}・あと${q.i+1}週</small></div>`).join('')}
+  <div class="gp">性別・年代<small>その客層が観たい作品の厚み。6つの客層に共通の「ふつうの週末」と比べる</small></div>${rows(LY)}
+  <div class="gp">鑑賞頻度<small>1年に映画館で観る本数。その本数の人の「ふつうの週末」と比べる</small></div>${rows(FQ)}</div>
+  <div class="lg2">${LC.map((c,i)=>`<span><i style="background:${c};${i?'':'border:1.5px dashed #b9a06a'}"></i>${LT[i]}${i?'':'（ふつうの週末の7割未満）'}</span>`).join('')}<span><i style="background:repeating-linear-gradient(135deg,#ece8e0 0 4px,#fff 4px 8px)"></i>判断できない（9週より先は、まだ調査に入っていない作品がある）</span></div>`;
+  const e0=l0.split('。')[1],e1=l1.split('。')[1],same=/どの客層も手薄$/.test(e0)&&/どの鑑賞頻度の人も手薄$/.test(e1)&&e0.split('は')[0]===e1.split('は')[0];
+  const sp2=same?l0.replace('どの客層も手薄','どの客層・どの鑑賞頻度の人も手薄'):`${l0}${/ない$/.test(l1)?'':`。鑑賞頻度で見ると、${e1}`}`;
+
+  /* 3 性別・年代 */
+  S.ly='f1';tmp.innerHTML=pgLy();const any={};LY.forEach(l=>any[l[0]]=tmp.querySelector(`.lyb[data-ly="${l[0]}"] .n`).textContent);
+  const rk=l=>PRE.map(p=>({p,v:p.it*p.t.m[l]})).sort((p,q)=>q.v-p.v),gap=l=>MP.filter(q=>!q.far&&q.ps.length&&lvl(q.c[l],l)===0);
+  const mx3=Math.max(...LY.map(l=>rk(l[0])[0].v)),g1={};LY.forEach(l=>{const t=rk(l[0])[0].p.t;(g1[t.id]=g1[t.id]||[]).push(l)});
+  const gs=Object.entries(g1).sort((p,q)=>q[1].length-p[1].length),t0=T[gs[0][0]],o0=gs[1];
+  const l3=gs.length===1?`6つの客層すべてで「${sm(t0,22)}」が1位`:`「${sm(t0,24)}」が${gs[0][1].length}つの客層で1位。${o0[1].map(l=>l[1]).slice(0,2).join('と')}では「${sm(T[o0[0]],24)}」が1位`;
+  fcs.push([3,l3.split('。')[0],l3.split('。')[1]||'6つの客層で同じ']);
+  const R4={};FQ.forEach(l=>{R4[l[0]]={};rk(l[0]).forEach((o,i)=>R4[l[0]][o.p.t.id]=i+1)});
+  /* 年12本以上は回答が少ないので、3つ以上の差だけを取り上げる */
+  const hiQ=k=>PRE.map(p=>({p,k,r:R4[k][p.t.id],d:p.rk-R4[k][p.t.id]})).filter(o=>o.r<=10&&o.d>=3).sort((p,q)=>q.d-p.d||p.r-q.r),mv=['q4','q1','q3','q2'].map(k=>hiQ(k)[0]).filter(Boolean)[0];
+  if(mv)fcs.push([3,`「${sm(mv.p.t,26)}」は、${LN[mv.k]}で順位が上がる`,`全体では${mv.p.rk}位、${LN[mv.k]}では${mv.r}位`]);
+  const p3=`<div class="g6 gq">${LY.map(l=>{const k=l[0],r=rk(k).slice(0,4),g=gap(k),h=POST.slice().sort((p,q)=>audS(q,k)-audS(p,k))[0];
+    return`<div class="lb"><h2>${l[1]}<small>観たい作品がある人 <span class="n" style="font-size:13px;color:var(--ink)">${any[k]}</span></small></h2>${r.map((o,i)=>{const m=o.p.t.m[k],hi=Math.round(m*10)>=13;return`<div class="lr"><span class="k n">${i+1}</span><span style="min-width:0"><span class="el" style="display:block">${esc(o.p.t.n)}</span><i class="br2" style="width:${Math.max(1.5,o.v/mx3*100)}%;background:${hi?'#285a92':'#a9c5e2'}"></i></span><span class="n v">${f1(o.v)}<small>%</small></span><span class="x${hi?' h':''}">${f1(m)}倍</span></div>`}).join('')}
+    <div class="lp"><span>手薄な週末</span><div>${g.length?g.slice(0,5).map(q=>md(q.d)).join('・'):'なし'}</div><span>公開中で多い</span><div class="el">${h?esc(h.t.n):'—'}</div></div></div>`}).join('')}</div>
+  <p class="rnt">数字はその客層の観たい率。「○倍」は全体の観たい率と比べた倍率で、1.3倍以上を濃い帯にしている。「公開中で多い」は、観客に占めるその客層の割合がいちばん高い作品。</p>
+  <h2 class="hq">鑑賞頻度ごとの上位<small>1年に映画館で観る本数。よく観る人ほどどの作品も観たい率が高く出るため、順位で比べる</small></h2>
+  <div class="g4">${FQ.map(l=>{const k=l[0],u=hiQ(k).slice(0,1);return`<div class="lb"><h2>${l[1]}</h2>${rk(k).slice(0,3).map((o,i)=>`<div class="lr f"><span class="k n">${i+1}</span><span class="el">${esc(o.p.t.n)}</span><span class="x">全体${o.p.rk}位</span></div>`).join('')}<div class="lp f"><span>全体より高い</span><div>${u.length?`<div class="el">${esc(u[0].p.t.n)}</div>${u[0].r}位（全体${u[0].p.rk}位）`:'3つ以上高い作品はない'}</div></div></div>`}).join('')}</div>`;
+
+  /* 4 重なり */
+  const LV=new Set(live().map(t=>t.id)),mx5=80,big=o=>Math.round(o.l*10)>=11,mk=(d,a,b)=>({d,a,b,v:both(b,a),bs:baseOf(a),l:both(b,a)/baseOf(a)});
+  const pr=[];MP.forEach(q=>{if(q.i<8)for(let i=0;i<q.ps.length;i++)for(let j=i+1;j<q.ps.length;j++){let a=q.ps[i].p.t,b=q.ps[j].p.t;if(!LV.has(a.id)||!LV.has(b.id))continue;if(wantOf(a)<wantOf(b))[a,b]=[b,a];pr.push(mk(md(q.d),a,b))}});
+  const PR=pr.filter(big).sort((p,q)=>q.l-p.l).slice(0,5),us=new Set(),QR=POST.filter(x=>LV.has(x.t.id)).flatMap(x=>PRE.filter(p=>LV.has(p.t.id)&&p.W>=-8).map(p=>mk(md(p.t.o),p.t,x.t))).filter(big).sort((p,q)=>q.l-p.l).filter(o=>!us.has(o.a.id)&&!us.has(o.b.id)&&us.add(o.a.id)&&us.add(o.b.id)).slice(0,5);
+  if(PR[0])fcs.push([4,`${PR[0].d}の週末は、観たい人が重なる作品がある`,`「${sm(PR[0].b,26)}」を観たい人の${Math.round(PR[0].v)}%が「${sm(PR[0].a,26)}」も観たい`]);
+  if(QR[0])fcs.push([4,`「${sm(QR[0].a,24)}」は、公開中の「${sm(QR[0].b,24)}」と観たい人が重なっている`,`重なりは、ふつうの${f1(QR[0].l)}倍`]);
+  const l5=[PR[0]&&`同じ週末では「${sm(PR[0].a,14)}」と「${sm(PR[0].b,14)}」`,QR[0]&&`公開中とこれからでは「${sm(QR[0].b,14)}」と「${sm(QR[0].a,14)}」`].filter(Boolean).join('、').replace(/.$/,'$&の重なりがいちばん大きい')||'観たい人が大きく重なる組はない';
+  const pp=o=>`<div class="pp"><span class="n d">${o.d}</span><div class="a"><div class="ew"><b class="el">${esc(o.b.n)}</b><span>を観たい人のうち</span></div><div class="ew"><b class="el">${esc(o.a.n)}</b><span>も観たい人</span></div><span class="bb"><i style="width:${Math.min(100,o.v/mx5*100)}%"></i><u style="left:${Math.min(99,o.bs/mx5*100)}%"></u></span></div><div class="v"><span class="n">${Math.round(o.v)}<small>%</small></span><br>ふつうの${f1(o.l)}倍</div></div>`,none='<p class="rnt">重なりがふつうより大きい組はない</p>';
+  const gz=[['観たい率','「映画館で観たい」と答えた人の割合。すでに観た人は除く。'],['厚み・手薄','観たい率を、公開まで同じ週数の作品とそろえて足したもの。ふつうの週末の7割に届かないと「手薄」。作品の良し悪しは表さない。'],['観たい人の重なり','4週分の回答を合わせ、観たい人が100人以上いる作品だけを比べる。黒い縦線の「ふつう」は、観たい作品が1本以上ある人の全体での割合。'],['調査','公開前は毎週約3,300人（この1年に映画館で観ていない人も含む）。公開中は、参加している映画館で観た直後の人に聞く。']];
+  const p4=`<div class="p5"><div><h2>同じ週末に公開する作品どうし<small>これから8週間・重なりが大きい順</small></h2>${PR.map(pp).join('')||none}</div><div><h2>公開中の作品と、これから公開する作品<small>重なりが大きい順・1作品につき1組</small></h2>${QR.map(pp).join('')||none}</div></div>
+  <div class="p5 bt"><div><h2>ダッシュボードで見られること</h2><ul><li>これから公開する${PRE.length}本と公開中の${POST.length}本、すべての数字と客層</li><li>作品を4本まで並べた比較と、これまでの推移</li><li>好きな作品を選んで見る、観たい人の重なり</li><li>初週末と最終の興収の見込み（参考値）</li><li>前の週までの数字</li></ul>${REAL?'':`<p style="margin:8px 0 0;font-size:12px">${lk('作品サマリーダッシュボードを開く')}</p>`}</div><div><h2>数字の見方</h2><dl>${gz.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl></div></div>`;
+
+  return{t:`CREW 作品サマリー 週刊レポート ${dt}の調査`,b:page(1,'','',mk1())+page(2,'この先12週間の公開作品と客層ごとの厚み',sp2,p2)+page(3,'客層ごとの観たい作品の上位',l3,p3)+page(4,'観たい人が重なる作品の上位',l5,p4)}}finally{SMX=0;S=keep;CH.length=cn;build()}}
+/* 週刊レポートPDFの作成（ブラウザーの中だけで作る。外には何も送らない）。文字は3倍の細かさの絵にし、検索・コピー用の見えない文字とリンクを重ねる */
+const REPN=4,PW=1122,PHT=793,PZ=3,repHead=t=>`<meta charset="utf-8"><title>${t}</title>${$('link[href*="fonts.googleapis"]').outerHTML}<style>${$('#css').textContent}${$('#repcss').textContent}</style>`;
+function repFit(D){
+  /* 要点が長い週は、下段の3つの表を3行ずつにして1ページに収める */
+  const q1=D.querySelector('#p1'),low=()=>q1.querySelector('.rf').getBoundingClientRect().top-q1.querySelector('.t3').getBoundingClientRect().bottom;
+  if(low()<8)q1.querySelectorAll('.t3>div').forEach(d=>{const r=d.querySelectorAll('.r3');if(r[3])r[3].remove()});
+  return[...D.querySelectorAll('.rp')].map(p=>{const f=p.querySelector('.rf').getBoundingClientRect().top,b=Math.max(...[...p.children].filter(e=>!e.classList.contains('rf')).map(e=>e.getBoundingClientRect().bottom)),r=p.getBoundingClientRect(),
+    ox=[...p.querySelectorAll('*')].filter(e=>!e.closest('.el,svg')&&e.getBoundingClientRect().right>r.right-30).length;return`${p.id}:余り${Math.round(f-b)}px${ox?'・横はみ出し'+ox:''}${/undefined|NaN|Infinity/.test(p.innerText)?'・文字の誤り':''}`}).join(' / ')}
+async function repFrame(r){const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.style.cssText=`position:fixed;left:-9999px;top:0;width:${PW}px;height:${PHT}px;border:0`;
+  f.srcdoc=`<!doctype html><html lang="ja"><head>${repHead(r.t)}</head><body lang="ja">${r.b}</body></html>`;
+  await new Promise(k=>{f.onload=k;document.body.append(f)});const D=f.contentDocument;
+  do{D.body.offsetHeight;await D.fonts.ready;await new Promise(k=>setTimeout(k,30))}while(D.fonts.status==='loading');
+  repFit(D);return f}
+/* 紙面で実際に使われた文字の書体だけを取り込む */
+const FD={},rgK=s=>(s||'').replace(/U\+/gi,'').split(',').map(x=>x.trim().split('-').map(h=>parseInt(h,16)).join('-')).join();
+async function repFont(D){const g=(b,re)=>(b.match(re)||[])[1]||'',M={},U={},K=(a,b,c)=>[a.replace(/['"]/g,'').trim(),b,rgK(c)].join('|');
+  const css=await(await fetch($('link[href*="fonts.googleapis"]').href)).text();
+  (css.match(/@font-face\s*{[^}]*}/g)||[]).forEach(b=>M[K(g(b,/font-family:([^;]+)/),g(b,/font-weight:\s*(\d+)/),g(b,/unicode-range:([^;}]+)/))]={u:g(b,/url\(([^)]+)\)/),r:g(b,/unicode-range:([^;}]+)/),f:g(b,/font-family:([^;]+)/)});
+  [...D.fonts].filter(f=>f.status==='loaded').forEach(f=>{const o=M[K(f.family,f.weight,f.unicodeRange)];if(!o)throw Error('font');(U[o.u]=U[o.u]||{...o,w:[]}).w.push(+f.weight)});
+  const a=Object.values(U);if(!a.length)throw Error('font');
+  await Promise.all(a.map(async o=>{if(FD[o.u])return;const q=await fetch(o.u);if(!q.ok)throw Error('font');const b=await q.blob();FD[o.u]=await new Promise((k,x)=>{const R=new FileReader();R.onload=()=>k(R.result);R.onerror=x;R.readAsDataURL(b)})}));
+  return a.map(o=>`@font-face{font-family:${o.f};font-weight:${Math.min(...o.w)} ${Math.max(...o.w)};src:url(${FD[o.u]}) format('woff2');unicode-range:${o.r}}`).join('')}
+/* 見えない文字の位置 */
+function repText(p){const D=p.ownerDocument,V=D.defaultView,R=p.getBoundingClientRect(),w=D.createTreeWalker(p,4),g=D.createRange(),out=[];let n;
+  while(n=w.nextNode()){if(!n.data.trim())continue;const e=n.parentElement,fs=parseFloat(V.getComputedStyle(e).fontSize);let c=e,r=null,i=0;while(c!==p&&V.getComputedStyle(c).overflow==='visible')c=c.parentElement;const q=c.getBoundingClientRect();
+    for(const ch of n.data){g.setStart(n,i);g.setEnd(n,i+=ch.length);const b=g.getClientRects()[0];if(!b||!b.width||b.right>q.right+2||b.bottom>q.bottom+4)continue;
+      if(r&&Math.abs(b.top-r.y)<2&&b.left-r.r<fs){r.s.push(ch);r.r=b.right}else out.push(r={s:[ch],l:b.left,r:b.right,y:b.top,h:b.height,fs})}}
+  return out.filter(r=>r.s.join('').trim()).map(r=>({s:r.s,x:r.l-R.left,w:r.r-r.l,y:r.y-R.top+r.h*.78,fs:r.fs}))}
+const zip=async u=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
+async function repPDF(to,say){const r=repPages(to),f=await repFrame(r);
+  try{const D=f.contentDocument,P=[...D.querySelectorAll('.rp')],font=await repFont(D),wd=PW*PZ,ht=PHT*PZ,k=841.89/PW,Q=PHT*k,n2=v=>+v.toFixed(2);
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${wd}" height="${ht*P.length}" viewBox="0 0 ${PW} ${PHT*P.length}"><style><![CDATA[${font}${$('#css').textContent}${$('#repcss').textContent}]]></style><foreignObject width="${PW}" height="${PHT*P.length}">${new XMLSerializer().serializeToString(D.body)}</foreignObject></svg>`,src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),saf=!/Chrom/.test(navigator.userAgent);
+    let im;for(let j=0;j<(saf?3:1);j++){im=new Image();im.src=src;await im.decode();await new Promise(q=>setTimeout(q,saf?250:40))}
+    const O=[],nw=()=>O.push(null),set=(i,d,s)=>{O[i-1]=[d,s];return i},cat=nw(),pgs=nw(),inf=nw(),ol=nw(),fd=nw(),em=nw(),pid=P.map(nw),oid=P.map(nw),hx=s=>[...Array(s.length)].map((_,i)=>s.charCodeAt(i).toString(16).padStart(4,'0')).join(''),h2=v=>v.toString(16).padStart(2,'0'),CI=new Map(),ci=c=>{if(!CI.has(c))CI.set(c,CI.size);return CI.get(c)};
+    const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});cv.width=wd;cv.height=ht;
+    for(let i=0;i<P.length;i++){say(i+1);await new Promise(q=>setTimeout(q,0));
+      cx.fillStyle='#fff';cx.fillRect(0,0,wd,ht);cx.drawImage(im,0,i*ht,wd,ht,0,0,wd,ht);const px=cx.getImageData(0,0,wd,ht).data,raw=new Uint8Array((wd*3+1)*ht),L=wd*4;let o=0,ink=0;
+      for(let y=0,a=0;y<ht;y++){raw[o++]=2;for(let x=0;x<wd;x++,a+=4){for(let c=0;c<3;c++)raw[o++]=px[a+c]-(y?px[a+c-L]:0);if(px[a]<128)ink++}}
+      if(ink<9000)throw Error('blank');
+      const img=set(nw(),`<</Type/XObject/Subtype/Image/Width ${wd}/Height ${ht}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/FlateDecode/DecodeParms<</Predictor 15/Colors 3/Columns ${wd}>>>>`,await zip(raw));
+      let t=`q 841.89 0 0 ${n2(Q)} 0 0 cm /I Do Q\nBT\n`;repText(P[i]).forEach(u=>{let cur=-1,b='';const c=u.s.map(ci);t+=`${n2(100*u.w/(c.length*u.fs))} Tz 1 0 0 1 ${n2(u.x*k)} ${n2(Q-u.y*k)} Tm\n`;const fl=()=>{if(b)t+=`/F${cur} ${n2(u.fs*k)} Tf <${b}> Tj\n`;b=''};c.forEach(v=>{const z=v>>8;if(z!==cur){fl();cur=z}b+=h2(v&255)});fl()});
+      const ct=set(nw(),'<</Filter/FlateDecode>>',await zip(new TextEncoder().encode(t+'ET'))),R=P[i].getBoundingClientRect();
+      const an=[...P[i].querySelectorAll('a[href]')].map(a=>{const b=a.getBoundingClientRect(),q=a.getAttribute('href'),l=n2((b.left-R.left)*k),y=n2(Q-(b.bottom-R.top)*k);return set(nw(),`<</Type/Annot/Subtype/Link/Border[0 0 0]/Rect[${l} ${y} ${n2(l+b.width*k)} ${n2(y+b.height*k)}]${q[0]==='#'?`/Dest[${pid[+q.slice(2)-1]} 0 R/Fit]`:`/A<</S/URI/URI(${q})>>`}>>`)});
+      set(pid[i],`<</Type/Page/Parent ${pgs} 0 R/MediaBox[0 0 841.89 ${n2(Q)}]/Resources<</XObject<</I ${img} 0 R>>/Font ${fd} 0 R>>/Contents ${ct} 0 R/Annots[${an.map(x=>x+' 0 R').join(' ')}]>>`);
+      set(oid[i],`<</Title<feff${hx(i?P[i].querySelector('h1').textContent:'今週の動き')}>/Parent ${ol} 0 R/Dest[${pid[i]} 0 R/Fit]${i?`/Prev ${oid[i-1]} 0 R`:''}${i<P.length-1?`/Next ${oid[i+1]} 0 R`:''}>>`)}
+    const cs=[...CI.keys()],te=new TextEncoder(),fo=[];
+    for(let z=0;z*256<cs.length;z++){const a=cs.slice(z*256,z*256+256),e=a.length-1,bf=[];for(let j=0;j<a.length;j+=100){const q=a.slice(j,j+100);bf.push(`${q.length} beginbfchar\n${q.map((c,y)=>`<${h2(j+y)}> <${hx(c)}>`).join('\n')}\nendbfchar`)}
+      const tu=set(nw(),'<<>>',te.encode(`/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CMapName /U def /CMapType 2 def 1 begincodespacerange <00> <ff> endcodespacerange\n${bf.join('\n')}\nendcmap CMapName currentdict /CMap defineresource pop end end`));
+      fo.push(`/F${z} ${set(nw(),`<</Type/Font/Subtype/Type3/FontBBox[0 -200 1000 800]/FontMatrix[.001 0 0 .001 0 0]/CharProcs<</g ${em} 0 R>>/Encoding<</Type/Encoding/Differences[0${'/g'.repeat(a.length)}]>>/FirstChar 0/LastChar ${e}/Widths[${a.map(()=>1000).join(' ')}]/Resources<<>>/ToUnicode ${tu} 0 R>>`)} 0 R`)}
+    set(fd,`<<${fo.join('')}>>`);set(em,'<<>>',te.encode('1000 0 d0'));
+    set(cat,`<</Type/Catalog/Pages ${pgs} 0 R/Outlines ${ol} 0 R/Lang(ja-JP)/ViewerPreferences<</DisplayDocTitle true>>>>`);set(pgs,`<</Type/Pages/Count ${P.length}/Kids[${pid.map(x=>x+' 0 R').join(' ')}]>>`);
+    set(inf,`<</Title<feff${hx(D.title)}>>>`);set(ol,`<</Type/Outlines/First ${oid[0]} 0 R/Last ${oid[P.length-1]} 0 R/Count ${P.length}>>`);
+    const out=[],off=[];let len=0;const put=x=>{const b=typeof x==='string'?te.encode(x):x;out.push(b);len+=b.length};
+    put('%PDF-1.5\n');put(new Uint8Array([37,226,227,207,211,10]));O.forEach(([d,s],i)=>{off.push(len);put(`${i+1} 0 obj\n${s?d.replace(/>>$/,`/Length ${s.length}>>`):d}\n`);if(s){put('stream\n');put(s);put('\nendstream\n')}put('endobj\n')});
+    const x0=len;put(`xref\n0 ${O.length+1}\n0000000000 65535 f \n${off.map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${O.length+1}/Root ${cat} 0 R/Info ${inf} 0 R>>\nstartxref\n${x0}\n%%EOF`);
+    return new Blob(out,{type:'application/pdf'})}finally{f.remove()}}
+const toList=()=>{const a=[...new Set(String(S.to||'').split('\n').map(x=>x.replace(/\s*様$/,'').trim()).filter(Boolean))];return a.length?a:['']};
+const repName=to=>`CREW_作品サマリー_週刊レポート_${REAL?'社内確認用':'見本'}_${SN.wd.getFullYear()}${String(SN.wd.getMonth()+1).padStart(2,'0')}${String(SN.wd.getDate()).padStart(2,'0')}${to?'_'+to.replace(/[\\/:*?"<>|\s]+/g,' ').trim():''}.pdf`;
+function pnPdf(){if(!GAIE())return;openPn(`<div class="pbd">${PH('週刊レポートPDF',`${ymdJ(SN.wd)}の調査・A4横${REPN}ページ`)}
+  <h3>配布先の会社名</h3><textarea id="to" class="ta" rows="4" placeholder="○○株式会社" aria-label="配布先の会社名">${esc(S.to||'')}</textarea>
+  <p class="nt" style="margin-top:4px">1行に1社。会社ごとに1つずつ作り、全ページに「○○ 様　配布用」と入る。空欄なら宛名なし。会社名は、このブラウザーの中にだけ残る。</p>
+  <button class="pb" data-mk style="margin-top:16px">PDFを作成してダウンロード</button><p class="nt" id="pst" role="status"></p>
+  <h3>中身</h3><ol class="pol"><li>今週の動き</li><li>この先12週間の公開作品と客層ごとの厚み</li><li>客層ごとの観たい作品の上位</li><li>観たい人が重なる作品の上位</li></ol>
+  <p class="nt">全作品の一覧と興収の見込みは載せない。別の週のPDFは、画面の上で週を選んでから作る。${REAL?'<br><b>作品名は実在・数字は見本。社内の確認だけに使う。</b>':''}</p></div>`)}
+let mkB=0;
+async function mkAll(){if(mkB||!GAIE())return;mkB=1;const L=toList(),b=$('[data-mk]'),st=$('#pst'),t0=b.textContent;b.disabled=true;let ok=0,cur='';
+  try{for(const to of L){cur=to;const bl=await repPDF(to,i=>{b.textContent=`作成中　${L.length>1?`${ok+1}社目・`:''}${i}／${REPN}ページ`}),a=document.createElement('a'),u=URL.createObjectURL(bl);a.href=u;a.download=repName(to);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);ok++;if(L.length>1)await new Promise(q=>setTimeout(q,400))}
+    st.textContent=`${ok>1?`${ok}社分を`:''}ダウンロードした。${L.length>1?'2つ目以降が保存されないときは、ブラウザーの「複数のファイルのダウンロード」を許可する。':''}`}
+  catch(e){console.error(e);const nf=e.message==='font'||e instanceof TypeError;st.innerHTML=nf?'文字の書体を読み込めず、作成できなかった。通信を確かめて、もう一度押す。':`このブラウザーでは直接保存できなかった。<button class="gb" data-pf="${esc(cur)}" style="margin-top:8px">印刷画面から保存する</button><br>送信先で「PDFに保存」を選ぶ。`}
+  b.disabled=false;b.textContent=t0;mkB=0}
+async function repPrint(to){const f=await repFrame(repPages(to));f.contentWindow.onafterprint=()=>setTimeout(()=>f.remove(),500);f.contentWindow.focus();f.contentWindow.print()}
+
 /* 描画 */
 const PG=[['now','今週'],['ly','客層'],['pr','組み合わせ'],['all','全作品']];
 function render(){CH.length=0;build();hideTip();
@@ -792,6 +990,7 @@ function render(){CH.length=0;build();hideTip();
 function setAc(v){S.acct=v;S.fo=0;S.cq=null;S.fd='all';if(v!=='gaie'&&S.lv==='dist')S.lv='pre'}
 document.addEventListener('click',e=>{const b=e.target.closest('button,tr.t');if(e.target.id==='ov'){closePn();return}if(!b)return;const d=b.dataset;
   if(d.cmp){const[k,id]=d.cmp.split(':');cmpToggle(k,+id);return}if(d.cmpx){S.cq=d.cmpx.startsWith('clr')?[]:null;render();return}if(d.id!=null){pnT(+d.id);return}
+  if('pdf' in d){pnPdf();return}if('mk' in d){mkAll();return}if('pf' in d){repPrint(d.pf);return}
   if('gd' in d){pnG();return}if('y' in d){pnY();return}if('ask' in d){toast('見本：担当者から作品宣伝ダッシュボードの案内を送る');return}
   if(d.go){S.pg='all';S.vw='list';if(d.go==='up'){S.lv='pre';S.so='up'}else{S.lv='post';S.sp='sat'}render();scrollTo(0,0);return}
   if(d.ax){S.ly=(S.lb||{})[d.ax]||(d.ax==='f'?'q1':'f2');render();return}
@@ -810,6 +1009,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,tr.t');if
   else if(d.c){const[a,l]=d.c.split(':');pnC(+a,l)}
   else if(d.t)pnT(+d.t)});
 document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;if(i==='ws')S.s=+v;else if(i==='ac')setAc(v);else if(i==='pick')S.bt=+v;else if(['so','sp','fk','fz','fd'].includes(i))S[i]=v;else return;render()});
+document.addEventListener('input',e=>{if(e.target.id==='to'){S.to=e.target.value;save()}});
 document.addEventListener('mouseover',e=>{const b=e.target.closest('.cc-b'),k=b&&b.dataset.cmp;document.querySelectorAll('.cm-mk.hov').forEach(x=>{if(x.dataset.cmp!==k)x.classList.remove('hov')});if(k){const m=document.querySelector(`.cm-mk[data-cmp="${k}"]`);if(m)m.classList.add('hov')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePn();$('#sh').classList.remove('on')}});
 document.addEventListener('mousemove',e=>{const b=e.target.closest&&e.target.closest('[data-tp],.cl[data-c]');if(!b){if(!e.target.closest||!e.target.closest('.ch'))hideTip();return}
