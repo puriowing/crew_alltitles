@@ -923,12 +923,13 @@ async function repFrame(r){const f=document.createElement('iframe');f.setAttribu
   repFit(D);return f}
 /* 紙面で実際に使われた文字の書体だけを取り込む */
 const FD={},rgK=s=>(!s||/^\s*U\+0+-10FFFF\s*$/i.test(s)?'0':s).replace(/U\+/gi,'').split(',').map(x=>x.trim().split('-').map(h=>parseInt(h,16)).join('-')).join();
+const getF=async u=>{const q=await fetch(u).catch(()=>0);if(!q||!q.ok)throw Error('font');return q};
 async function repFont(D){const g=(b,re)=>(b.match(re)||[])[1]||'',M={},U={},K=(a,b,c)=>[a.replace(/['"]/g,'').trim(),b,rgK(c)].join('|');
-  const css=await(await fetch($('link[href*="fonts.googleapis"]').href)).text();
+  const css=await(await getF($('link[href*="fonts.googleapis"]').href)).text();
   (css.match(/@font-face\s*{[^}]*}/g)||[]).forEach(b=>M[K(g(b,/font-family:([^;]+)/),g(b,/font-weight:\s*(\d+)/),g(b,/unicode-range:([^;}]+)/))]={u:g(b,/url\(([^)]+)\)/),r:g(b,/unicode-range:([^;}]+)/),f:g(b,/font-family:([^;]+)/)});
   [...D.fonts].filter(f=>f.status==='loaded').forEach(f=>{const o=M[K(f.family,f.weight,f.unicodeRange)];if(!o)throw Error('font');(U[o.u]=U[o.u]||{...o,w:[]}).w.push(+f.weight)});
   const a=Object.values(U);if(!a.length)throw Error('font');
-  await Promise.all(a.map(async o=>{if(FD[o.u])return;const q=await fetch(o.u);if(!q.ok)throw Error('font');const b=await q.blob();FD[o.u]=await new Promise((k,x)=>{const R=new FileReader();R.onload=()=>k(R.result);R.onerror=x;R.readAsDataURL(b)})}));
+  await Promise.all(a.map(async o=>{if(FD[o.u])return;const b=await(await getF(o.u)).blob();FD[o.u]=await new Promise((k,x)=>{const R=new FileReader();R.onload=()=>k(R.result);R.onerror=x;R.readAsDataURL(b)})}));
   return a.map(o=>`@font-face{font-family:${o.f};font-weight:${Math.min(...o.w)} ${Math.max(...o.w)};src:url(${FD[o.u]}) format('woff2')${o.r?`;unicode-range:${o.r}`:''}}`).join('')}
 /* 見えない文字の位置 */
 function repText(p){const D=p.ownerDocument,V=D.defaultView,R=p.getBoundingClientRect(),w=D.createTreeWalker(p,4),g=D.createRange(),out=[];let n;
@@ -939,12 +940,12 @@ function repText(p){const D=p.ownerDocument,V=D.defaultView,R=p.getBoundingClien
 const zip=async u=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
 async function repPDF(to,say){const r=repPages(to),f=await repFrame(r);
   try{const D=f.contentDocument,P=[...D.querySelectorAll('.rp')],font=await repFont(D),wd=PW*PZ,ht=PHT*PZ,k=841.89/PW,Q=PHT*k,n2=v=>+v.toFixed(2);
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${wd}" height="${ht*P.length}" viewBox="0 0 ${PW} ${PHT*P.length}"><style><![CDATA[${font}${$('#css').textContent}${$('#repcss').textContent}]]></style><foreignObject width="${PW}" height="${PHT*P.length}">${new XMLSerializer().serializeToString(D.body)}</foreignObject></svg>`,src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),saf=!/Chrom/.test(navigator.userAgent);
-    let im;for(let j=0;j<(saf?3:1);j++){im=new Image();im.src=src;await im.decode();await new Promise(q=>setTimeout(q,saf?250:40))}
+    /* Safariは、書体が効くまで何度か読み直す必要がある。拡大は絵にするときに行う（viewBoxでの拡大はSafariで崩れる） */
+    const saf=!/Chrom/.test(navigator.userAgent),css=font+$('#css').textContent+$('#repcss').textContent,pic=async e=>{const src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${PW}" height="${PHT}"><style><![CDATA[${css}]]></style><foreignObject width="${PW}" height="${PHT}"><body xmlns="http://www.w3.org/1999/xhtml" lang="ja">${new XMLSerializer().serializeToString(e)}</body></foreignObject></svg>`);let im;for(let j=0;j<(saf?3:1);j++){im=new Image();im.src=src;await im.decode();await new Promise(q=>setTimeout(q,saf?200:40))}return im};
     const O=[],nw=()=>O.push(null),set=(i,d,s)=>{O[i-1]=[d,s];return i},cat=nw(),pgs=nw(),inf=nw(),ol=nw(),fd=nw(),em=nw(),pid=P.map(nw),oid=P.map(nw),hx=s=>[...Array(s.length)].map((_,i)=>s.charCodeAt(i).toString(16).padStart(4,'0')).join(''),h2=v=>v.toString(16).padStart(2,'0'),CI=new Map(),ci=c=>{if(!CI.has(c))CI.set(c,CI.size);return CI.get(c)};
     const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});cv.width=wd;cv.height=ht;
     for(let i=0;i<P.length;i++){say(i+1);await new Promise(q=>setTimeout(q,0));
-      cx.fillStyle='#fff';cx.fillRect(0,0,wd,ht);cx.drawImage(im,0,i*ht,wd,ht,0,0,wd,ht);const px=cx.getImageData(0,0,wd,ht).data,raw=new Uint8Array((wd*3+1)*ht),L=wd*4;let o=0,ink=0;
+      cx.fillStyle='#fff';cx.fillRect(0,0,wd,ht);cx.drawImage(await pic(P[i]),0,0,wd,ht);const px=cx.getImageData(0,0,wd,ht).data,raw=new Uint8Array((wd*3+1)*ht),L=wd*4;let o=0,ink=0;
       for(let y=0,a=0;y<ht;y++){raw[o++]=2;for(let x=0;x<wd;x++,a+=4){for(let c=0;c<3;c++)raw[o++]=px[a+c]-(y?px[a+c-L]:0);if(px[a]<128)ink++}}
       if(ink<9000)throw Error('blank');
       const img=set(nw(),`<</Type/XObject/Subtype/Image/Width ${wd}/Height ${ht}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/FlateDecode/DecodeParms<</Predictor 15/Colors 3/Columns ${wd}>>>>`,await zip(raw));
@@ -976,7 +977,7 @@ let mkB=0;
 async function mkAll(){if(mkB||!GAIE())return;mkB=1;const L=toList(),b=$('[data-mk]'),st=$('#pst'),t0=b.textContent;b.disabled=true;let ok=0,cur='';
   try{for(const to of L){cur=to;const bl=await repPDF(to,i=>{b.textContent=`作成中　${L.length>1?`${ok+1}社目・`:''}${i}／${REPN}ページ`}),a=document.createElement('a'),u=URL.createObjectURL(bl);a.href=u;a.download=repName(to);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);ok++;if(L.length>1)await new Promise(q=>setTimeout(q,400))}
     st.textContent=`${ok>1?`${ok}社分を`:''}ダウンロードした。${L.length>1?'2つ目以降が保存されないときは、ブラウザーの「複数のファイルのダウンロード」を許可する。':''}`}
-  catch(e){console.error(e);const nf=e.message==='font'||e instanceof TypeError;st.innerHTML=nf?'文字の書体を読み込めず、作成できなかった。通信を確かめて、もう一度押す。':`このブラウザーでは直接保存できなかった。<button class="gb" data-pf="${esc(cur)}" style="margin-top:8px">印刷画面から保存する</button><br>送信先で「PDFに保存」を選ぶ。`}
+  catch(e){console.error(e);st.innerHTML=e.message==='font'?'文字の書体を読み込めず、作成できなかった。通信を確かめて、もう一度押す。':`このブラウザーでは直接保存できなかった。<button class="gb" data-pf="${esc(cur)}" style="margin-top:8px">印刷画面から保存する</button><br>送信先で「PDFに保存」を選ぶ。`}
   b.disabled=false;b.textContent=t0;mkB=0}
 async function repPrint(to){const f=await repFrame(repPages(to));f.contentWindow.onafterprint=()=>setTimeout(()=>f.remove(),500);f.contentWindow.focus();f.contentWindow.print()}
 
