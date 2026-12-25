@@ -191,6 +191,7 @@ button.kp{border-radius:12px;padding:4px 10px}button.kp:hover{background:#efece4
 html,body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;margin:0}
 .rp{position:relative;width:1122px;height:793px;padding:26px 36px 0;overflow:hidden;break-after:page;background:#fff;font-size:12px;line-height:1.55;word-break:auto-phrase}
 .rp:last-child{break-after:auto}
+.wm{position:absolute;left:0;top:0;pointer-events:none;font-family:'Noto Sans JP';font-weight:700;fill:#000}
 .rp a{color:inherit;text-decoration:none}
 .rh{display:flex;justify-content:space-between;font-size:10.5px;color:var(--sub);border-bottom:2px solid var(--accent2);padding-bottom:6px;margin-bottom:14px}
 .rp h1{font-size:22px;line-height:1.35}
@@ -849,7 +850,7 @@ function repPages(TO){const keep=S,cn=CH.length;S={...S,acct:'ind',fav:{},fo:0};
   const tag=REAL?'社内確認用の見本（作品名は実在・数字は見本）':'見本（作品名・数字はすべて見本）';
   const up=v=>v!=null&&v>.05?`<span class="up">+${f1(v)}</span>`:'';
   const url='https://puriowing.github.io/crew_alltitles/',lk=t=>REAL?t:`<a href="${url}" style="color:var(--accent2);font-weight:700">${t}</a>`;
-  const page=(i,h,l,b)=>`<section class="rp" id="p${i}">${i>1?`<div class="rh"><span>CREW 作品サマリー　週刊レポート</span><span>${to?`${to}　｜　`:''}${dt}の調査</span></div><h1>${h}</h1><p class="ldt">${l}</p>`:''}${b}<div class="rf"><span>${tag}。全作品の数字は${lk('作品サマリーダッシュボード')}で見られる。社外への転送はご遠慮ください。</span><span class="n">${i} / ${N}</span></div></section>`;
+  const page=(i,h,l,b)=>`<section class="rp" id="p${i}">${i>1?`<div class="rh"><span>CREW 作品サマリー　週刊レポート</span><span>${to?`${to}　｜　`:''}${dt}の調査</span></div><h1>${h}</h1><p class="ldt">${l}</p>`:''}${b}<div class="rf"><span>${tag}。全作品の数字は${lk('作品サマリーダッシュボード')}で見られる。${TO?'紙面に配布先の会社名を刷り込んでいる。':''}社外への転送はご遠慮ください。</span><span class="n">${i} / ${N}</span></div>${TO?repMark(TO):''}</section>`;
 
   /* 1 今週の動き */
   SMX=14;tmp.innerHTML=hints();SMX=0;
@@ -911,12 +912,15 @@ function repPages(TO){const keep=S,cn=CH.length;S={...S,acct:'ind',fav:{},fo:0};
 
   return{t:`CREW 作品サマリー 週刊レポート ${dt}の調査`,b:page(1,'','',mk1())+page(2,'この先12週間の公開作品と客層ごとの厚み',sp2,p2)+page(3,'客層ごとの観たい作品の上位',l3,p3)+page(4,'観たい人が重なる作品の上位',l5,p4)}}finally{SMX=0;S=keep;CH.length=cn;build()}}
 /* 週刊レポートPDFの作成（ブラウザーの中だけで作る。外には何も送らない）。文字は3倍の細かさの絵にし、検索・コピー用の見えない文字とリンクを重ねる */
+/* 配布先の刻印：薄い会社名（見える印）と、ほぼ白の会社名（見えない印）を紙面全体にくり返す。紙面は絵にして保存するため、あとから印だけを外せない */
+const repMark=to=>{const W=1122,H=793,n=[...to].reduce((a,c)=>a+(c.charCodeAt(0)<256?.6:1),0),L=(fs,o,dy,gap,y0)=>{const w=n*fs+gap;let s='';for(let y=y0,r=0;y<H+420;y+=dy,r++)for(let x=-w*(r%2?1:.5);x<W+300;x+=w)s+=`<text x="${x.toFixed(1)}" y="${y}" font-size="${fs}" fill-opacity="${o}">${esc(to)}</text>`;return s};
+  return`<svg class="wm" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><g transform="rotate(-16)">${L(13,.06,92,70,30)}${L(24,.016,92,60,80)}</g></svg>`};
 const REPN=4,PW=1122,PHT=793,PZ=3,repHead=t=>`<meta charset="utf-8"><title>${t}</title>${$('link[href*="fonts.googleapis"]').outerHTML}<style>${$('#css').textContent}${$('#repcss').textContent}</style>`;
 function repFit(D){
   /* 要点が長い週は、下段の3つの表を3行ずつにして1ページに収める */
   const q1=D.querySelector('#p1'),low=()=>q1.querySelector('.rf').getBoundingClientRect().top-q1.querySelector('.t3').getBoundingClientRect().bottom;
   if(low()<8)q1.querySelectorAll('.t3>div').forEach(d=>{const r=d.querySelectorAll('.r3');if(r[3])r[3].remove()});
-  return[...D.querySelectorAll('.rp')].map(p=>{const f=p.querySelector('.rf').getBoundingClientRect().top,b=Math.max(...[...p.children].filter(e=>!e.classList.contains('rf')).map(e=>e.getBoundingClientRect().bottom)),r=p.getBoundingClientRect(),
+  return[...D.querySelectorAll('.rp')].map(p=>{const f=p.querySelector('.rf').getBoundingClientRect().top,b=Math.max(...[...p.children].filter(e=>!e.matches('.rf,.wm')).map(e=>e.getBoundingClientRect().bottom)),r=p.getBoundingClientRect(),
     ox=[...p.querySelectorAll('*')].filter(e=>!e.closest('.el,svg')&&e.getBoundingClientRect().right>r.right-30).length;return`${p.id}:余り${Math.round(f-b)}px${ox?'・横はみ出し'+ox:''}${/undefined|NaN|Infinity/.test(p.innerText)?'・文字の誤り':''}`}).join(' / ')}
 async function repFrame(r){const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.style.cssText=`position:fixed;left:-9999px;top:0;width:${PW}px;height:${PHT}px;border:0`;
   f.srcdoc=`<!doctype html><html lang="ja"><head>${repHead(r.t)}</head><body lang="ja">${r.b}</body></html>`;
@@ -935,7 +939,7 @@ async function repFont(D){const g=(b,re)=>(b.match(re)||[])[1]||'',M={},U={},K=(
   return a.map(o=>`@font-face{font-family:${o.f};font-weight:${Math.min(...o.w)} ${Math.max(...o.w)};src:url(${FD[o.u]}) format('woff2')${o.r?`;unicode-range:${o.r}`:''}}`).join('')}
 /* 見えない文字の位置 */
 function repText(p){const D=p.ownerDocument,V=D.defaultView,R=p.getBoundingClientRect(),w=D.createTreeWalker(p,4),g=D.createRange(),out=[];let n;
-  while(n=w.nextNode()){if(!n.data.trim())continue;const e=n.parentElement,fs=parseFloat(V.getComputedStyle(e).fontSize);let c=e,r=null,i=0;while(c!==p&&V.getComputedStyle(c).overflow==='visible')c=c.parentElement;const q=c.getBoundingClientRect();
+  while(n=w.nextNode()){if(!n.data.trim()||n.parentElement.closest('.wm'))continue;const e=n.parentElement,fs=parseFloat(V.getComputedStyle(e).fontSize);let c=e,r=null,i=0;while(c!==p&&V.getComputedStyle(c).overflow==='visible')c=c.parentElement;const q=c.getBoundingClientRect();
     for(const ch of n.data){g.setStart(n,i);g.setEnd(n,i+=ch.length);const b=g.getClientRects()[0];if(!b||!b.width||b.right>q.right+2||b.bottom>q.bottom+4)continue;
       if(r&&Math.abs(b.top-r.y)<2&&b.left-r.r<fs){r.s.push(ch);r.r=b.right}else out.push(r={s:[ch],l:b.left,r:b.right,y:b.top,h:b.height,fs})}}
   return out.filter(r=>r.s.join('').trim()).map(r=>({s:r.s,x:r.l-R.left,w:r.r-r.l,y:r.y-R.top+r.h*.78,fs:r.fs}))}
@@ -962,7 +966,7 @@ async function repPDF(to,say){const r=repPages(to),f=await repFrame(r);
       fo.push(`/F${z} ${set(nw(),`<</Type/Font/Subtype/Type3/FontBBox[0 -200 1000 800]/FontMatrix[.001 0 0 .001 0 0]/CharProcs<</g ${em} 0 R>>/Encoding<</Type/Encoding/Differences[0${'/g'.repeat(a.length)}]>>/FirstChar 0/LastChar ${e}/Widths[${a.map(()=>1000).join(' ')}]/Resources<<>>/ToUnicode ${tu} 0 R>>`)} 0 R`)}
     set(fd,`<<${fo.join('')}>>`);set(em,'<<>>',te.encode('1000 0 d0'));
     set(cat,`<</Type/Catalog/Pages ${pgs} 0 R/Outlines ${ol} 0 R/Lang(ja-JP)/ViewerPreferences<</DisplayDocTitle true>>>>`);set(pgs,`<</Type/Pages/Count ${P.length}/Kids[${pid.map(x=>x+' 0 R').join(' ')}]>>`);
-    set(inf,`<</Title<feff${hx(D.title)}>>>`);set(ol,`<</Type/Outlines/First ${oid[0]} 0 R/Last ${oid[P.length-1]} 0 R/Count ${P.length}>>`);
+    set(inf,`<</Title<feff${hx(D.title)}>${to?`/Subject<feff${hx('配布先：'+to)}>/Keywords<feff${hx('配布先：'+to+'／作成：'+new Date().toLocaleString('ja-JP'))}>`:''}>>`);set(ol,`<</Type/Outlines/First ${oid[0]} 0 R/Last ${oid[P.length-1]} 0 R/Count ${P.length}>>`);
     const out=[],off=[];let len=0;const put=x=>{const b=typeof x==='string'?te.encode(x):x;out.push(b);len+=b.length};
     put('%PDF-1.5\n');put(new Uint8Array([37,226,227,207,211,10]));O.forEach(([d,s],i)=>{off.push(len);put(`${i+1} 0 obj\n${s?d.replace(/>>$/,`/Length ${s.length}>>`):d}\n`);if(s){put('stream\n');put(s);put('\nendstream\n')}put('endobj\n')});
     const x0=len;put(`xref\n0 ${O.length+1}\n0000000000 65535 f \n${off.map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${O.length+1}/Root ${cat} 0 R/Info ${inf} 0 R>>\nstartxref\n${x0}\n%%EOF`);
@@ -971,10 +975,23 @@ const toList=()=>{const a=[...new Set(String(S.to||'').split('\n').map(x=>x.repl
 const repName=to=>`CREW_作品サマリー_週刊レポート_${REAL?'社内確認用':'見本'}_${SN.wd.getFullYear()}${String(SN.wd.getMonth()+1).padStart(2,'0')}${String(SN.wd.getDate()).padStart(2,'0')}${to?'_'+to.replace(/[\\/:*?"<>|\s]+/g,' ').trim():''}.pdf`;
 function pnPdf(){if(!GAIE())return;openPn(`<div class="pbd">${PH('週刊レポートPDF',`${ymdJ(SN.wd)}の調査・A4横${REPN}ページ`)}
   <h3>配布先の会社名</h3><textarea id="to" class="ta" rows="4" placeholder="○○株式会社" aria-label="配布先の会社名">${esc(S.to||'')}</textarea>
-  <p class="nt" style="margin-top:4px">1行に1社。会社ごとに1つずつ作り、全ページに「○○ 様　配布用」と入る。空欄なら宛名なし。会社名は、このブラウザーの中にだけ残る。</p>
+  <p class="nt" style="margin-top:4px">1行に1社。会社ごとに1つずつ作り、全ページに「○○ 様　配布用」と入り、紙面全体にも会社名を薄く刷り込む。空欄なら、どちらも入らない。会社名は、このブラウザーの中にだけ残る。</p>
   <button class="pb" data-mk style="margin-top:16px">PDFを作成してダウンロード</button><p class="nt" id="pst" role="status"></p>
   <h3>中身</h3><ol class="pol"><li>今週の動き</li><li>この先12週間の公開作品と客層ごとの厚み</li><li>客層ごとの観たい作品の上位</li><li>観たい人が重なる作品の上位</li></ol>
-  <p class="nt">全作品の一覧と興収の見込みは載せない。別の週のPDFは、画面の上で週を選んでから作る。${REAL?'<br><b>作品名は実在・数字は見本。社内の確認だけに使う。</b>':''}</p></div>`)}
+  <p class="nt">全作品の一覧と興収の見込みは載せない。別の週のPDFは、画面の上で週を選んでから作る。${REAL?'<br><b>作品名は実在・数字は見本。社内の確認だけに使う。</b>':''}</p>
+  <h3>出回った紙面の配布先を調べる</h3><p class="nt" style="margin-top:0">切り抜きやスクリーンショットの画像を選ぶと、目に見えない印を濃くして、配布先の会社名を浮かび上がらせる。画像は外に送らない。</p>
+  <label class="gb" style="margin-top:10px;cursor:pointer">画像を選ぶ<input type="file" id="mkf" accept="image/*" hidden></label><span class="nt" style="margin-left:10px">コピーした画像は、そのまま貼り付けもできる</span><div id="mkr"></div></div>`)}
+/* 印を濃くする：紙の白さを基準に、わずかに暗いところだけを黒くし、文字や図は薄くする */
+async function mkShow(file){const o=$('#mkr');if(!file||!o)return;o.innerHTML='<p class="nt">調べている</p>';
+  try{const u=URL.createObjectURL(file),im=new Image();im.src=u;await im.decode();const z=Math.min(1,3400/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*z)),h=Math.max(1,Math.round(im.naturalHeight*z)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
+    const d=x.getImageData(0,0,w,h),p=d.data,g=new Float32Array(w*h),H=new Uint32Array(256);for(let i=0;i<g.length;i++){g[i]=p[i*4]*.299+p[i*4+1]*.587+p[i*4+2]*.114;H[Math.round(g[i])]++}
+    let bg=255,m=0;for(let i=200;i<256;i++)if(H[i]>m){m=H[i];bg=i}
+    const R=Math.max(1,Math.round(w/1500)),b=new Float32Array(w*h),t=new Float32Array(w*h);
+    for(let y=0;y<h;y++)for(let X=0;X<w;X++){let s=0,k=0;for(let q=-R;q<=R;q++){const v=X+q;if(v>=0&&v<w){s+=g[y*w+v];k++}}t[y*w+X]=s/k}
+    for(let y=0;y<h;y++)for(let X=0;X<w;X++){let s=0,k=0;for(let q=-R;q<=R;q++){const v=y+q;if(v>=0&&v<h){s+=t[v*w+X];k++}}b[y*w+X]=s/k}
+    for(let i=0;i<g.length;i++){const e=bg-b[i],v=bg-g[i]>26?225:e<.8?255:Math.max(20,255-e*70);p[i*4]=p[i*4+1]=p[i*4+2]=v;p[i*4+3]=255}
+    x.putImageData(d,0,0);const r=URL.createObjectURL(await new Promise(k=>c.toBlob(k)));o.innerHTML=`<a href="${r}" target="_blank" rel="noopener"><img src="${r}" alt="印を濃くした画像" style="width:100%;display:block;border:1px solid var(--rule);border-radius:10px;margin-top:12px"></a><p class="nt">押すと大きく開く。大きい文字が見えない印、小さい文字が見える印。明るさを強く変えた画像や、紙を撮った写真では出ないことがある。</p>`;o.scrollIntoView({block:'nearest'})}
+  catch(e){o.innerHTML='<p class="nt">画像を読み込めなかった。PDFのときは、画面を画像に撮ってから選ぶ。</p>'}}
 let mkB=0;
 async function mkAll(){if(mkB||!GAIE())return;mkB=1;const L=toList(),b=$('[data-mk]'),st=$('#pst'),t0=b.textContent;b.disabled=true;let ok=0,cur='';
   try{for(const to of L){cur=to;const bl=await repPDF(to,i=>{b.textContent=`作成中　${L.length>1?`${ok+1}社目・`:''}${i}／${REPN}ページ`}),a=document.createElement('a'),u=URL.createObjectURL(bl);a.href=u;a.download=repName(to);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);ok++;if(L.length>1)await new Promise(q=>setTimeout(q,400))}
@@ -1019,7 +1036,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,tr.t');if
   else if(d.c){const[a,l]=d.c.split(':');pnC(+a,l)}
   else if(d.t)pnT(+d.t)});
 document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;if(i==='ws')S.s=+v;else if(i==='pick')S.bt=+v;else if(['so','sp','fk','fz','fd'].includes(i))S[i]=v;else return;render()});
-document.addEventListener('input',e=>{if(e.target.id==='to'){S.to=e.target.value;save()}});
+document.addEventListener('paste',e=>{const f=$('#mkr')&&[...e.clipboardData.files].find(f=>/^image/.test(f.type));if(f){e.preventDefault();mkShow(f)}});
+document.addEventListener('input',e=>{if(e.target.id==='mkf'){mkShow(e.target.files[0]);return}if(e.target.id==='to'){S.to=e.target.value;save()}});
 document.addEventListener('mouseover',e=>{const b=e.target.closest('.cc-b'),k=b&&b.dataset.cmp;document.querySelectorAll('.cm-mk.hov').forEach(x=>{if(x.dataset.cmp!==k)x.classList.remove('hov')});if(k){const m=document.querySelector(`.cm-mk[data-cmp="${k}"]`);if(m)m.classList.add('hov')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePn();$('#sh').classList.remove('on')}});
 document.addEventListener('mousemove',e=>{const b=e.target.closest&&e.target.closest('[data-tp],.cl[data-c]');if(!b){if(!e.target.closest||!e.target.closest('.ch'))hideTip();return}
