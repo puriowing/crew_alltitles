@@ -922,14 +922,14 @@ async function repFrame(r){const f=document.createElement('iframe');f.setAttribu
   do{D.body.offsetHeight;await D.fonts.ready;await new Promise(k=>setTimeout(k,30))}while(D.fonts.status==='loading');
   repFit(D);return f}
 /* 紙面で実際に使われた文字の書体だけを取り込む */
-const FD={},rgK=s=>(s||'').replace(/U\+/gi,'').split(',').map(x=>x.trim().split('-').map(h=>parseInt(h,16)).join('-')).join();
+const FD={},rgK=s=>(!s||/^\s*U\+0+-10FFFF\s*$/i.test(s)?'0':s).replace(/U\+/gi,'').split(',').map(x=>x.trim().split('-').map(h=>parseInt(h,16)).join('-')).join();
 async function repFont(D){const g=(b,re)=>(b.match(re)||[])[1]||'',M={},U={},K=(a,b,c)=>[a.replace(/['"]/g,'').trim(),b,rgK(c)].join('|');
   const css=await(await fetch($('link[href*="fonts.googleapis"]').href)).text();
   (css.match(/@font-face\s*{[^}]*}/g)||[]).forEach(b=>M[K(g(b,/font-family:([^;]+)/),g(b,/font-weight:\s*(\d+)/),g(b,/unicode-range:([^;}]+)/))]={u:g(b,/url\(([^)]+)\)/),r:g(b,/unicode-range:([^;}]+)/),f:g(b,/font-family:([^;]+)/)});
   [...D.fonts].filter(f=>f.status==='loaded').forEach(f=>{const o=M[K(f.family,f.weight,f.unicodeRange)];if(!o)throw Error('font');(U[o.u]=U[o.u]||{...o,w:[]}).w.push(+f.weight)});
   const a=Object.values(U);if(!a.length)throw Error('font');
   await Promise.all(a.map(async o=>{if(FD[o.u])return;const q=await fetch(o.u);if(!q.ok)throw Error('font');const b=await q.blob();FD[o.u]=await new Promise((k,x)=>{const R=new FileReader();R.onload=()=>k(R.result);R.onerror=x;R.readAsDataURL(b)})}));
-  return a.map(o=>`@font-face{font-family:${o.f};font-weight:${Math.min(...o.w)} ${Math.max(...o.w)};src:url(${FD[o.u]}) format('woff2');unicode-range:${o.r}}`).join('')}
+  return a.map(o=>`@font-face{font-family:${o.f};font-weight:${Math.min(...o.w)} ${Math.max(...o.w)};src:url(${FD[o.u]}) format('woff2')${o.r?`;unicode-range:${o.r}`:''}}`).join('')}
 /* 見えない文字の位置 */
 function repText(p){const D=p.ownerDocument,V=D.defaultView,R=p.getBoundingClientRect(),w=D.createTreeWalker(p,4),g=D.createRange(),out=[];let n;
   while(n=w.nextNode()){if(!n.data.trim())continue;const e=n.parentElement,fs=parseFloat(V.getComputedStyle(e).fontSize);let c=e,r=null,i=0;while(c!==p&&V.getComputedStyle(c).overflow==='visible')c=c.parentElement;const q=c.getBoundingClientRect();
