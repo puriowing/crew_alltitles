@@ -912,9 +912,9 @@ function repPages(TO){const keep=S,cn=CH.length;S={...S,acct:'ind',fav:{},fo:0};
 
   return{t:`CREW 作品サマリー 週刊レポート ${dt}の調査`,b:page(1,'','',mk1())+page(2,'この先12週間の公開作品と客層ごとの厚み',sp2,p2)+page(3,'客層ごとの観たい作品の上位',l3,p3)+page(4,'観たい人が重なる作品の上位',l5,p4)}}finally{SMX=0;S=keep;CH.length=cn;build()}}
 /* 週刊レポートPDFの作成（ブラウザーの中だけで作る。外には何も送らない）。文字は3倍の細かさの絵にし、検索・コピー用の見えない文字とリンクを重ねる */
-/* 配布先の刻印：薄い会社名（見える印）と、ほぼ白の会社名（見えない印）を紙面全体にくり返す。紙面は絵にして保存するため、あとから印だけを外せない */
+/* 配布先の刻印：薄い会社名（見える印）と、ほぼ白の会社名（ほとんど見えない印）を紙面全体にくり返す。紙面は絵にして保存するため、あとから印だけを外せない */
 const repMark=to=>{const W=1122,H=793,n=[...to].reduce((a,c)=>a+(c.charCodeAt(0)<256?.6:1),0),L=(fs,o,dy,gap,y0)=>{const w=n*fs+gap;let s='';for(let y=y0,r=0;y<H+420;y+=dy,r++)for(let x=-w*(r%2?1:.5);x<W+300;x+=w)s+=`<text x="${x.toFixed(1)}" y="${y}" font-size="${fs}" fill-opacity="${o}">${esc(to)}</text>`;return s};
-  return`<svg class="wm" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><g transform="rotate(-16)">${L(13,.06,92,70,30)}${L(24,.016,92,60,80)}</g></svg>`};
+  return`<svg class="wm" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><g transform="rotate(-16)">${L(13,.045,104,90,30)}${L(24,.01,104,60,84)}</g></svg>`};
 const REPN=4,PW=1122,PHT=793,PZ=3,repHead=t=>`<meta charset="utf-8"><title>${t}</title>${$('link[href*="fonts.googleapis"]').outerHTML}<style>${$('#css').textContent}${$('#repcss').textContent}</style>`;
 function repFit(D){
   /* 要点が長い週は、下段の3つの表を3行ずつにして1ページに収める */
@@ -979,7 +979,7 @@ function pnPdf(){if(!GAIE())return;openPn(`<div class="pbd">${PH('週刊レポ�
   <button class="pb" data-mk style="margin-top:16px">PDFを作成してダウンロード</button><p class="nt" id="pst" role="status"></p>
   <h3>中身</h3><ol class="pol"><li>今週の動き</li><li>この先12週間の公開作品と客層ごとの厚み</li><li>客層ごとの観たい作品の上位</li><li>観たい人が重なる作品の上位</li></ol>
   <p class="nt">全作品の一覧と興収の見込みは載せない。別の週のPDFは、画面の上で週を選んでから作る。${REAL?'<br><b>作品名は実在・数字は見本。社内の確認だけに使う。</b>':''}</p>
-  <h3>出回った紙面の配布先を調べる</h3><p class="nt" style="margin-top:0">切り抜きやスクリーンショットの画像を選ぶと、目に見えない印を濃くして、配布先の会社名を浮かび上がらせる。画像は外に送らない。</p>
+  <h3>出回った紙面の配布先を調べる</h3><p class="nt" style="margin-top:0">切り抜きやスクリーンショットの画像を選ぶと、ほとんど見えない印を濃くして、配布先の会社名を浮かび上がらせる。画像は外に送らない。</p>
   <label class="gb" style="margin-top:10px;cursor:pointer">画像を選ぶ<input type="file" id="mkf" accept="image/*" hidden></label><span class="nt" style="margin-left:10px">コピーした画像は、そのまま貼り付けもできる</span><div id="mkr"></div></div>`)}
 /* 印を濃くする：紙の白さを基準に、わずかに暗いところだけを黒くし、文字や図は薄くする */
 async function mkShow(file){const o=$('#mkr');if(!file||!o)return;o.innerHTML='<p class="nt">調べている</p>';
@@ -990,7 +990,7 @@ async function mkShow(file){const o=$('#mkr');if(!file||!o)return;o.innerHTML='<
     for(let y=0;y<h;y++)for(let X=0;X<w;X++){let s=0,k=0;for(let q=-R;q<=R;q++){const v=X+q;if(v>=0&&v<w){s+=g[y*w+v];k++}}t[y*w+X]=s/k}
     for(let y=0;y<h;y++)for(let X=0;X<w;X++){let s=0,k=0;for(let q=-R;q<=R;q++){const v=y+q;if(v>=0&&v<h){s+=t[v*w+X];k++}}b[y*w+X]=s/k}
     for(let i=0;i<g.length;i++){const e=bg-b[i],v=bg-g[i]>26?225:e<.8?255:Math.max(20,255-e*70);p[i*4]=p[i*4+1]=p[i*4+2]=v;p[i*4+3]=255}
-    x.putImageData(d,0,0);const r=URL.createObjectURL(await new Promise(k=>c.toBlob(k)));o.innerHTML=`<a href="${r}" target="_blank" rel="noopener"><img src="${r}" alt="印を濃くした画像" style="width:100%;display:block;border:1px solid var(--rule);border-radius:10px;margin-top:12px"></a><p class="nt">押すと大きく開く。大きい文字が見えない印、小さい文字が見える印。明るさを強く変えた画像や、紙を撮った写真では出ないことがある。</p>`;o.scrollIntoView({block:'nearest'})}
+    x.putImageData(d,0,0);const r=URL.createObjectURL(await new Promise(k=>c.toBlob(k)));o.innerHTML=`<a href="${r}" target="_blank" rel="noopener"><img src="${r}" alt="印を濃くした画像" style="width:100%;display:block;border:1px solid var(--rule);border-radius:10px;margin-top:12px"></a><p class="nt">押すと大きく開く。大きい文字がほとんど見えない印、小さい文字が見える印。明るさを強く変えた画像や、紙を撮った写真では出ないことがある。</p>`;o.scrollIntoView({block:'nearest'})}
   catch(e){o.innerHTML='<p class="nt">画像を読み込めなかった。PDFのときは、画面を画像に撮ってから選ぶ。</p>'}}
 let mkB=0;
 async function mkAll(){if(mkB||!GAIE())return;mkB=1;const L=toList(),b=$('[data-mk]'),st=$('#pst'),t0=b.textContent;b.disabled=true;let ok=0,cur='';
