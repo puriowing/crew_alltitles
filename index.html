@@ -171,7 +171,7 @@ button.kp{border-radius:12px;padding:4px 10px}button.kp:hover{background:#efece4
 @media screen and (max-width:1100px){.nav button{padding:0 10px;font-size:13.5px}.br span{display:none}.lys{grid-template-columns:repeat(3,1fr)}.pcs{grid-template-columns:1fr}.nw3{grid-template-columns:1fr 1fr}.nw3>:first-child{grid-column:1/-1}.hxg{grid-template-columns:1fr 1fr}}
 @media screen and (max-width:760px){
  .hd{padding:0 14px;height:50px;gap:8px}.nav{position:fixed;left:0;right:0;bottom:0;height:auto;background:#fff;color:var(--ink2);border-top:1px solid var(--rule);z-index:40;padding-bottom:env(safe-area-inset-bottom)}.nav button{flex:1;text-align:center;padding:12px 2px;font-size:12.5px}.nav button.on{color:var(--accent2)}.nav button.on:after{background:var(--accent2);bottom:auto;top:0;border-radius:0 0 4px 4px}
- header{position:static}.hs{padding:5px 9px;font-size:12px;max-width:140px}.wk .ib{display:none}
+ .hs{padding:5px 9px;font-size:12px;max-width:140px}.wk .ib{display:none}
  main{padding:18px 14px 90px}.lead{display:block}.lead h1{font-size:20px}.lead .rt{margin:12px 0 0;justify-content:space-between}.kp{text-align:left}button.kp{padding-left:0}.kp em{display:block;margin:0}
  .map{padding:14px 12px;border-radius:16px}.sky{display:none}.mlist{display:block}.mcap{display:block;margin:10px 0 2px;font-size:12px;line-height:1.6;color:var(--sub)}
  .mr{display:grid;grid-template-columns:50px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--rule)}.mr:first-child{border-top:0}.mr .dt b{font-family:'Nunito';font-size:16px;font-weight:800}.mr .dt small{display:block;font-size:10.5px;color:var(--sub);line-height:1.4}
@@ -357,6 +357,22 @@ main{padding-top:0}
  .sec2 h2,.box.big h2{font-size:21px}#m .band .hxg{grid-template-columns:minmax(0,1fr)}#m .band .hx:first-child{grid-row:auto;margin-bottom:12px;padding-left:14px}#m .band .hx:first-child b{font-size:19px}
  .lyb,.lyb.on{padding:10px}.lys{gap:8px}.lyb.on .n{font-size:22px}}
 #m .nw3 .mv3 .n{white-space:nowrap}#m .nw3 .mv3{grid-template-columns:minmax(0,1fr) 84px 76px}#m .nw3 .mv3.w{grid-template-columns:minmax(0,1fr) 88px}#m .nw3 .mv3.s{grid-template-columns:44px minmax(0,1fr)}#m .nw3 .mv3:first-of-type b{font-size:15px}#m .nw3 .mv3:first-of-type .vv .n{font-size:26px}
+.ni{display:none}
+@media screen and (max-width:760px){
+ header{padding-top:env(safe-area-inset-top)}
+ main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}#toast{bottom:calc(78px + env(safe-area-inset-bottom))}
+ #pn{border-top:env(safe-area-inset-top) solid #1d3a37}#sh{padding-top:calc(10px + env(safe-area-inset-top))}
+ .nav{gap:0;border-top-color:#b9c6c3;padding:0 4px env(safe-area-inset-bottom)}
+ .nav button{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:7px 0 6px;font-size:12px;line-height:1.35;color:#5c5c5c;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ .ni{display:grid;place-items:center;position:relative;width:60px;height:34px;color:#4a5a57}
+ .ni svg{position:relative;width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.ni .f{stroke:none;fill:#cfe3df}
+ .nav button.on{color:#1d3a37}.nav button.on .ni{color:#fff}
+ .nav button.on .ni:before{content:"";position:absolute;inset:0;background:#2f5d57;border-radius:2px}
+ .nav button.on .ni .f{fill:#6aaea3}
+ .nav button:active .ni{background:#f1f5f4}
+}
+@media screen and (max-width:760px) and (prefers-reduced-motion:no-preference){.nav button.go .ni:before{animation:nvb .2s ease-out}.nav button.go .ni svg{animation:nvi .24s ease-out}}
+@keyframes nvb{from{transform:scaleX(.35);opacity:0}}@keyframes nvi{from{transform:translateY(3px)}}
 </style>
 <header><div class="hd"><div class="br">CREW<span>作品サマリーダッシュボード</span></div><nav class="nav" id="nav"></nav><div class="sp"></div><div class="wk" id="wk"></div><button class="acb" id="ac" data-ap><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-4 3.7-6.3 7.5-6.3s6.9 2.3 7.5 6.3"/></svg></button></div></header>
 <main id="m"></main>
@@ -1119,8 +1135,14 @@ async function repPrint(to){const f=await repFrame(repPages(to));f.contentWindow
 
 /* 描画 */
 const PG=[['now','今週'],['ly','客層'],['pr','組み合わせ'],['all','全作品']];
+const NI={
+  now:'<path class="f" d="M4 5.5h16v4.3H4z"/><path d="M4 5.5h16V20H4zM4 9.8h16M8.2 3v4M15.8 3v4M7.6 16.6l2.8-2.6 2.3 1.9 3.7-3.4"/>',
+  ly:'<circle class="f" cx="9" cy="8" r="3.5"/><path class="f" d="M2.8 19.8c.4-3.8 2.9-5.9 6.2-5.9s5.8 2.1 6.2 5.9z"/><circle cx="9" cy="8" r="3.5"/><path d="M2.8 19.8c.4-3.8 2.9-5.9 6.2-5.9s5.8 2.1 6.2 5.9zM15.4 4.7a3.5 3.5 0 0 1 0 6.6M17.6 14.4c2.1.8 3.4 2.7 3.6 5.4h-2.7"/>',
+  pr:'<path class="f" d="M12 6.46a6.5 6.5 0 0 1 0 11.08a6.5 6.5 0 0 1 0-11.08z"/><circle cx="8.6" cy="12" r="6.5"/><circle cx="15.4" cy="12" r="6.5"/>',
+  all:'<path class="f" d="M4.5 3.5h6.2v7.6H4.5zM13.3 12.9h6.2v7.6h-6.2z"/><path d="M4.5 3.5h6.2v7.6H4.5zM13.3 3.5h6.2v7.6h-6.2zM4.5 12.9h6.2v7.6H4.5zM13.3 12.9h6.2v7.6h-6.2z"/>'};
+let pgL=S.pg;
 function render(){CH.length=0;build();hideTip();
-  $('#nav').innerHTML=PG.map(p=>`<button class="${S.pg===p[0]?'on':''}" data-pg="${p[0]}">${p[1]}</button>`).join('');
+  $('#nav').innerHTML=PG.map(p=>`<button class="${S.pg===p[0]?'on'+(pgL===S.pg?'':' go'):''}" data-pg="${p[0]}"${S.pg===p[0]?' aria-current="page"':''}><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24">${NI[p[0]]}</svg></i><span>${p[1]}</span></button>`).join('');pgL=S.pg;
   $('#wk').innerHTML=`<button class="ib" data-w="1" aria-label="前の週"${S.s>=MXB?' disabled':''}>‹</button><select class="hs" id="ws" aria-label="調査の週">${[...Array(MXB+1)].map((_,i)=>`<option value="${i}"${i===S.s?' selected':''}>${md(WKS[NW-1-i])}の調査${i?'':'・最新'}</option>`).join('')}</select><button class="ib" data-w="-1" aria-label="次の週"${S.s<=0?' disabled':''}>›</button>`;
   {const a=$('#ac'),n=acN()+'の表示';a.title=n;a.setAttribute('aria-label',n)}
   $('#m').innerHTML={now:pgNow,ly:pgLy,pr:pgPr,all:pgAll}[S.pg]()+`<p class="foot">${REAL?'作品名は実在・絵と数字は見本。':'作品名・絵・数字はすべて見本。'}　<button class="lnk" data-gd>数字の見方</button></p>`;PC=CH.length;mountCharts();save()}
