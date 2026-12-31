@@ -364,15 +364,14 @@ main{padding-top:0}
  #pn{border-top:env(safe-area-inset-top) solid #1d3a37}#sh{padding-top:calc(10px + env(safe-area-inset-top))}
  .nav{gap:0;border-top-color:#b9c6c3;padding:0 4px env(safe-area-inset-bottom)}
  .nav button{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:7px 0 6px;font-size:12px;line-height:1.35;color:#5c5c5c;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
- .ni{display:grid;place-items:center;position:relative;width:60px;height:34px;color:#4a5a57}
- .ni svg{position:relative;width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.ni .f{stroke:none;fill:#cfe3df}
- .nav button.on{color:#1d3a37}.nav button.on .ni{color:#fff}
- .nav button.on .ni:before{content:"";position:absolute;inset:0;background:#2f5d57;border-radius:2px}
+ .ni{display:grid;place-items:center;width:60px;height:34px;border-radius:2px;color:#4a5a57}
+ .ni svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.ni .f{stroke:none;fill:#cfe3df}
+ .nav button.on{color:#1d3a37}.nav button.on .ni{color:#fff;background:#2f5d57}
  .nav button.on .ni .f{fill:#6aaea3}
- .nav button:active .ni{background:#f1f5f4}
+ .nav button:not(.on):active .ni{background:#f1f5f4}
 }
-@media screen and (max-width:760px) and (prefers-reduced-motion:no-preference){.nav button.go .ni:before{animation:nvb .2s ease-out}.nav button.go .ni svg{animation:nvi .24s ease-out}}
-@keyframes nvb{from{transform:scaleX(.35);opacity:0}}@keyframes nvi{from{transform:translateY(3px)}}
+@media screen and (max-width:760px) and (prefers-reduced-motion:no-preference){.nav button.go .ni{animation:nvb .2s ease-out}.nav button.go .ni svg{animation:nvi .24s ease-out}}
+@keyframes nvb{from{transform:scaleX(.7)}}@keyframes nvi{from{transform:translateY(3px)}}
 </style>
 <header><div class="hd"><div class="br">CREW<span>作品サマリーダッシュボード</span></div><nav class="nav" id="nav"></nav><div class="sp"></div><div class="wk" id="wk"></div><button class="acb" id="ac" data-ap><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-4 3.7-6.3 7.5-6.3s6.9 2.3 7.5 6.3"/></svg></button></div></header>
 <main id="m"></main>
